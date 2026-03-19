@@ -27,7 +27,7 @@ const PurchasePreview = () => {
   // * Store
   const dispatch = useDispatch()
   const store = useSelector(state => state.purchases)
-  const items = useSelector(state => state.operations)
+  const items = useSelector(state => state.mouvements)
 
   // ** States
   const [sendSidebarOpen, setSendSidebarOpen] = useState(false)

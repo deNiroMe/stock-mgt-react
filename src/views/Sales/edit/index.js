@@ -6,6 +6,7 @@ import { useParams, Link } from 'react-router-dom'
 import { find } from '../store'
 //import { getInvoiceItems } from '../../Products/ProductStatementLine/store'
 import { useSelector, useDispatch } from 'react-redux'
+import { update } from '../store'
 
 // ** Reactstrap Imports
 import { Alert, Row, Col } from 'reactstrap'
@@ -13,6 +14,7 @@ import { Alert, Row, Col } from 'reactstrap'
 // ** Invoice Edit Components
 import EditCard from './EditCard'
 import EditActions from './EditActions'
+
 import SendInvoiceSidebar from '../shared-sidebar/SidebarSendInvoice'
 import AddPaymentSidebar from '../shared-sidebar/SidebarAddPayment'
 
@@ -23,7 +25,7 @@ const InvoiceEdit = () => {
   // * Store
   const dispatch = useDispatch()
   const store = useSelector(state => state.invoices)
-  const items = useSelector(state => state.statementLine)
+  const items = useSelector(state => state.mouvements)
 
   // ** States
   const [data, setData] = useState(null)
@@ -33,6 +35,15 @@ const InvoiceEdit = () => {
   // ** Functions to toggle add & send sidebar
   const toggleSendSidebar = () => setSendSidebarOpen(!sendSidebarOpen)
   const toggleAddSidebar = () => setAddPaymentOpen(!addPaymentOpen)
+
+  const handleSave = async (editedItems, salesperson) => {
+    await dispatch(update({
+      id: store.invoice.id,
+      items: editedItems,
+      salesperson
+    }))
+    // Optionally show a toast/message here
+  }
 
   // ** Get invoice on mount based on id
   useEffect(() => {
@@ -44,10 +55,10 @@ const InvoiceEdit = () => {
     <div className='invoice-edit-wrapper'>
       <Row className='invoice-edit'>
         <Col xl={9} md={8} sm={12}>
-          <EditCard invoice={store.invoice} items={items.statementLines}/>
+          <EditCard invoice={store.invoice} items={items.filteredSales} onSave={handleSave}/>
         </Col>
         <Col xl={3} md={4} sm={12}>
-          <EditActions id={id} setSendSidebarOpen={setSendSidebarOpen} setAddPaymentOpen={setAddPaymentOpen} />
+          <EditActions id={id} setSendSidebarOpen={setSendSidebarOpen} setAddPaymentOpen={setAddPaymentOpen} onSave={handleSave}/>
         </Col>
       </Row>
       <SendInvoiceSidebar toggleSidebar={toggleSendSidebar} open={sendSidebarOpen} />

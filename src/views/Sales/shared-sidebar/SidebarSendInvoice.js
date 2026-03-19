@@ -6,8 +6,9 @@ import { Link } from 'react-feather'
 
 // ** Reactstrap Imports
 import { Form, Input, Label, Badge, Button } from 'reactstrap'
+import PropTypes from 'prop-types'
 
-const SidebarSendInvoice = ({ open, toggleSidebar }) => {
+export const SidebarSendInvoice = ({ open, toggleSidebar }) => {
   return (
     <Sidebar
       size='lg'
@@ -48,6 +49,11 @@ const SidebarSendInvoice = ({ open, toggleSidebar }) => {
       </Form>
     </Sidebar>
   )
+}
+
+SidebarSendInvoice.propTypes = {
+  toggleSidebar: PropTypes.func,
+  open: PropTypes.bool
 }
 
 export default SidebarSendInvoice

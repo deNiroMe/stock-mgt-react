@@ -145,6 +145,7 @@
   "invoices.table.payedAmount" : "الثمن المدفوع",
   "invoices.table.client" : "الزبون",
   "invoices.table.agent" : "العميل المكلف",
+  "invoices.form.add": "إضافة فاتورة جديدة",
 
   "payments.table.reference" : "المرجع",
   "payments.table.date" : "تاريخ الإضافة",
@@ -210,6 +211,7 @@
   "statementLines.table.quantity" : "الكمية",
   
   "statementLines.tabs.payments" : "عمليات البيع", 
-  "statementLines.tabs.invoices" : "عمليات الشراء"
+  "statementLines.tabs.invoices" : "عمليات الشراء",
   
+  "cart.form.errors.duplicate_product": "هذا المنتج موجود بالفعل في السلة."
 }

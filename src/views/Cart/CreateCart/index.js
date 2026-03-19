@@ -14,9 +14,7 @@ import { Row } from 'reactstrap'
 import { FileText, User, MapPin } from 'react-feather'
 
 // ** Steps
-import AddItems from './steps/AddItems'
-import AddClient from './steps/AddClient'
-import CompleteCart from './steps/CompleteCart'
+import { AddItems, AddClient, CompleteCart } from './steps'
 import ItemsList from './ItemsList'
 
 const CreateCart = () => {
@@ -43,14 +41,14 @@ const CreateCart = () => {
       title: t('cart.stepper.title.select_client'),
       subtitle: t('cart.stepper.subtitle.select_client_info'),
       icon: <User size={18} />,
-      content: <AddClient type='modern-vertical' />
+      content: <AddClient type='modern-vertical' stepper={stepper} />
     },
     {
       id: 'step-address',
       title: t('cart.stepper.title.invoice_details'),
       subtitle: t('cart.stepper.subtitle.invoice_details_info'),
       icon: <MapPin size={18} />,
-      content: <CompleteCart  type='modern-vertical' />
+      content: <CompleteCart  type='modern-vertical' stepper={stepper} />
     }
   ]
   

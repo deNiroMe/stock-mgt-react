@@ -4,15 +4,26 @@ import { ArrowLeft, ArrowRight, Trash } from 'react-feather'
 import { Row, Card, CardHeader, CardTitle, Table, Button } from 'reactstrap'
 
 // ** Store & Actions
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
+import { removeItem } from '../store'
+import StepNavigation from './StepNavigation'
 
 const ItemsList = ({ stepper }) => {
-
   // translation 
   const { t } = useTranslation()
 
   // ** Store Vars
   const items = useSelector(state => state.cart.items)
+  const client = useSelector(state => state.cart.client)
+  const dispatch = useDispatch()
+
+  // Get current step from Redux store for reliable updates
+  const currentStep = useSelector(state => state.cart.currentStep || 0)
+  // Determine if a client is selected or new client is filled (for step 1)
+  const clientSelected = !!(
+    (client && client.newClient && client.name && client.city && client.phonenumber) ||
+    (client && client.selectedClient && client.selectedClient.id)
+  )
 
   return (
     <Row className='mb-2'>
@@ -41,22 +52,18 @@ const ItemsList = ({ stepper }) => {
                   <td width="10%"> {item.quantity} </td>
                   <td width="20%"> {item.quantity * item.price} </td>
                   <td width="10%">
-                    <Trash className='me-50' size={15} /> 
+                    <Trash className='me-50' size={15} style={{cursor:'pointer'}} onClick={() => dispatch(removeItem(index))} /> 
                   </td>
                 </tr> )
             }
           </tbody>
         </Table>        
-        <div className='d-flex justify-content-between mb-3'>
-          <Button color='secondary' className='btn-prev' outline onClick={() => stepper.previous()}>
-            <ArrowLeft size={14} className='align-middle me-sm-25 me-0'></ArrowLeft>
-            <span className='align-middle d-sm-inline-block d-none'>{t('app.buttons.previous')}</span>
-          </Button>
-          <Button color='primary' className='btn-next' onClick={() => stepper.next()}>
-            <span className='align-middle d-sm-inline-block d-none'>{t('app.buttons.next')}</span>
-            <ArrowRight size={14} className='align-middle ms-sm-25 ms-0'></ArrowRight>
-          </Button>
-        </div>
+        <StepNavigation 
+          stepper={stepper}
+          step={currentStep}
+          itemsLength={items.length}
+          clientSelected={clientSelected}
+        />
       </Card>
     </Row>
   )

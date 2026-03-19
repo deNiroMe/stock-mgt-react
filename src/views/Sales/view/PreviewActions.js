@@ -1,10 +1,11 @@
 // ** React Imports
 import { Link } from 'react-router-dom'
+import PropTypes from 'prop-types'
 
 // ** Reactstrap Imports
 import { Card, CardBody, Button } from 'reactstrap'
 
-const PreviewActions = ({ id, setSendSidebarOpen, setAddPaymentOpen }) => {
+export const PreviewActions = ({ id, setSendSidebarOpen, setAddPaymentOpen }) => {
   return (
     <Card className='invoice-action-wrapper'>
       <CardBody>
@@ -23,6 +24,12 @@ const PreviewActions = ({ id, setSendSidebarOpen, setAddPaymentOpen }) => {
       </CardBody>
     </Card>
   )
+}
+
+PreviewActions.propTypes = {
+  id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  setSendSidebarOpen: PropTypes.func,
+  setAddPaymentOpen: PropTypes.func
 }
 
 export default PreviewActions

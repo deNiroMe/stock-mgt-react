@@ -15,6 +15,7 @@ import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 import { useNavigate } from 'react-router-dom'
 import { useForm, Controller } from 'react-hook-form'
+import PropTypes from 'prop-types'
 
 // ** Utils
 import { selectThemeColors } from '@utils'
@@ -41,24 +42,33 @@ export const EditProduct = ({ products, show, setShow }) => {
   } = useForm()
 
   useEffect(() => {
-    const options = suppliers.map(p => {
-      return { value: p.id, label: p.name }
-    })
-   // console.log(options.map(o => o.label).filter(p => product.suppliers.map(s => s.name).includes(p.name)))
-    setValue('suppliers', options[0])
+    const options = suppliers.map(p => ({ value: p.id, label: p.name }))
+    setOptions(options)
+    // Set suppliers based on selected product if exists, else empty
+    let selectedSuppliers = []
+    if (product && Array.isArray(product.suppliers) && product.suppliers.length > 0) {
+      selectedSuppliers = options.filter(opt => product.suppliers.some(s => s.id === opt.value))
+    }
+    setValue('suppliers', selectedSuppliers)
     setValue('id', product.id)
     setValue('date', product.date)
     setValue('name', product.name)
     setValue('price', product.price)
     setValue('purchasePrice', product.purchasePrice)
     setValue('quantity', product.quantity)
-    setOptions(options)
-  }, [product])
+  }, [product, suppliers])
 
   const onSubmit = data => {
-    if(validateFormdata(data)) {
+    // Transform suppliers to array of {id, name}
+    const transformedData = {
+      ...data,
+      suppliers: Array.isArray(data.suppliers)
+        ? data.suppliers.map(s => ({ id: s.value, name: s.label }))
+        : []
+    }
+    if(validateFormdata(transformedData)) {
       dispatch(
-        edit(data)
+        edit(transformedData)
       ).then((action) => {   
         if(action.payload.showError === true){
           return MySwal.fire({
@@ -86,9 +96,9 @@ export const EditProduct = ({ products, show, setShow }) => {
     }
   }
 
-  const onSuppliersSelect = (options) => {
-    let selectedSuppliers = options.map(s =>  { return {id : s.value, name: s.label}})
-    setValue('suppliers', selectedSuppliers)
+  const onSuppliersSelect = (selectedOptions) => {
+    // Store the full option objects for react-select
+    setValue('suppliers', selectedOptions)
   }
 
   const validateFormdata = (data) => {
@@ -227,16 +237,26 @@ export const EditProduct = ({ products, show, setShow }) => {
               <Label className='form-label' for='status'>
                 Supplier:
               </Label>
-              <Select
-                id='status'
-                isMulti
-                isClearable={false}
-                onChange={onSuppliersSelect}
-                className='react-select'
-                classNamePrefix='select'
-                options={options}
-                theme={selectThemeColors}
-                defaultValue={options[0]}
+              <Controller
+                control={control}
+                name='suppliers'
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    id='status'
+                    isMulti
+                    isClearable={false}
+                    onChange={options => {
+                      field.onChange(options)
+                      onSuppliersSelect(options)
+                    }}
+                    className='react-select'
+                    classNamePrefix='select'
+                    options={options}
+                    theme={selectThemeColors}
+                    value={field.value || []}
+                  />
+                )}
               />
             </Col>
             <Col xs={12} className='text-center mt-2 pt-50'>
@@ -260,4 +280,10 @@ export const EditProduct = ({ products, show, setShow }) => {
       </ModalBody>
     </Modal>
   )
+}
+
+EditProduct.propTypes = {
+  products: PropTypes.array.isRequired,
+  show: PropTypes.bool.isRequired,
+  setShow: PropTypes.func.isRequired
 }

@@ -1,5 +1,6 @@
 // ** React Imports
 import { useState } from 'react'
+import PropTypes from 'prop-types'
 
 // ** Third Party Components
 import Flatpickr from 'react-flatpickr'
@@ -14,7 +15,7 @@ import Sidebar from '@components/sidebar'
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 import '@styles/base/pages/app-invoice.scss'
 
-const SidebarAddPayment = ({ open, toggleSidebar }) => {
+export const SidebarAddPayment = ({ open, toggleSidebar }) => {
   // ** States
   const [picker, setPicker] = useState(new Date())
 
@@ -75,6 +76,11 @@ const SidebarAddPayment = ({ open, toggleSidebar }) => {
       </Form>
     </Sidebar>
   )
+}
+
+SidebarAddPayment.propTypes = {
+  toggleSidebar: PropTypes.func,
+  open: PropTypes.bool
 }
 
 export default SidebarAddPayment

@@ -11,10 +11,10 @@ import { Row, Col, Alert } from 'reactstrap'
 
 
 // ** Custom Components
-import Sales from './Operations/Sales'
-import Purchases from './Operations/Purchases'
-import ProductsTabs from './Operations/OperationTabs'
-import InfoCard from './InfoCard/InfoCard'
+import ProductSales from './Mouvements/ProductSales'
+import ProductPurchases from './Mouvements/ProductPurchases'
+import ProductTabs from './Mouvements/ProductTabs'
+import ProductInfoCard from './InfoCard/ProductInfoCard'
 
 // ** Styles
 import '@styles/react/apps/app-users.scss'
@@ -54,18 +54,18 @@ const ProductView = () => {
     <div className='app-user-view'>
       <Row>
         <Col xl='4' lg='5' xs={{ order: 1 }} md={{ order: 0, size: 5 }}>
-          <InfoCard 
+          <ProductInfoCard 
             products={store.products}
             product={store.selectedProduct} 
             editProduct={editProduct}
           />
         </Col>
         <Col xl='8' lg='7' xs={{ order: 0 }} md={{ order: 1, size: 7 }}>
-          <ProductsTabs 
+          <ProductTabs 
           active={active} 
           toggleTab={toggleTab}
-          sales={<Sales type = 'SALE' active={active}/>}
-          purchases={<Purchases type = 'PURCHASE'/>}
+          sales={<ProductSales type = 'SALE' active={active}/>}
+          purchases={<ProductPurchases type = 'PURCHASE'/>}
           />
         </Col>
       </Row>

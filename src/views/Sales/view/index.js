@@ -11,8 +11,9 @@ import { useSelector, useDispatch } from 'react-redux'
 import { Row, Col, Alert } from 'reactstrap'
 
 // ** Invoice Preview Components
-import PreviewCard from './PreviewCard'
-import PreviewActions from './PreviewActions'
+import { PreviewCard, PreviewActions } from './'
+
+// ** Shared Sidebar Components
 import AddPaymentSidebar from '../shared-sidebar/SidebarAddPayment'
 import SendInvoiceSidebar from '../shared-sidebar/SidebarSendInvoice'
 
@@ -27,7 +28,7 @@ const InvoicePreview = () => {
   // * Store
   const dispatch = useDispatch()
   const store = useSelector(state => state.invoices)
-  const items = useSelector(state => state.operations)
+  const items = useSelector(state => state.mouvements)
 
   // ** States
   const [sendSidebarOpen, setSendSidebarOpen] = useState(false)
@@ -41,7 +42,7 @@ const InvoicePreview = () => {
   useEffect(() => {
     //dispatch(getInvoiceItems({ reference: id, type: 'SALE' }))
     dispatch(find(id))
-  }, [ id]);
+  }, [id]);
 
   return store.invoice !== null && store.invoice !== undefined ? (
     <div className='invoice-preview-wrapper'>
@@ -68,3 +69,6 @@ const InvoicePreview = () => {
 }
 
 export default InvoicePreview
+
+export { default as PreviewCard } from './PreviewCard'
+export { default as PreviewActions } from './PreviewActions'

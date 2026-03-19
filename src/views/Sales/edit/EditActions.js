@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom'
 
 // ** Reactstrap Imports
 import { Card, CardBody, Button, Input } from 'reactstrap'
+import PropTypes from 'prop-types'
 
-const EditActions = ({ id, setSendSidebarOpen, setAddPaymentOpen }) => {
+export const EditActions = ({ id, setSendSidebarOpen, setAddPaymentOpen, onSave }) => {
+
   return (
     <Fragment>
       <Card className='invoice-action-wrapper'>
@@ -13,7 +15,7 @@ const EditActions = ({ id, setSendSidebarOpen, setAddPaymentOpen }) => {
           <Button tag={Link} to={`/sales/view/${id}`} color='primary' block outline className='mb-75'>
             Preview
           </Button>
-          <Button color='primary' block outline className='mb-75'>
+          <Button color='primary' block outline className='mb-75' onClick={onSave}>
             Save
           </Button>
           <Button color='primary' block className='mb-75' onClick={() => setSendSidebarOpen(true)}>
@@ -26,6 +28,12 @@ const EditActions = ({ id, setSendSidebarOpen, setAddPaymentOpen }) => {
       </Card>
     </Fragment>
   )
+}
+
+EditActions.propTypes = {
+  id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  setSendSidebarOpen: PropTypes.func,
+  setAddPaymentOpen: PropTypes.func
 }
 
 export default EditActions

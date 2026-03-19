@@ -1,5 +1,6 @@
 // ** React Imports
 import { Fragment, useEffect, useState } from 'react'
+import PropTypes from 'prop-types'
 
 // ** Store & Actions
 import { useSelector, useDispatch } from 'react-redux'
@@ -48,8 +49,9 @@ const AddItems = () => {
   }, [store.products, items])
 
   const onSubmit = data => {
-    if(validateFormdata(data)) {
+    if (validateFormdata(data)) {
       dispatch(addItem(data))
+     // reset({ price: 0, quantity: 0, product: {} })
     }
   }
 
@@ -62,11 +64,15 @@ const AddItems = () => {
       })
       isValid = false
     }
-    if (items.map(p => p.product.name).includes(data.name)) {
+    // Prevent adding duplicate products
+    if (
+      items.some(p => p.product && p.product.name === data.product.name)
+    ) {
       setError('product', {
         type: 'manual',
-        message: t('products.form.errors.name_exists')
+        message: t('cart.form.errors.duplicate_product')
       })
+      isValid = false
     }
     if (data.quantity <= 0) {
       setError('quantity', {
@@ -86,10 +92,16 @@ const AddItems = () => {
   }
 
   const onSelectProduct = option => {
-    // TODO validate product selected
-    setValue('price', option.price)    
-    setValue('quantity', 1)    
+    if (errors.product) reset({
+      price: 0,
+      quantity: 0,
+      product: {}
+    })
+    setValue('price', option.price)
+    setValue('quantity', 1)
     setValue('product', {id: option.id, name: option.name})
+    // Clear product error when selecting a new product
+    
   }
 
   const handleReset = () => {
@@ -115,7 +127,7 @@ const AddItems = () => {
                   classNamePrefix='select'
                   options={options}
                 />
-            {errors.product && <FormFeedback>{errors.product.message}</FormFeedback>}
+            {errors.product && <div className='invalid-feedback d-block'>{errors.product.message}</div>}
           </Col>
         </Row>
 
@@ -166,4 +178,7 @@ const AddItems = () => {
     </Fragment>
   )
 }
+
+AddItems.propTypes = {}
+
 export default AddItems

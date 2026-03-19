@@ -9,7 +9,6 @@ import { useSelector, useDispatch } from 'react-redux'
 // ** Third Party Components
 import { ChevronDown, FileText, Archive } from 'react-feather'
 import { useTranslation } from 'react-i18next'
-import ReactPaginate from 'react-paginate'
 import DataTable from 'react-data-table-component'
 
 // ** Reactstrap Imports
@@ -18,60 +17,11 @@ import { Card, Row, Col,  Input, Button, UncontrolledTooltip } from 'reactstrap'
 // ** Custom components imports
 import { AddProduct } from '../Modal/AddProduct'
 import { EditProduct } from '../Modal/EditProduct'
+import CustomHeader from './components/CustomHeader'
+import CustomPagination from './components/CustomPagination'
 
 // ** Styles
 import '@styles/react/libs/tables/react-dataTable-component.scss'
-
-// ** Table Header
-const CustomHeader = ({ toggleModal, handlePerPage, rowsPerPage, handleFilter, searchTerm, t }) => {  
-  return (
-    <div className='invoice-list-table-header w-100 me-1 ms-50 mt-2 mb-75'>
-      <Row>
-        <Col xl='6' className='d-flex align-items-center p-0'>
-          <div className='d-flex align-items-center w-100'>
-            <label htmlFor='rows-per-page'>{t('app.tables.show')}</label>
-            <Input
-              className='mx-50'
-              type='select'
-              id='rows-per-page'
-              value={rowsPerPage}
-              onChange={handlePerPage}
-              style={{ width: '5rem' }}
-            >
-              <option value='10'>10</option>
-              <option value='25'>25</option>
-              <option value='50'>50</option>
-            </Input>
-            <label htmlFor='rows-per-page'>{t('app.tables.entries')}</label>
-          </div>
-        </Col>
-        <Col
-          xl='6'
-          className='d-flex align-items-sm-center justify-content-xl-end justify-content-start flex-xl-nowrap flex-wrap flex-sm-row flex-column pe-xl-1 p-0 mt-xl-0 mt-1'
-        >
-          <div className='d-flex align-items-center mb-sm-0 mb-1 me-1'>
-            <label className='mb-0' htmlFor='search-invoice'>
-             {t('app.tables.search')}
-            </label>
-            <Input
-              id='search-invoice'
-              className='ms-50 w-100'
-              type='text'
-              value={searchTerm}
-              onChange={e => handleFilter(e.target.value)}
-            />
-          </div>
-
-          <div className='d-flex align-items-center table-header-actions'>           
-            <Button className='add-new-user' color='primary' onClick={toggleModal}>
-              {t('products.form.add')}
-            </Button>
-          </div>
-        </Col>
-      </Row>
-    </div>
-  )
-}
 
 const ProductsList = () => {
    
@@ -109,7 +59,7 @@ const ProductsList = () => {
     },
     {
       name: t('products.table.date'),
-      width: '20%',
+      width: '15%',
       sortField: 'date',
       sortable: true,
       selector: row => row.date
@@ -131,7 +81,7 @@ const ProductsList = () => {
     
     {
       name: '',
-      minWidth: '10%',
+      minWidth: '15%',
       cell: row => (
         <div className='column-action'>
           <Button.Ripple className='btn-icon' color='flat-secondary'
@@ -211,12 +161,13 @@ const ProductsList = () => {
 
   const handleFilter = val => {    
     setSearchTerm(val)
+    setCurrentPage(1) // Reset to first page when filtering
     dispatch(      
       getPaginatedData({
         sort,
         sortColumn,
         q: val,
-        page: currentPage,
+        page: 1, // Always go to first page on filter
         perPage: rowsPerPage
       })      
     )
@@ -243,27 +194,6 @@ const ProductsList = () => {
     )
   }
 
-  const CustomPagination = () => {    
-    const count = Number(Math.ceil(store.total / rowsPerPage))
-    return (
-      <ReactPaginate
-        previousLabel={''}
-        nextLabel={''}
-        pageCount={count || 1}
-        activeClassName='active'
-        forcePage={currentPage !== 0 ? currentPage - 1 : 0}
-        onPageChange={page => handlePagination(page)}
-        pageClassName={'page-item'}
-        nextLinkClassName={'page-link'}
-        nextClassName={'page-item next'}
-        previousClassName={'page-item prev'}
-        previousLinkClassName={'page-link'}
-        pageLinkClassName={'page-link'}
-        containerClassName={'pagination react-paginate justify-content-end my-2 pe-1'}
-      />
-    )
-  }
-
   return (
     <Fragment>
       <Card className='overflow-hidden'>
@@ -277,16 +207,22 @@ const ProductsList = () => {
             columns={columns}
             onSort={handleSort}
             data={dataToRender()}
-            paginationComponent={CustomPagination}
+            paginationComponent={() => (
+              <CustomPagination
+                total={store.total}
+                rowsPerPage={rowsPerPage}
+                currentPage={currentPage}
+                handlePagination={handlePagination}
+              />
+            )}
             sortIcon={<ChevronDown size={10} />}
             subHeaderComponent={
               <CustomHeader
-                store={store}
                 searchTerm={searchTerm}
                 rowsPerPage={rowsPerPage}
                 handleFilter={handleFilter}
                 handlePerPage={handlePerPage}
-                toggleModal={setShow}
+                toggleModal={() => setShow(true)}
                 t={t}
               />
             }

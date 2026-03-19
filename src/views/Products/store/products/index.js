@@ -171,8 +171,8 @@ export const productsSlice = createSlice({
         state.toEditProduct = action.payload.toEditProduct
       })   
       .addCase(edit.fulfilled, (state, action) => {        
-        state.products = action.payload.products
         state.toEditProduct = action.payload.toEditProduct
+        state.showError = action.payload.showError
       })
       .addCase(remove.fulfilled, (state, action) => {
         state.showError = action.payload.showError
@@ -188,3 +188,8 @@ export const productsSlice = createSlice({
 })
 
 export default productsSlice.reducer
+
+// Barrel export for products store
+export * from './productSlice'
+export * from './productThunks'
+export * from './productSelectors'

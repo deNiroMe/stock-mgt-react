@@ -1,33 +1,25 @@
 // ** React Imports
 import { Fragment } from 'react'
 import { useLayoutEffect } from 'react'
-
 // ** translation
 import { useTranslation } from 'react-i18next'
-
 // ** Reactstrap Imports
 import { Nav, NavItem, NavLink, TabContent, TabPane } from 'reactstrap'
-
 // ** Icons Imports
 import { User, Lock } from 'react-feather'
-
 // ** Store & Actions
-import { getOperations } from '../../store/operations'
+import { fetchAllMouvements } from '../../store/mouvements/mouvementsThunks'
 import { useDispatch } from 'react-redux'
+import PropTypes from 'prop-types'
 
-
-const OperationTabs = ({ active, toggleTab, sales, purchases }) => {
-
+const ProductTabs = ({ active, toggleTab, sales, purchases }) => {
   // ** translation
   const { t } = useTranslation()
-
   // dispatch
   const dispatch = useDispatch()
-
   useLayoutEffect(() => {   
-    dispatch( getOperations() )
+    dispatch(fetchAllMouvements())
   }, [dispatch])
-
   return (
     <Fragment>
       <Nav pills className='mb-2'>
@@ -54,7 +46,13 @@ const OperationTabs = ({ active, toggleTab, sales, purchases }) => {
       </TabContent>
     </Fragment>
   )
-
 }
 
-export default OperationTabs
+ProductTabs.propTypes = {
+  active: PropTypes.string.isRequired,
+  toggleTab: PropTypes.func.isRequired,
+  sales: PropTypes.node.isRequired,
+  purchases: PropTypes.node.isRequired
+}
+
+export default ProductTabs

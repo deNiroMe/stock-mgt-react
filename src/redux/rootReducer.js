@@ -10,7 +10,7 @@ import invoices from "../views/Sales/store"
 import purchases from "../views/Purchases/store"
 import payments from "../views/Payments/store"
 
-import operations from "../views/Products/store/operations"
+import mouvements from "../views/Products/store/mouvements"
 
 import users from "../views/Users/store"
 
@@ -26,7 +26,7 @@ const rootReducer = {
     purchases,
     payments,
     users,
-    operations
+    mouvements
 }
 
 export default rootReducer

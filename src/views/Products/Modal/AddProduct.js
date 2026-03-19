@@ -19,6 +19,7 @@ import withReactContent from 'sweetalert2-react-content'
 // ** Utils
 import { selectThemeColors } from '@utils'
 import { formatDate } from '../utils/utils.js'
+import PropTypes from 'prop-types'
 
 export const AddProduct = ({ products, show, setShow }) => {
 
@@ -256,4 +257,10 @@ export const AddProduct = ({ products, show, setShow }) => {
       </ModalBody>
     </Modal>
   )
+}
+
+AddProduct.propTypes = {
+  products: PropTypes.array.isRequired,
+  show: PropTypes.bool.isRequired,
+  setShow: PropTypes.func.isRequired
 }

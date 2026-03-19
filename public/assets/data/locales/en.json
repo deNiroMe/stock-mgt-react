@@ -180,6 +180,7 @@
   "invoices.table.payedAmount" : "Payed Amount",
   "invoices.table.client" : "Client",
   "invoices.table.agent" : "Salses Person",
+  "invoices.form.add": "Add New Invoice",
 
   "purchases.table.reference" : "Reference",
   "purchases.table.date" : "Creation Date",

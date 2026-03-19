@@ -142,6 +142,7 @@
   "invoices.table.payedAmount" : "Montant Payé",
   "invoices.table.client" : "Client",
   "invoices.table.agent" : "Agent",
+  "invoices.form.add": "Ajouter une nouvelle facture",
 
   "payments.table.reference" : "Réference",
   "payments.table.date" : "Date Création",
@@ -174,6 +175,7 @@
   "products.form.errors.purchasePrice": "Prix d'achat invalide",
   "products.form.errors.quantity": "Quantité invalide",
   "products.form.errors.date": "Date invalide",
+  "products.form.errors.duplicate_product": "Ce produit est déjà dans le panier.",
 
   "products.tabs.purchases" : "Opérations d'achat",
   "products.tabs.sales" : "Opérations de vente",

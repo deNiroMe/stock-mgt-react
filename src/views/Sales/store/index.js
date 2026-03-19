@@ -34,6 +34,39 @@ export const add = createAsyncThunk(
     }
 })
 
+export const update = createAsyncThunk(
+  'sales/update',
+  async (order, { dispatch, rejectWithValue }) => {
+    try {
+      // Structure payload like the add method in the cart store
+      // Example: { invoice: { ... }, items: [...] }
+      const items = order.items.map(item => ({
+      price: item.price,
+      quantity: item.quantity,
+      id: item.product.id,
+      name: item.product.name
+    }))
+      const payload = {
+        invoice: {
+          id: order.invoiceId,
+          salesPerson: order.salesPerson,
+          date: order.date,
+          dueDate: order.dueDate,
+          // ...add other invoice fields as needed
+        },
+        items: items
+      }
+      // Uncomment and use your API endpoint as needed
+      // const response = await axios.put(`${URL}/${order.invoiceId}`, payload)
+      // return response.data
+      console.log(payload)
+      return payload
+    } catch (error) {
+      return rejectWithValue(error.response?.data || error)
+    }
+  }
+)
+
 
 export const getAllData = createAsyncThunk(
   'invoices/getAllData', 
@@ -107,7 +140,22 @@ export const invoicesSlice = createSlice({
       .addCase(find.fulfilled, (state, action) => {
         state.invoice = action.payload.invoice
       })
+      .addCase(update.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
+      .addCase(update.fulfilled, (state, action) => {
+        state.loading = false
+        // Optionally update invoices in state here
+      })
+      .addCase(update.rejected, (state, action) => {
+        state.loading = false
+        state.error = action.payload
+      })
   }
 })
+
+export { default as salesReducer } from './salesSlice'
+export * from './salesThunks'
 
 export default invoicesSlice.reducer

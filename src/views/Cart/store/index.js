@@ -12,40 +12,56 @@ export const addCart = createAsyncThunk(
 
     const stateCart = getState().cart
 
-    let client 
-
-    if(stateCart.newClient) {
+    // Prepare client object
+    let client
+    if (stateCart.newClient) {
       client = {
         newClient: true,
         id: stateCart.client.id,
         name: stateCart.client.name,
-        phone:stateCart.client.phone,
-        city: stateCart.client.city
+        phone: stateCart.client.phone || null,
+        city: stateCart.client.city || null
       }
     } else {
       client = {
         newClient: false,
         id: stateCart.client.selectedClient.id,
         name: stateCart.client.selectedClient.name,
+        phone: stateCart.client.selectedClient.phone || null,
+        city: stateCart.client.selectedClient.city || null
       }
     }
 
-    let cart = {
-      ...getState().cart.cartInfo,
-      items: getState().cart.items,
-      client: client
+    // Prepare items array
+    const items = stateCart.items.map(item => ({
+      price: item.price,
+      quantity: item.quantity,
+      id: item.product.id,
+      name: item.product.name
+    }))
+
+    // Prepare cart body
+    const cart = {
+      payedAmount: stateCart.cartInfo.price,
+      date: stateCart.cartInfo.date,
+      time: stateCart.cartInfo.time,
+      paymentMethod: stateCart.cartInfo.method,
+      items,
+      client
     }
-    console.log(cart)
+
     const response = await axios.post(`${URL}/add`, cart)
-    console.log(response)
-})
+    return response.data
+  }
+)
 
 export const cartSlice = createSlice({
   name: 'cart',
   initialState: {
     items: [],
     client: {},
-    cartInfo: {}
+    cartInfo: {},
+    currentStep: 0
   },
   reducers: {
     addItem: (state, action) => {
@@ -59,6 +75,18 @@ export const cartSlice = createSlice({
     addCartDetails: (state, action) => {
       console.log(action.payload)
       state.cartInfo  = action.payload
+    },
+    removeItem: (state, action) => {
+      state.items.splice(action.payload, 1)
+    },
+    setCurrentStep: (state, action) => {
+      state.currentStep = action.payload
+    },
+    resetCart: (state) => {
+      state.items = []
+      state.client = {}
+      state.cartInfo = {}
+      state.currentStep = 0
     }
   }
 })
@@ -66,7 +94,10 @@ export const cartSlice = createSlice({
 export const {
   addItem,
   setClient,
-  addCartDetails
+  addCartDetails,
+  removeItem,
+  setCurrentStep,
+  resetCart
 } = cartSlice.actions
 
 export default cartSlice.reducer
