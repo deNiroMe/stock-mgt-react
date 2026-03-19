@@ -132,6 +132,11 @@
   }
 
   .react-dataTable {
+    header {
+      background-color: $theme-dark-card-bg;
+      color: $theme-dark-body-color;
+    }
+
     .hlidmt {
       background-color: $theme-dark-card-bg;
     }
