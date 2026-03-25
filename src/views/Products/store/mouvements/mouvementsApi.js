@@ -3,4 +3,4 @@ import axios from 'axios'
 
 const BASE_URL = 'http://localhost:8090/api/v1/operations'
 
-export const fetchAllMouvementsApi = () => axios.get(BASE_URL)
+export const fetchAllMouvementsApi = (productId) => axios.get(`${BASE_URL}/product/${productId}`)

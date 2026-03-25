@@ -59,11 +59,12 @@ const ProductView = () => {
           />
         </Col>
         <Col xl='8' lg='7' xs={{ order: 0 }} md={{ order: 1, size: 7 }}>
-          <ProductTabs 
-          active={active} 
-          toggleTab={toggleTab}
-          sales={<ProductSales type = 'SALE' active={active}/>} 
-          purchases={<ProductPurchases type = 'PURCHASE'/>}
+          <ProductTabs
+            active={active}
+            toggleTab={toggleTab}
+            productId={id}
+            sales={<ProductSales type='SALE' active={active}/>}
+            purchases={<ProductPurchases type='PURCHASE'/>}
           />
         </Col>
       </Row>

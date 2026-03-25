@@ -12,14 +12,14 @@ import { fetchAllMouvements } from '../../store/mouvements/mouvementsThunks'
 import { useDispatch } from 'react-redux'
 import PropTypes from 'prop-types'
 
-const ProductTabs = ({ active, toggleTab, sales, purchases }) => {
+const ProductTabs = ({ active, toggleTab, sales, purchases, productId }) => {
   // ** translation
   const { t } = useTranslation()
   // dispatch
   const dispatch = useDispatch()
-  useLayoutEffect(() => {   
-    dispatch(fetchAllMouvements())
-  }, [dispatch])
+  useLayoutEffect(() => {
+    dispatch(fetchAllMouvements(productId))
+  }, [dispatch, productId])
   return (
     <Fragment>
       <Nav pills className='mb-2'>
@@ -52,7 +52,8 @@ ProductTabs.propTypes = {
   active: PropTypes.string.isRequired,
   toggleTab: PropTypes.func.isRequired,
   sales: PropTypes.node.isRequired,
-  purchases: PropTypes.node.isRequired
+  purchases: PropTypes.node.isRequired,
+  productId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired
 }
 
 export default ProductTabs
