@@ -10,15 +10,21 @@ import withReactContent from 'sweetalert2-react-content'
 // ** translation
 import { useTranslation } from 'react-i18next'
 // ** Store & Actions
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from "react-router-dom"
-import { remove, setElementToEdit } from '../../store/products'
+import { remove, setToEditDirect } from '../../store/products'
+import { selectTotalSalesAmount, selectTotalPurchasesAmount } from '../../store/mouvements/mouvementsSelectors'
 // ** Custom Compenents 
 import Avatar from '@components/avatar'
 import { EditProduct } from '../../Modal/EditProduct'
 // ** Styles
 import '@styles/react/libs/react-select/_react-select.scss'
 import PropTypes from 'prop-types'
+
+const formatAmount = value => {
+  if (value >= 10000) return `${(value / 1000).toFixed(value % 1000 === 0 ? 0 : 1)}k`
+  return value.toLocaleString()
+}
 
 const ProductInfoCard = ({ products, product }) => {
   // ** State
@@ -28,11 +34,13 @@ const ProductInfoCard = ({ products, product }) => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const { t } = useTranslation()
+  const totalSalesAmount = useSelector(selectTotalSalesAmount)
+  const totalPurchasesAmount = useSelector(selectTotalPurchasesAmount)
 
   const handleSuspendedClick = () => {
     return MySwal.fire({
       title: t('products.swal.title'),
-      text: t('products.swal.text'),
+      text: `${t('products.swal.text')} "${product.name}"?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonText: t('products.swal.confirmButtonText'),
@@ -67,23 +75,12 @@ const ProductInfoCard = ({ products, product }) => {
             })
           }
         })
-      } else if (result.dismiss === MySwal.DismissReason.cancel) {
-        MySwal.fire({
-          title: t('products.swal.error.title'),
-          text: t('products.swal.error.text'),
-          icon: 'error',
-          customClass: {
-            confirmButton: 'btn btn-danger'
-          }
-        })
       }
     })
   }
 
   const editProduct = () => {
-    dispatch(
-      setElementToEdit(product.id)
-    )
+    dispatch(setToEditDirect(product))
     setShow(true)
   }
 
@@ -123,7 +120,7 @@ const ProductInfoCard = ({ products, product }) => {
                   <Check className='font-medium-2' />
                 </Badge>
                 <div className='ms-75'>
-                  <h4 className='mb-0'>1.23k</h4>
+                  <h4 className='mb-0'>{formatAmount(totalPurchasesAmount)}</h4>
                   <small>{t('products.card.total_purchases')}</small>
                 </div>
               </div>
@@ -132,7 +129,7 @@ const ProductInfoCard = ({ products, product }) => {
                   <Briefcase className='font-medium-2' />
                 </Badge>
                 <div className='ms-75'>
-                  <h4 className='mb-0'>568</h4>
+                  <h4 className='mb-0'>{formatAmount(totalSalesAmount)}</h4>
                   <small>{t('products.card.total_sales')}</small>
                 </div>
               </div>

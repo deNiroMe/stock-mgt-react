@@ -5,14 +5,15 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios'
 
 export const getAllData = createAsyncThunk(
-  'products/getAllData', 
+  'products/getAllData',
   async () => {
     const response = await axios.get('http://localhost:8090/api/v1/products')
-    return { 
-      products: response.data, 
-      total: response.data.length,
-      filteredTotal: response.data.length,
-      filteredProducts: response.data.slice(0, 10)
+    const sorted = [...response.data].sort((a, b) => b.id - a.id)
+    return {
+      products: sorted,
+      total: sorted.length,
+      filteredTotal: sorted.length,
+      filteredProducts: sorted.slice(0, 10)
     }
 })
 
@@ -57,9 +58,8 @@ export const edit = createAsyncThunk(
         showError: false
       }
     }catch(e) {
-      console.log(e)
       return rejectWithValue({
-        errors:e.response.data,
+        errors: e.response?.data ?? e.message,
         showError: true
       })
     }
@@ -77,14 +77,14 @@ export const add = createAsyncThunk(
       }
     }catch(e) {
       return rejectWithValue({
-        errors:e.response.data,
+        errors: e.response?.data ?? e.message,
         showError: true
       })
     }
 })
 
 export const remove = createAsyncThunk(
-  'products/remove', 
+  'products/remove',
   async (productId, {dispatch, rejectWithValue}) => {
     try{
       await axios.delete(`http://localhost:8090/api/v1/products/remove/${productId}`)
@@ -94,7 +94,7 @@ export const remove = createAsyncThunk(
       }
     }catch(e) {
       return rejectWithValue({
-        errors: e.response.data,
+        errors: e.response?.data ?? e.message,
         showError: true
       })
     }
@@ -113,18 +113,23 @@ export const getPaginatedData = createAsyncThunk(
       } = config      
       const queryLowered = q.toLowerCase()
       const dataAsc = [...products].sort((a, b) => {
-        return (a[sortColumn] < b[sortColumn] ? -1 : 1)
+        const valA = a[sortColumn]
+        const valB = b[sortColumn]
+        const numA = Number(valA)
+        const numB = Number(valB)
+        if (!isNaN(numA) && !isNaN(numB)) return numA - numB
+        return String(valA).localeCompare(String(valB))
       })
       const dataToFilter = sort === 'asc' ? dataAsc : dataAsc.reverse()
       const filteredData = dataToFilter.filter(
-        product => product.name.toLowerCase().includes(queryLowered) 
+        product => product.name.toLowerCase().includes(queryLowered)
       )
       let paginatedArray = filteredData.slice((page - 1) * perPage, page * perPage)
-      return {        
-        total: products.length,
+      return {
+        total: filteredData.length,
         filteredProducts: paginatedArray,
         products: products
-      }    
+      }
 })
 
 export const productsSlice = createSlice({
@@ -164,7 +169,7 @@ export const productsSlice = createSlice({
       })
       .addCase(add.rejected, (state, action) => {
         state.errors = action.payload.errors
-        state.showError = action.payload.product
+        state.showError = action.payload.showError
       })
       .addCase(setElementToEdit.fulfilled, (state, action) => {
         state.sidebarOpen = action.payload.sidebarOpen
@@ -183,6 +188,9 @@ export const productsSlice = createSlice({
       })
       .addCase(find.fulfilled, (state, action) => {
         state.selectedProduct = action.payload.selectedProduct
+      })
+      .addCase('products/setToEditDirect', (state, action) => {
+        state.toEditProduct = action.payload
       })
   }
 })

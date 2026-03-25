@@ -6,3 +6,10 @@ export const selectFilteredPurchases = state => state.mouvements.filteredPurchas
 export const selectMouvementsParams = state => state.mouvements.params
 export const selectTotalSales = state => state.mouvements.totalSales
 export const selectTotalPurchases = state => state.mouvements.totalPurchases
+
+// Computed totals: sum of (price * quantity) across all records
+export const selectTotalSalesAmount = state =>
+  state.mouvements.sales.reduce((sum, item) => sum + (item.price ?? 0) * (item.quantity ?? 0), 0)
+
+export const selectTotalPurchasesAmount = state =>
+  state.mouvements.purchases.reduce((sum, item) => sum + (item.price ?? 0) * (item.quantity ?? 0), 0)

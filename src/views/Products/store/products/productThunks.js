@@ -39,7 +39,7 @@ export const addProduct = createAsyncThunk(
       dispatch(fetchAllProducts())
       return { product: response.data, showError: false }
     } catch (e) {
-      return rejectWithValue({ errors: e.response.data, showError: true })
+      return rejectWithValue({ errors: e.response?.data ?? e.message, showError: true })
     }
   }
 )
@@ -52,7 +52,7 @@ export const editProduct = createAsyncThunk(
       dispatch(fetchAllProducts())
       return { product: response.data, toEditProduct: {}, showError: false }
     } catch (e) {
-      return rejectWithValue({ errors: e.response.data, showError: true })
+      return rejectWithValue({ errors: e.response?.data ?? e.message, showError: true })
     }
   }
 )
@@ -65,7 +65,7 @@ export const removeProduct = createAsyncThunk(
       dispatch(fetchAllProducts())
       return { showError: false }
     } catch (e) {
-      return rejectWithValue({ errors: e.response.data, showError: true })
+      return rejectWithValue({ errors: e.response?.data ?? e.message, showError: true })
     }
   }
 )

@@ -233,7 +233,6 @@ export const AddProduct = ({ products, show, setShow }) => {
                 classNamePrefix='select'
                 options={options}
                 theme={selectThemeColors}
-                defaultValue={options[0]}
               />
             </Col>
             <Col xs={12} className='text-center mt-2 pt-50'>

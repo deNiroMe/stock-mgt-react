@@ -113,7 +113,7 @@ const ProductsList = () => {
     dispatch(
       getAllData()
     )    
-  }, [dispatch, store.products.length])
+  }, [dispatch])
 
   // ** Table data to render
   const dataToRender = () => {
@@ -183,14 +183,14 @@ const ProductsList = () => {
   const handleSort = (column, sortDirection) => {
     setSort(sortDirection)
     setSortColumn(column.sortField)
-    dispatch(      
+    dispatch(
       getPaginatedData({
-        sort,
-        sortColumn,
+        sort: sortDirection,
+        sortColumn: column.sortField,
         q: searchTerm,
         page: currentPage,
         perPage: rowsPerPage
-      })      
+      })
     )
   }
 
@@ -207,6 +207,8 @@ const ProductsList = () => {
             columns={columns}
             onSort={handleSort}
             data={dataToRender()}
+            defaultSortFieldId={1}
+            defaultSortAsc={false}
             paginationComponent={() => (
               <CustomPagination
                 total={store.total}

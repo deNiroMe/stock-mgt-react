@@ -155,8 +155,8 @@ export const EditProduct = ({ products, show, setShow }) => {
       <ModalHeader className='bg-transparent' toggle={() => setShow(!show)}></ModalHeader>
       <ModalBody className='px-sm-5 pt-50 pb-5'>
         <div className='text-center mb-2'>
-          <h1 className='mb-1'>{t('products.form.add.title')}</h1>
-          <p>{t('products.form.add.subtitle')}</p>
+          <h1 className='mb-1'>{t('products.form.edit.title')}</h1>
+          <p>{t('products.form.edit.subtitle')}</p>
         </div>
         <Form onSubmit={handleSubmit(onSubmit)}>
           <Controller

@@ -27,72 +27,76 @@ const ProductSales = ({ type, active }) => {
 
   // Fetch mouvements data when the component mounts or currentPage/perPage changes
   useEffect(() => {
-    dispatch(fetchPaginatedMouvements({ type: 'SALE', page: currentPage, perPage }))
+    dispatch(fetchPaginatedMouvements({ type: 'SALE', page: currentPage, perPage, sort: 'desc', sortColumn: 'date' }))
   }, [dispatch, currentPage, perPage])
 
   // Handle page change
   const handlePageChange = (page) => {
     setCurrentPage(page)
-    dispatch(fetchPaginatedMouvements({ type: 'SALE', page, perPage }))
+    dispatch(fetchPaginatedMouvements({ type: 'SALE', page, perPage, sort: 'desc', sortColumn: 'date' }))
   }
 
   // Handle rows per page change
   const handlePerRowsChange = (newPerPage, page) => {
     setPerPage(newPerPage)
     setCurrentPage(page)
-    dispatch(fetchPaginatedMouvements({ type: 'SALE', page, perPage: newPerPage }))
+    dispatch(fetchPaginatedMouvements({ type: 'SALE', page, perPage: newPerPage, sort: 'desc', sortColumn: 'date' }))
   }
 
   // Columns for DataTable
   const columns = [
     {
       name: t('ID'),
-      selector: 'id',
       sortable: true,
+      width: '80px',
+      selector: row => row.id
     },
     {
       name: t('Date'),
-      selector: 'date',
-      minWidth: '150px',
+      width: '150px',
       sortable: true,
+      selector: row => row.date
     },
     {
       name: t('Price'),
-      selector: 'price',
-      sortable: true
+      width: '120px',
+      sortable: true,
+      selector: row => row.price
     },
     {
       name: t('Total Amount'),
-      selector: 'totalAmount',
+      width: '150px',
       sortable: true,
       selector: row => row.price * row.quantity
     },
     {
       name: t('Quantity'),
+      width: '120px',
       sortable: true,
       selector: row => row.quantity
     },
     {
       name: t('Actions'),
       cell: (row) => (
-        <div className="d-flex align-items-center">
-          <Link to={`/mouvements/${row.id}`} id={`view-${row.id}`}>
-            <Eye className="cursor-pointer" size={18} />
+        <div className='d-flex align-items-center'>
+          <Link to={`/mouvements/${row.id}`} id={`view-sale-${row.id}`}>
+            <Eye className='cursor-pointer' size={18} />
           </Link>
-          <UncontrolledTooltip placement="top" target={`view-${row.id}`}>
-            {t('Voir les détails')}
+          <UncontrolledTooltip placement='top' target={`view-sale-${row.id}`}>
+            {t('View Details')}
           </UncontrolledTooltip>
         </div>
-      ),
-    },
+      )
+    }
   ]
 
   return (
-    <div className="app-invoice-list">
-      <Card>
+    <Card>
+      <div className='react-dataTable'>
         <DataTable
           columns={columns}
           data={filteredSales}
+          className='react-dataTable'
           pagination
           paginationServer
           paginationTotalRows={totalSales}
@@ -101,10 +105,9 @@ const ProductSales = ({ type, active }) => {
           onChangePage={handlePageChange}
           onChangeRowsPerPage={handlePerRowsChange}
           sortServer
-          // ...other DataTable props
         />
-      </Card>
-    </div>
+      </div>
+    </Card>
   )
 }
 

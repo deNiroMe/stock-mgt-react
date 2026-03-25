@@ -50,6 +50,7 @@ const Purchases = lazy(() => import("../../views/Purchases/Purchases"))
 const PurchaseView = lazy(() => import("../../views/Purchases/view/index"))
 const PurchaseEdit = lazy(() => import("../../views/Purchases/edit/index"))
 const Benefits = lazy(() => import("../../views/Benefits/Benefits"))
+const OperationView = lazy(() => import("../../views/Products/view/Mouvements/OperationView"))
 
 
 // ------------
@@ -144,6 +145,10 @@ const Routes = [
   {
     path: "/benefits",
     element: <Benefits />
+  },
+  {
+    path: "/mouvements/:id",
+    element: <OperationView />
   },
   {
     path: "/users",

@@ -28,6 +28,9 @@ const productSlice = createSlice({
       const product = state.products.find(p => p.id === action.payload)
       state.toEditProduct = product || {}
       state.sidebarOpen = !!product
+    },
+    setToEditDirect(state, action) {
+      state.toEditProduct = action.payload
     }
   },
   extraReducers: builder => {
@@ -62,5 +65,5 @@ const productSlice = createSlice({
   }
 })
 
-export const { setProductToEdit } = productSlice.actions
+export const { setProductToEdit, setToEditDirect } = productSlice.actions
 export default productSlice.reducer
