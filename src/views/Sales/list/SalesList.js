@@ -84,14 +84,15 @@ const SalesList = () => {
   ]
 
   useEffect(() => {
-    dispatch(getAllData())
-    dispatch(getPaginatedData({
-      sort,
-      sortColumn,
-      q: searchTerm,
-      page: currentPage,
-      perPage: rowsPerPage
-    }))
+    dispatch(getAllData()).then(() => {
+      dispatch(getPaginatedData({
+        sort,
+        sortColumn,
+        q: searchTerm,
+        page: currentPage,
+        perPage: rowsPerPage
+      }))
+    })
   }, [dispatch])
 
   const dataToRender = () => {
@@ -117,14 +118,15 @@ const SalesList = () => {
 
   const handlePerPage = e => {
     const value = parseInt(e.currentTarget.value)
+    setCurrentPage(1)
+    setRowsPerPage(value)
     dispatch(getPaginatedData({
       sort,
       sortColumn,
       q: searchTerm,
-      page: currentPage,
+      page: 1,
       perPage: value
     }))
-    setRowsPerPage(value)
   }
 
   const handleFilter = val => {
@@ -142,8 +144,8 @@ const SalesList = () => {
     setSort(sortDirection)
     setSortColumn(column.sortField)
     dispatch(getPaginatedData({
-      sort,
-      sortColumn,
+      sort: sortDirection,
+      sortColumn: column.sortField,
       q: searchTerm,
       page: currentPage,
       perPage: rowsPerPage

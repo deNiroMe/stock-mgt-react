@@ -69,15 +69,19 @@ export const update = createAsyncThunk(
 
 
 export const getAllData = createAsyncThunk(
-  'invoices/getAllData', 
+  'invoices/getAllData',
   async () => {
     const response = await axios.get(`${URL}`)
+    const sorted = [...response.data].sort((a, b) =>
+      String(b.reference).localeCompare(String(a.reference), undefined, { numeric: true })
+    )
     return {
-      invoices: response.data,
-      filteredInvoices: response.data,
-      total: response.data.length
+      invoices: sorted,
+      filteredInvoices: sorted,
+      total: sorted.length
     }
-})
+  }
+)
 
 export const getPaginatedData = createAsyncThunk(
   'invoices/getPaginatedData', 
@@ -92,21 +96,23 @@ export const getPaginatedData = createAsyncThunk(
     } = config
 
     const queryLowered = q.toLowerCase()
-    const dataAsc = [...orders].sort((a, b) => {
-      return (a[sortColumn] < b[sortColumn] ? -1 : 1)
-    })
+    const dataAsc = [...orders].sort((a, b) =>
+      String(a[sortColumn]).localeCompare(String(b[sortColumn]), undefined, { numeric: true })
+    )
 
     let dataToFilter = sort === 'asc' ? dataAsc : dataAsc.reverse()
-    let filteredData = dataToFilter.filter(
-      order => order.reference.toLowerCase().includes(queryLowered)
+    let filteredData = dataToFilter.filter(order =>
+      order.reference.toLowerCase().includes(queryLowered) ||
+      (order.client?.name ?? '').toLowerCase().includes(queryLowered) ||
+      (order.date ?? '').toLowerCase().includes(queryLowered)
     )
     let paginateArray = filteredData.slice((page - 1) * perPage, page * perPage)
     
     return {
-      total: orders.length,
+      total: filteredData.length,
       filteredInvoices: paginateArray,
       params: config
-    }   
+    }
 })
 
 export const invoicesSlice = createSlice({

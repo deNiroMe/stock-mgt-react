@@ -5,6 +5,8 @@ import PropTypes from 'prop-types'
 import InvoiceHeader from './InvoiceHeader'
 
 const PreviewCard = ({ invoice, items }) => {
+  const subtotal = (items || []).reduce((sum, item) => sum + (item.price ?? 0) * (item.quantity ?? 0), 0)
+
   return invoice !== null ? (
     <Card className='invoice-preview-card'>
       <CardBody className='invoice-padding pb-0'>
@@ -47,10 +49,10 @@ const PreviewCard = ({ invoice, items }) => {
         </thead>
         <tbody>
 
-          {items.map((item, i) => {
-            return <tr key={i}>
+          {(items || []).map((item, i) => (
+            <tr key={i}>
               <td className='py-1'>
-                <p className='card-text fw-bold mb-25'>{item.product.name}</p>
+                <p className='card-text fw-bold mb-25'>{item.product?.name ?? `Product #${item.productId ?? i + 1}`}</p>
               </td>
               <td className='py-1'>
                 <span className='fw-bold'>{item.price}</span>
@@ -59,10 +61,10 @@ const PreviewCard = ({ invoice, items }) => {
                 <span className='fw-bold'>{item.quantity}</span>
               </td>
               <td className='py-1'>
-                <span className='fw-bold'>{item.price * item.quantity}</span>
+                <span className='fw-bold'>{(item.price ?? 0) * (item.quantity ?? 0)}</span>
               </td>
             </tr>
-          })}
+          ))}
 
         </tbody>
       </Table>
@@ -80,20 +82,16 @@ const PreviewCard = ({ invoice, items }) => {
             <div className='invoice-total-wrapper'>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>Subtotal:</p>
-                <p className='invoice-total-amount'>$1800</p>
+                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>Discount:</p>
-                <p className='invoice-total-amount'>$28</p>
-              </div>
-              <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Tax:</p>
-                <p className='invoice-total-amount'>21%</p>
+                <p className='invoice-total-amount'>0</p>
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>Total:</p>
-                <p className='invoice-total-amount'>$1690</p>
+                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
             </div>
           </Col>

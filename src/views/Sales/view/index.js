@@ -40,12 +40,16 @@ const InvoicePreview = () => {
   const toggleSendSidebar = () => setSendSidebarOpen(!sendSidebarOpen)
   const toggleAddSidebar = () => setAddPaymentOpen(!addPaymentOpen)
 
-  // ** Get invoice and its operations on mount
+  // ** Get invoice then fetch its operations using the invoice reference
   useEffect(() => {
-    dispatch(find(id))
-    axios.get(`http://localhost:8090/api/v1/operations/reference/${id}`)
-      .then(res => setOperations(res.data))
-      .catch(() => setOperations([]))
+    dispatch(find(id)).then((action) => {
+      const reference = action.payload?.invoice?.reference
+      if (reference) {
+        axios.get(`http://localhost:8090/api/v1/operations/reference/${reference}`)
+          .then(res => setOperations(res.data))
+          .catch(() => setOperations([]))
+      }
+    })
   }, [id])
 
   return store.invoice !== null && store.invoice !== undefined ? (
