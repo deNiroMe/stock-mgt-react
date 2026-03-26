@@ -4,8 +4,10 @@ import { useParams, Link } from 'react-router-dom'
 
 // ** Store Actions
 import { find } from '../store'
-//import { getInvoiceItems } from '../../Products/ProductStatementLine/store'
 import { useSelector, useDispatch } from 'react-redux'
+
+// ** Axios
+import axios from 'axios'
 
 // ** Reactstrap Imports
 import { Row, Col, Alert } from 'reactstrap'
@@ -21,34 +23,36 @@ import SendInvoiceSidebar from '../shared-sidebar/SidebarSendInvoice'
 import '@styles/base/pages/app-invoice.scss'
 
 const InvoicePreview = () => {
-  
+
   // ** HooksVars
   const { id } = useParams()
 
   // * Store
   const dispatch = useDispatch()
   const store = useSelector(state => state.invoices)
-  const items = useSelector(state => state.mouvements)
 
   // ** States
   const [sendSidebarOpen, setSendSidebarOpen] = useState(false)
   const [addPaymentOpen, setAddPaymentOpen] = useState(false)
+  const [operations, setOperations] = useState([])
 
   // ** Functions to toggle add & send sidebar
   const toggleSendSidebar = () => setSendSidebarOpen(!sendSidebarOpen)
   const toggleAddSidebar = () => setAddPaymentOpen(!addPaymentOpen)
 
-  // ** Get invoice on mount based on id
+  // ** Get invoice and its operations on mount
   useEffect(() => {
-    //dispatch(getInvoiceItems({ reference: id, type: 'SALE' }))
     dispatch(find(id))
-  }, [id]);
+    axios.get(`http://localhost:8090/api/v1/operations/reference/${id}`)
+      .then(res => setOperations(res.data))
+      .catch(() => setOperations([]))
+  }, [id])
 
   return store.invoice !== null && store.invoice !== undefined ? (
     <div className='invoice-preview-wrapper'>
       <Row className='invoice-preview'>
         <Col xl={9} md={8} sm={12}>
-          <PreviewCard invoice={store.invoice} items={items.filteredSales} />
+          <PreviewCard invoice={store.invoice} items={operations} />
         </Col>
         <Col xl={3} md={4} sm={12}>
           <PreviewActions id={id} setSendSidebarOpen={setSendSidebarOpen} setAddPaymentOpen={setAddPaymentOpen} />
