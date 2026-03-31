@@ -70,7 +70,9 @@ const SalesList = () => {
            {t('app.tooltips.view')}
           </UncontrolledTooltip>
 
-          <Button.Ripple className='btn-icon' color='flat-secondary' onClick={() => {}} // TODO: implement edit modal
+          <Button.Ripple className='btn-icon' color='flat-secondary'
+            tag={Link}
+            to={`/sales/edit/${row.id}`}
             id={`edit-tooltip-${row.id}`}
           >
             <Archive size={14} />

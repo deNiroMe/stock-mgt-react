@@ -7,7 +7,7 @@ import { setClient } from '../../store/index'
 import { getAllData } from '../../../Clients/store'
 
 // ** Reactstrap Imports
-import { Col, Input, Form, Button, Label, Row } from 'reactstrap'
+import { Col, Input, Form, Button, Label, Row, FormFeedback } from 'reactstrap'
 
 // ** Third Party Components
 import { useTranslation } from 'react-i18next'
@@ -21,13 +21,15 @@ const AddClient = () => {
   // State
   const [clientSelection, setClientSelection] = useState(false)
   const [options, setOptions] = useState([])
+  const [selectedClientOption, setSelectedClientOption] = useState(null)
+  const [selectError, setSelectError] = useState('')
 
   // ** Store Vars
   const dispatch = useDispatch()
   const store = useSelector(state => state.clients)
   const client = useSelector(state => state.cart.client)
 
-  // translation 
+  // translation
   const { t } = useTranslation()
 
   // form
@@ -35,55 +37,89 @@ const AddClient = () => {
     reset,
     control,
     handleSubmit,
-    setValue,
-    register
+    register,
+    setError,
+    formState: { errors }
   } = useForm()
 
-  // ** Get data on mount
+  // ** Fetch clients on mount if empty
   useEffect(() => {
     dispatch(getAllData())
-    const options = store.clients.map(p => {
-      return { value: p.id, label: p.name }
-    })
-    setOptions(options)
   }, [dispatch])
 
+  // ** Rebuild options whenever clients list changes
+  useEffect(() => {
+    const mapped = store.clients.map(p => ({ value: p.id, label: p.name, ...p }))
+    setOptions(mapped)
+  }, [store.clients])
+
   const onSubmit = data => {
-    // TO DO validate data
-    const client = {
-      newClient : data.new_client === 'yes' ? true : false,
-      selectedClient : data.client,
-      name: data.name,
-      city: data.city,
-      phonenumber: data.phonenumber
+    // Guard: existing client must be selected from dropdown
+    if (clientSelection === false) {
+      if (!selectedClientOption) {
+        setSelectError(t('cart.form.errors.no_client_selected'))
+        return
+      }
     }
-    dispatch(setClient(client))
-    toast.success('Client added to cart successfully!', { position: 'bottom-center' })
+
+    // Guard: new client must have a name
+    if (clientSelection === true) {
+      if (!data.name || !data.name.trim()) {
+        setError('name', { type: 'manual', message: t('cart.form.errors.name_required') })
+        return
+      }
+      // Duplicate check
+      const nameLower = data.name.toLowerCase().trim()
+      const phone = (data.phonenumber || '').trim()
+      const nameMatch = store.clients.find(c => (c.name || '').toLowerCase().trim() === nameLower)
+      const phoneMatch = store.clients.find(c => (c.phonenumber || c.phone || '') === phone && phone !== '')
+      if (nameMatch) {
+        setError('name', { type: 'manual', message: t('cart.form.errors.duplicate_client_name') })
+        return
+      }
+      if (phoneMatch) {
+        setError('phonenumber', { type: 'manual', message: t('cart.form.errors.duplicate_client_phone') })
+        return
+      }
+    }
+
+    const clientPayload = clientSelection === false
+      ? {
+          newClient: false,
+          selectedClient: { id: selectedClientOption.value, name: selectedClientOption.label }
+        }
+      : {
+          newClient: true,
+          name: data.name,
+          city: data.city,
+          phonenumber: data.phonenumber
+        }
+
+    dispatch(setClient(clientPayload))
+    toast.success('Client added to cart successfully!', { position: 'top-center' })
   }
 
-  const onSelectClient = option => { 
-    setValue('client', {id: option.value, name: option.label})
+  const clientConfirmed = !!(
+    (client && client.newClient && client.name) ||
+    (client && client.selectedClient && client.selectedClient.id)
+  )
+
+  const onSelectClient = option => {
+    setSelectedClientOption(option)
+    setSelectError('')
   }
 
   const handleRadioBtnCheck = e => {
     setClientSelection(e.target.value === 'yes')
-    setValue('new_client', e.target.value)
+    setSelectedClientOption(null)
+    setSelectError('')
   }
 
   const handleReset = () => {
-    reset({
-      new_client: 'yes',
-      selectedClient: {},
-      name: '',
-      city: '',
-      phonenumber: ''
-    })
+    reset({ name: '', city: '', phonenumber: '' })
+    setSelectedClientOption(null)
+    setSelectError('')
   }
-
-  const clientSelected = !!(
-    (client && client.newClient && client.name && client.city && client.phonenumber) ||
-    (client && client.selectedClient && client.selectedClient.id)
-  )
 
   return (
     <Fragment>
@@ -97,7 +133,7 @@ const AddClient = () => {
                 value='no'
                 name='new_client'
                 checked={clientSelection === false}
-                onClick={(e) => handleRadioBtnCheck(e)}
+                onClick={handleRadioBtnCheck}
                 {...register('new_client')}
               />
               <Label className='form-check-label' for='select-client-radio'>
@@ -113,7 +149,7 @@ const AddClient = () => {
                 value='yes'
                 name='new_client'
                 checked={clientSelection === true}
-                onClick={(e) => handleRadioBtnCheck(e)}
+                onClick={handleRadioBtnCheck}
                 {...register('new_client')}
               />
               <Label className='form-check-label' for='new-client-radio'>
@@ -122,6 +158,7 @@ const AddClient = () => {
             </div>
           </Col>
         </Row>
+
         {clientSelection === true && (
           <Fragment>
             <Row>
@@ -135,11 +172,10 @@ const AddClient = () => {
                   id='client-name'
                   name='name'
                   render={({ field }) =>
-                    <Input
-                      {...field}
-                    />
+                    <Input invalid={!!errors.name} {...field} />
                   }
                 />
+                {errors.name && <FormFeedback>{errors.name.message}</FormFeedback>}
               </Col>
             </Row>
             <Row>
@@ -153,9 +189,7 @@ const AddClient = () => {
                   id='client-city'
                   name='city'
                   render={({ field }) =>
-                    <Input
-                      {...field}
-                    />
+                    <Input {...field} />
                   }
                 />
               </Col>
@@ -169,34 +203,45 @@ const AddClient = () => {
                   id='client-phonenumber'
                   name='phonenumber'
                   render={({ field }) =>
-                    <Input
-                      {...field}
-                    />
+                    <Input invalid={!!errors.phonenumber} {...field} />
                   }
                 />
-              </Col>
-            </Row>
-          </Fragment>
-        )}
-        {clientSelection === false && (
-          <Fragment>
-            <Row>
-              <Col sm='12' className='mb-4'>
-                <Select
-                onChange={onSelectClient}
-                  className='react-select'
-                  classNamePrefix='select'
-                  isClearable={false}
-                  options={options}
-                />
+                {errors.phonenumber && <FormFeedback>{errors.phonenumber.message}</FormFeedback>}
               </Col>
             </Row>
           </Fragment>
         )}
 
+        {clientSelection === false && (
+          <Fragment>
+            <Row>
+              <Col sm='12' className='mb-4'>
+                <Select
+                  onChange={onSelectClient}
+                  className='react-select'
+                  classNamePrefix='select'
+                  isClearable={false}
+                  options={options}
+                />
+                {selectError && (
+                  <small className='text-danger'>{selectError}</small>
+                )}
+              </Col>
+            </Row>
+          </Fragment>
+        )}
+
+        {!clientConfirmed && (
+          <Row className='mb-50'>
+            <Col>
+              <small className='text-danger'>{t('cart.steps.hint.select_client')}</small>
+            </Col>
+          </Row>
+        )}
+
         <Row className='mb-2'>
-          <Col className='d-flex flex-row-reverse' >
-            <div className='d-flex' >
+          <Col className='d-flex flex-row-reverse'>
+            <div className='d-flex'>
               <Button outline className='me-1' color='secondary' type='reset' onClick={handleReset}>
                 {t('app.buttons.reset')}
               </Button>

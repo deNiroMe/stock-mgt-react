@@ -1,13 +1,18 @@
 // ** React Imports
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
 import PropTypes from 'prop-types'
 
 // ** Third Party Components
 import Flatpickr from 'react-flatpickr'
-import { X, Hash } from 'react-feather'
+import { Trash2, Hash } from 'react-feather'
+import Swal from 'sweetalert2'
+import withReactContent from 'sweetalert2-react-content'
+import { useTranslation } from 'react-i18next'
 
-import { update } from '../store'
+// ** Store Actions
+import { editCart } from '../../../views/Cart/store/index'
 
 // ** Reactstrap Imports
 import { Row, Col, Card, Input, Label, Button, CardBody, CardText, InputGroup, InputGroupText } from 'reactstrap'
@@ -19,17 +24,24 @@ import '@styles/base/pages/app-invoice.scss'
 
 import InvoiceHeader from './InvoiceHeader'
 
-const InvoiceEditCard = ({ invoice, items, onSave }) => {
+const _pad = n => String(n).padStart(2, '0')
+const formatDate = d => `${_pad(d.getDate())}/${_pad(d.getMonth() + 1)}/${d.getFullYear()}`
 
+const InvoiceEditCard = ({ invoice, items }) => {
+  const MySwal = withReactContent(Swal)
+  const { t } = useTranslation()
   const dispatch = useDispatch()
+  const navigate = useNavigate()
 
-  // Use local state for all editable fields
-  const [editedItems, setEditedItems] = useState(items)
-  const [salesperson, setSalesperson] = useState(invoice.salesPerson || '')
+  const [editedItems, setEditedItems] = useState(items || [])
+  const [salesperson, setSalesperson] = useState(invoice.salesPerson?.name || '')
   const [date, setDate] = useState(invoice.date ? new Date(invoice.date) : new Date())
-  const [dueDate, setDueDate] = useState(invoice.dueDate ? new Date(invoice.dueDate) : new Date())
+  const [time, setTime] = useState(invoice.time ?? '')
 
-  // Handle item field changes
+  useEffect(() => {
+    setEditedItems(items || [])
+  }, [items])
+
   const handleItemChange = (index, field, value) => {
     setEditedItems(prev =>
       prev.map((item, i) =>
@@ -42,37 +54,59 @@ const InvoiceEditCard = ({ invoice, items, onSave }) => {
     )
   }
 
-  // Deletes item
   const deleteForm = (e, index) => {
     e.preventDefault()
     setEditedItems(prev => prev.filter((_, i) => i !== index))
   }
 
-  // Salesperson change
-  const handleSalespersonChange = e => {
-    setSalesperson(e.target.value)
+  const handleSalespersonChange = e => setSalesperson(e.target.value)
+  const handleDateChange = dateArr => setDate(dateArr[0])
+  const handleTimeChange = timeArr => {
+    const t = timeArr[0]
+    setTime(`${_pad(t.getHours())}:${_pad(t.getMinutes())}`)
   }
 
-  // Date change
-  const handleDateChange = dateArr => {
-    setDate(dateArr[0])
+  const handleSaveClick = () => {
+    const payload = {
+      id: String(invoice.id),
+      payedAmount: String(invoice.payedAmount ?? ''),
+      date: formatDate(date),
+      time,
+      paymentMethod: invoice.paymentMethod ?? 'CASH',
+      items: editedItems.map(item => ({
+        price: item.price,
+        quantity: item.quantity,
+        id: String(item.product?.id ?? item.id ?? ''),
+        name: item.product?.name ?? item.name ?? ''
+      }))
+    }
+
+    dispatch(editCart(payload))
+      .unwrap()
+      .then(() => {
+        MySwal.fire({
+          icon: 'success',
+          title: t('sales.edit.swal.success.title'),
+          text: t('sales.edit.swal.success.text'),
+          confirmButtonText: t('sales.edit.swal.success.confirmButtonText'),
+          customClass: { confirmButton: 'btn btn-success' }
+        }).then(() => navigate(`/sales/view/${invoice.id}`))
+      })
+      .catch(errMsg => {
+        MySwal.fire({
+          icon: 'error',
+          title: t('sales.edit.swal.error.title'),
+          text: errMsg || t('sales.edit.swal.error.text'),
+          confirmButtonText: t('sales.edit.swal.error.confirmButtonText'),
+          customClass: { confirmButton: 'btn btn-danger' }
+        })
+      })
   }
 
-  // Due date change
-  const handleDueDateChange = dateArr => {
-    setDueDate(dateArr[0])
-  }
-
-  // Save
-  const handleSaveClick = async () => {
-    await dispatch(update({
-      items: editedItems,
-      salesPerson: salesperson,
-      date,
-      dueDate,
-      invoiceId: invoice.id
-    }))
-  }
+  const subtotal = editedItems.reduce(
+    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
+    0
+  )
 
   return (
     <Card className='invoice-preview-card'>
@@ -81,40 +115,42 @@ const InvoiceEditCard = ({ invoice, items, onSave }) => {
         <div className='d-flex justify-content-between flex-md-row flex-column invoice-spacing mt-0'>
           <div>
             <InvoiceHeader />
-            <p className='card-text mb-25'>Office 149, 450 South Brand Brooklyn</p>
-            <p className='card-text mb-25'>San Diego County, CA 91905, USA</p>
-            <p className='card-text mb-0'>+1 (123) 456 7891, +44 (876) 543 2198</p>
+            <p className='card-text mb-25'>{t('sales.invoice.address_line1')}</p>
+            <p className='card-text mb-25'>{t('sales.invoice.address_line2')}</p>
+            <p className='card-text mb-0'>{t('sales.invoice.phone')}</p>
           </div>
           <div className='invoice-number-date mt-md-0 mt-2'>
             <div className='d-flex align-items-center justify-content-md-end mb-1'>
-              <h4 className='invoice-title'>Invoice</h4>
+              <h4 className='invoice-title'>{t('sales.invoice.title')}</h4>
               <InputGroup className='input-group-merge invoice-edit-input-group disabled'>
                 <InputGroupText>
                   <Hash size={15} />
                 </InputGroupText>
                 <Input
-                  type='number'
+                  type='text'
                   className='invoice-edit-input'
-                  value={invoice.id}
-                  placeholder='53634'
+                  value={invoice.reference ?? ''}
+                  placeholder='INV-001'
                   disabled
                 />
               </InputGroup>
             </div>
             <div className='d-flex align-items-center mb-1'>
-              <span className='title'>Date:</span>
+              <span className='title'>{t('sales.invoice.date')}:</span>
               <Flatpickr
                 value={date}
                 onChange={handleDateChange}
                 className='form-control invoice-edit-input date-picker'
+                options={{ dateFormat: 'd/m/Y' }}
               />
             </div>
             <div className='d-flex align-items-center'>
-              <span className='title'>Due Date:</span>
+              <span className='title'>{t('sales.invoice.time')}:</span>
               <Flatpickr
-                value={dueDate}
-                onChange={handleDueDateChange}
-                className='form-control invoice-edit-input due-date-picker'
+                value={time}
+                onChange={handleTimeChange}
+                className='form-control invoice-edit-input'
+                options={{ enableTime: true, noCalendar: true, dateFormat: 'H:i', time_24hr: true }}
               />
             </div>
           </div>
@@ -129,34 +165,34 @@ const InvoiceEditCard = ({ invoice, items, onSave }) => {
         {editedItems.map((item, i) => (
           <Row className='repeater-wrapper' key={i}>
             <Col className='d-flex product-details-border position-relative pe-0' sm='12'>
-              <Row className='w-100 pe-lg-0 pe-1 py-2'>
-                <Col className='mb-lg-0 mt-2' lg='5' sm='12'>
-                  <CardText className='col-title mb-md-50 mb-0'>Item</CardText>
-                  <Input 
-                    type='text' 
-                    value={item.product.name} 
-                    onChange={e => handleItemChange(i, 'name', e.target.value)}
+              <Row className='w-100 pe-lg-0 pe-1 py-2 align-items-end'>
+                <Col className='mb-lg-0 mb-2' lg='5' sm='12'>
+                  <CardText className='col-title mb-1'>{t('sales.invoice.table.item')}</CardText>
+                  <Input
+                    type='text'
+                    value={item.product?.name ?? `Product #${i + 1}`}
+                    disabled
                   />
                 </Col>
-                <Col className='my-lg-0 mt-2' lg='2' sm='12' style={{ marginTop: '1.5rem !important' }} >
-                  <CardText className='col-title mb-md-50 mb-0' >Price</CardText>
-                  <Input 
-                    type='number' 
+                <Col className='mb-lg-0 mb-2' lg='2' sm='12'>
+                  <CardText className='col-title mb-1'>{t('sales.invoice.table.price')}</CardText>
+                  <Input
+                    type='number'
                     value={item.price}
-                    onChange={e => handleItemChange(i, 'price', e.target.value)} 
+                    onChange={e => handleItemChange(i, 'price', e.target.value)}
                   />
                 </Col>
-                <Col className='my-lg-0 my-2' lg='2' sm='12'>
-                  <CardText className='col-title mb-md-2 mb-0'>Qty</CardText>
-                  <Input 
-                    type='number' 
-                    value={item.quantity}  
+                <Col className='mb-lg-0 mb-2' lg='2' sm='12'>
+                  <CardText className='col-title mb-1'>{t('sales.invoice.table.qty')}</CardText>
+                  <Input
+                    type='number'
+                    value={item.quantity}
                     onChange={e => handleItemChange(i, 'quantity', e.target.value)}
                   />
                 </Col>
               </Row>
-              <div className='d-flex justify-content-center border-start invoice-product-actions py-50 px-25'>
-                <X size={18} className='cursor-pointer' onClick={e => deleteForm(e, i)} />
+              <div className='d-flex align-items-end justify-content-center border-start invoice-product-actions pb-2 px-25'>
+                <Trash2 size={18} className='cursor-pointer text-danger' onClick={e => deleteForm(e, i)} />
               </div>
             </Col>
           </Row>
@@ -170,7 +206,7 @@ const InvoiceEditCard = ({ invoice, items, onSave }) => {
           <Col className='mt-md-0 mt-3' md={{ size: '6', order: 1 }} xs={{ size: 12, order: 2 }}>
             <div className='d-flex align-items-center mb-1'>
               <Label for='salesperson' className='form-label'>
-                Salesperson:
+                {t('sales.invoice.salesperson')}:
               </Label>
               <Input
                 type='text'
@@ -179,37 +215,35 @@ const InvoiceEditCard = ({ invoice, items, onSave }) => {
                 value={salesperson}
                 onChange={handleSalespersonChange}
                 placeholder='Edward Crowley'
+                disabled
               />
             </div>
           </Col>
           <Col className='d-flex justify-content-end' md={{ size: '6', order: 2 }} xs={{ size: 12, order: 1 }}>
             <div className='invoice-total-wrapper'>
               <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Subtotal:</p>
-                <p className='invoice-total-amount'>$1800</p>
+                <p className='invoice-total-title'>{t('sales.invoice.subtotal')}:</p>
+                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
               <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Discount:</p>
-                <p className='invoice-total-amount'>$28</p>
-              </div>
-              <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Tax:</p>
-                <p className='invoice-total-amount'>21%</p>
+                <p className='invoice-total-title'>{t('sales.invoice.discount')}:</p>
+                <p className='invoice-total-amount'>0</p>
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Total:</p>
-                <p className='invoice-total-amount'>$1690</p>
+                <p className='invoice-total-title'>{t('sales.invoice.total')}:</p>
+                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
             </div>
           </Col>
         </Row>
-        <Button color='primary' onClick={handleSaveClick}>Save</Button>
+        <div className='d-flex justify-content-end mt-1'>
+          <Button color='primary' onClick={handleSaveClick}>{t('sales.actions.save')}</Button>
+        </div>
       </CardBody>
       {/* /Invoice Total */}
 
-      <span className='invoice-spacing mt-0' ></span>
-
+      <span className='invoice-spacing mt-0'></span>
     </Card>
   )
 }

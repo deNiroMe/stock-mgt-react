@@ -65,11 +65,14 @@ export const getPaginatedData = createAsyncThunk(
 
     let dataToFilter = sort === 'asc' ? dataAsc : dataAsc.reverse()
     let filteredData = dataToFilter.filter(
-      payment => payment.reference.toLowerCase().includes(queryLowered)
+      payment =>
+        payment.reference.toLowerCase().includes(queryLowered) ||
+        (payment.date && payment.date.toLowerCase().includes(queryLowered)) ||
+        (payment.source?.name && payment.source.name.toLowerCase().includes(queryLowered))
     )
     let paginateArray = filteredData.slice((page - 1) * perPage, page * perPage)
     return {
-      total: payments.length,
+      total: filteredData.length,
       filteredPayments: paginateArray,
       params: config
     }    

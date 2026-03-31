@@ -5,6 +5,7 @@ import PropTypes from 'prop-types'
 // ** Store & Actions
 import { useSelector, useDispatch } from 'react-redux'
 import { addItem } from '../../store/index'
+import { getAllData as fetchProducts } from '../../../../views/Products/store/products/index'
 
 // ** Reactstrap Imports
 import { Col, Input, Form, Button, Label, Row, FormFeedback } from 'reactstrap'
@@ -21,6 +22,7 @@ const AddItems = () => {
   const store = useSelector(state => state.products)
   const items = useSelector(state => state.cart.items)
   const [options, setOptions] = useState([])
+  const [selectedProduct, setSelectedProduct] = useState(null)
 
   // translation 
   const { t } = useTranslation()
@@ -39,11 +41,16 @@ const AddItems = () => {
     product: {}
   })
 
-  // ** Get data on mount
+  // ** Reload products if empty on mount
   useEffect(() => {
-    const mapped = store.products.map(p => {
-      return { value: p.id, label: p.name, ...p }
-    })
+    if (store.products.length === 0) {
+      dispatch(fetchProducts())
+    }
+  }, [])
+
+  // ** Rebuild options when products list changes
+  useEffect(() => {
+    const mapped = store.products.map(p => ({ value: p.id, label: p.name, ...p }))
     setOptions(mapped)
     setValue('product', {})
   }, [store.products, items])
@@ -65,26 +72,30 @@ const AddItems = () => {
       isValid = false
     }
     // Prevent adding duplicate products
-    if (
-      items.some(p => p.product && p.product.name === data.product.name)
-    ) {
+    if (items.some(p => p.product && p.product.name === data.product.name)) {
       setError('product', {
         type: 'manual',
         message: t('cart.form.errors.duplicate_product')
       })
       isValid = false
     }
-    if (data.quantity <= 0) {
+    if (data.price <= 0 || isNaN(Number(data.price))) {
+      setError('price', {
+        type: 'manual',
+        message: t('products.form.errors.price')
+      })
+      isValid = false
+    }
+    if (data.quantity <= 0 || isNaN(Number(data.quantity))) {
       setError('quantity', {
         type: 'manual',
         message: t('products.form.errors.quantity')
       })
       isValid = false
-    }
-    if (data.price <= 0) {
-      setError('price', {
+    } else if (selectedProduct && Number(data.quantity) > selectedProduct.quantity) {
+      setError('quantity', {
         type: 'manual',
-        message: t('products.form.errors.price')
+        message: t('cart.form.errors.quantity_exceeds_stock', { max: selectedProduct.quantity })
       })
       isValid = false
     }
@@ -92,24 +103,16 @@ const AddItems = () => {
   }
 
   const onSelectProduct = option => {
-    if (errors.product) reset({
-      price: 0,
-      quantity: 0,
-      product: {}
-    })
+    if (errors.product) reset({ price: 0, quantity: 0, product: {} })
+    setSelectedProduct(option)
     setValue('price', option.price)
     setValue('quantity', 1)
-    setValue('product', {id: option.id, name: option.name})
-    // Clear product error when selecting a new product
-    
+    setValue('product', { id: option.id, name: option.name })
   }
 
   const handleReset = () => {
-    reset({
-      price: 0,
-      quantity: 0,
-      product: {}
-    })
+    setSelectedProduct(null)
+    reset({ price: 0, quantity: 0, product: {} })
   }
 
   return (
@@ -157,7 +160,7 @@ const AddItems = () => {
               control={control}
               id='quantity'
               name='quantity'
-              render={({ field }) => <Input placeholder='Quantity' invalid={errors.price && true} {...field} />}
+              render={({ field }) => <Input placeholder='Quantity' invalid={errors.quantity && true} {...field} />}
             />
             {errors.quantity && <FormFeedback>{errors.quantity.message}</FormFeedback>}
           </Col>

@@ -1,25 +1,27 @@
 // ** React Imports
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
+import { useTranslation } from 'react-i18next'
 
 // ** Reactstrap Imports
 import { Card, CardBody, Button } from 'reactstrap'
 
 export const PreviewActions = ({ id, setSendSidebarOpen, setAddPaymentOpen }) => {
+  const { t } = useTranslation()
   return (
     <Card className='invoice-action-wrapper'>
       <CardBody>
         <Button color='secondary' tag={Link} to='/apps/invoice/print' target='_blank' block outline className='mb-75'>
-          Print
+          {t('sales.actions.print')}
         </Button>
         <Button tag={Link} to={`/sales/edit/${id}`} color='secondary' block outline className='mb-75'>
-          Edit
+          {t('sales.actions.edit')}
         </Button>
         <Button color='primary' block className='mb-75' onClick={() => setSendSidebarOpen(true)}>
-          Add Product
+          {t('sales.actions.add_product')}
         </Button>
         <Button color='success' block onClick={() => setAddPaymentOpen(true)}>
-          Add Payment
+          {t('sales.actions.add_payment')}
         </Button>
       </CardBody>
     </Card>

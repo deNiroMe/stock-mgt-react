@@ -40,15 +40,17 @@ const InvoicePreview = () => {
   const toggleSendSidebar = () => setSendSidebarOpen(!sendSidebarOpen)
   const toggleAddSidebar = () => setAddPaymentOpen(!addPaymentOpen)
 
+  const fetchOperations = (reference) => {
+    axios.get(`http://localhost:8090/api/v1/operations/reference/${reference}`)
+      .then(res => setOperations(res.data))
+      .catch(() => setOperations([]))
+  }
+
   // ** Get invoice then fetch its operations using the invoice reference
   useEffect(() => {
     dispatch(find(id)).then((action) => {
       const reference = action.payload?.invoice?.reference
-      if (reference) {
-        axios.get(`http://localhost:8090/api/v1/operations/reference/${reference}`)
-          .then(res => setOperations(res.data))
-          .catch(() => setOperations([]))
-      }
+      if (reference) fetchOperations(reference)
     })
   }, [id])
 
@@ -62,7 +64,12 @@ const InvoicePreview = () => {
           <PreviewActions id={id} setSendSidebarOpen={setSendSidebarOpen} setAddPaymentOpen={setAddPaymentOpen} />
         </Col>
       </Row>
-      <SendInvoiceSidebar toggleSidebar={toggleSendSidebar} open={sendSidebarOpen} />
+      <SendInvoiceSidebar
+        toggleSidebar={toggleSendSidebar}
+        open={sendSidebarOpen}
+        invoice={store.invoice}
+        onOperationsRefresh={() => fetchOperations(store.invoice?.reference)}
+      />
       <AddPaymentSidebar toggleSidebar={toggleAddSidebar} open={addPaymentOpen} />
     </div>
   ) : (

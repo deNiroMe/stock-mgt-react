@@ -13,11 +13,10 @@ import DataTable from 'react-data-table-component'
 import { useTranslation } from 'react-i18next'
 
 // ** Reactstrap Imports
-import { Card, Row, Col,  Input, Button, UncontrolledTooltip } from 'reactstrap'
+import { Card, Row, Col, Input, Button, UncontrolledTooltip } from 'reactstrap'
 
 // ** Table Header
 const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t }) => {
-  
   return (
     <div className='invoice-list-table-header w-100 me-1 ms-50 mt-2 mb-75'>
       <Row>
@@ -45,7 +44,7 @@ const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t 
         >
           <div className='d-flex align-items-center mb-sm-0 mb-1 me-1'>
             <label className='mb-0' htmlFor='search-invoice'>
-             {t('app.tables.search')}
+              {t('app.tables.search')}
             </label>
             <Input
               id='search-invoice'
@@ -56,8 +55,8 @@ const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t 
             />
           </div>
 
-          <div className='d-flex align-items-center table-header-actions'>           
-            <Button className='add-new-user' color='primary' >
+          <div className='d-flex align-items-center table-header-actions'>
+            <Button className='add-new-user' color='primary'>
               {t('invoices.form.add')}
             </Button>
           </div>
@@ -73,7 +72,7 @@ const Payments = () => {
   const [sort, setSort] = useState('desc')
   const [searchTerm, setSearchTerm] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
-  const [sortColumn, setSortColumn] = useState('name')
+  const [sortColumn, setSortColumn] = useState('reference')
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
   // ** Store Vars
@@ -85,28 +84,34 @@ const Payments = () => {
   const columns = [
     {
       name: t('invoices.table.reference'),
-      width: '20%',
+      width: '18%',
       sortable: true,
       selector: row => row.reference
     },
     {
       name: t('invoices.table.date'),
-      width: '20%',
+      width: '15%',
       sortable: true,
       selector: row => row.date
     },
     {
       name: t('invoices.table.client'),
-      width: '25%',
+      width: '22%',
       sortable: true,
-      selector: row => row.source.name
+      selector: row => row.source?.name
+    },
+    {
+      name: t('invoices.table.type'),
+      width: '15%',
+      sortable: true,
+      selector: row => row.type
     },
     {
       name: t('invoices.table.totalAmount'),
-      width: '20%',
+      width: '15%',
       sortable: true,
       selector: row => row.totalAmount
-    },    
+    },
     {
       name: '',
       minWidth: '15%',
@@ -120,10 +125,10 @@ const Payments = () => {
             <FileText size={14} />
           </Button.Ripple>
           <UncontrolledTooltip placement='top' target={`pw-tooltip-${row.id}`}>
-           {t('app.tooltips.view')}
+            {t('app.tooltips.view')}
           </UncontrolledTooltip>
 
-          <Button.Ripple className='btn-icon' color='flat-secondary' onClick={() => setShow(true)}
+          <Button.Ripple className='btn-icon' color='flat-secondary'
             id={`edit-tooltip-${row.id}`}
           >
             <Archive size={14} />
@@ -138,86 +143,84 @@ const Payments = () => {
 
   // ** Get data on mount
   useEffect(() => {
-    dispatch(
-      getAllData()
-    )
+    dispatch(getAllData()).then(() => {
+      dispatch(getPaginatedData({
+        sort,
+        sortColumn,
+        q: searchTerm,
+        page: currentPage,
+        perPage: rowsPerPage
+      }))
+    })
   }, [dispatch])
 
   // ** Table data to render
   const dataToRender = () => {
-    const filters = {
-      q: searchTerm
-    }
-
-    const isFiltered = Object.keys(filters).some(function (k) {
-      return filters[k].length > 0
-    })
-
+    const filters = { q: searchTerm }
+    const isFiltered = Object.keys(filters).some(k => filters[k].length > 0)
     if (store.payments.length === 0 && isFiltered) {
       return []
-    } else {
-      return store.filteredPayments.slice(0, rowsPerPage)
     }
+    return store.filteredPayments
   }
 
   const handlePagination = page => {
-    dispatch(      
+    dispatch(
       getPaginatedData({
-        sort: sort,
-        sortColumn: sortColumn,
+        sort,
+        sortColumn,
         q: searchTerm,
         page: page.selected + 1,
         perPage: rowsPerPage
-      })      
+      })
     )
     setCurrentPage(page.selected + 1)
   }
 
   const handlePerPage = e => {
     const value = parseInt(e.currentTarget.value)
-    dispatch(      
+    setCurrentPage(1)
+    setRowsPerPage(value)
+    dispatch(
       getPaginatedData({
         sort,
         sortColumn,
         q: searchTerm,
-        page: currentPage,
+        page: 1,
         perPage: value
-      })      
+      })
     )
-    setRowsPerPage(value)
   }
 
-  const handleFilter = val => {    
+  const handleFilter = val => {
     setSearchTerm(val)
-    dispatch(      
+    dispatch(
       getPaginatedData({
         sort,
         sortColumn,
         q: val,
         page: currentPage,
         perPage: rowsPerPage
-      })      
+      })
     )
   }
 
   const handleSort = (column, sortDirection) => {
     setSort(sortDirection)
     setSortColumn(column.sortField)
-    dispatch(      
+    dispatch(
       getPaginatedData({
-        sort,
-        sortColumn,
+        sort: sortDirection,
+        sortColumn: column.sortField,
         q: searchTerm,
         page: currentPage,
         perPage: rowsPerPage
-      })      
+      })
     )
   }
 
   const CustomPagination = () => {
-    
     const count = Number(Math.ceil(store.total / rowsPerPage))
-    
     return (
       <ReactPaginate
         previousLabel={''}
@@ -242,7 +245,7 @@ const Payments = () => {
       <Card className='overflow-hidden'>
         <div className='react-dataTable'>
           <DataTable
-            noHeader         
+            noHeader
             subHeader
             sortServer
             pagination

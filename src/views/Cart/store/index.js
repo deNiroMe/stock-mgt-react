@@ -7,14 +7,14 @@ import axios from 'axios'
 const URL = 'http://localhost:8090/api/v1/cart'
 
 export const addCart = createAsyncThunk(
-  'cart/add', 
-  async (_, {getState}) => {
+  'cart/add',
+  async (_, { getState, rejectWithValue }) => {
 
     const stateCart = getState().cart
 
     // Prepare client object
     let client
-    if (stateCart.newClient) {
+    if (stateCart.client.newClient) {
       client = {
         newClient: true,
         id: stateCart.client.id,
@@ -50,8 +50,26 @@ export const addCart = createAsyncThunk(
       client
     }
 
-    const response = await axios.post(`${URL}/add`, cart)
-    return response.data
+    try {
+      const response = await axios.post(`${URL}/add`, cart)
+      return response.data
+    } catch (err) {
+      const message = err.response?.data?.message || err.message || 'Unknown error'
+      return rejectWithValue(message)
+    }
+  }
+)
+
+export const editCart = createAsyncThunk(
+  'cart/edit',
+  async (payload, { rejectWithValue }) => {
+    try {
+      const response = await axios.patch(`${URL}/edit`, payload)
+      return response.data
+    } catch (err) {
+      const message = err.response?.data?.message || err.message || 'Unknown error'
+      return rejectWithValue(message)
+    }
   }
 )
 

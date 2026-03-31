@@ -1,14 +1,14 @@
 // ** Third Party Components
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, ArrowRight, Trash } from 'react-feather'
-import { Row, Card, CardHeader, CardTitle, Table, Button } from 'reactstrap'
+import { Trash } from 'react-feather'
+import { Row, Card, CardHeader, CardTitle, Table } from 'reactstrap'
 
 // ** Store & Actions
 import { useSelector, useDispatch } from 'react-redux'
 import { removeItem } from '../store'
 import StepNavigation from './StepNavigation'
 
-const ItemsList = ({ stepper }) => {
+const ItemsList = ({ stepper, wizardStep }) => {
   // translation 
   const { t } = useTranslation()
 
@@ -17,8 +17,14 @@ const ItemsList = ({ stepper }) => {
   const client = useSelector(state => state.cart.client)
   const dispatch = useDispatch()
 
-  // Get current step from Redux store for reliable updates
+  // Redux step for normal flow; activeStep prop (from bs-stepper event) covers
+  // direct sidebar navigation which bypasses Redux dispatch
   const currentStep = useSelector(state => state.cart.currentStep || 0)
+  const visibleStep = (wizardStep !== undefined && wizardStep !== null) ? wizardStep : currentStep
+
+  // On the last step SaleSummary owns the full layout — hide the cart panel
+  if (visibleStep === 3) return null
+
   // Determine if a client is selected or new client is filled (for step 1)
   const clientSelected = !!(
     (client && client.newClient && client.name && client.city && client.phonenumber) ||
@@ -52,15 +58,15 @@ const ItemsList = ({ stepper }) => {
                   <td width="10%"> {item.quantity} </td>
                   <td width="20%"> {item.quantity * item.price} </td>
                   <td width="10%">
-                    <Trash className='me-50' size={15} style={{cursor:'pointer'}} onClick={() => dispatch(removeItem(index))} /> 
+                    <Trash className='me-50' size={15} style={{cursor:'pointer'}} onClick={() => dispatch(removeItem(index))} />
                   </td>
                 </tr> )
             }
           </tbody>
-        </Table>        
-        <StepNavigation 
+        </Table>
+        <StepNavigation
           stepper={stepper}
-          step={currentStep}
+          step={visibleStep}
           itemsLength={items.length}
           clientSelected={clientSelected}
         />
