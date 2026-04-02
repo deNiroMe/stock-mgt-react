@@ -1,6 +1,9 @@
 // ** React Imports
 import { useState, useEffect, Fragment } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+
+// ** Styles
+import '@styles/react/libs/tables/react-dataTable-component.scss'
 
 // ** Store & Actions
 import { getAllData, getPaginatedData } from './store'
@@ -16,8 +19,7 @@ import { useTranslation } from 'react-i18next'
 import { Card, Row, Col,  Input, Button, UncontrolledTooltip } from 'reactstrap'
 
 // ** Table Header
-const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t }) => {
-  
+const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t, onAdd }) => {
   return (
     <div className='invoice-list-table-header w-100 me-1 ms-50 mt-2 mb-75'>
       <Row>
@@ -45,7 +47,7 @@ const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t 
         >
           <div className='d-flex align-items-center mb-sm-0 mb-1 me-1'>
             <label className='mb-0' htmlFor='search-invoice'>
-             {t('app.tables.search')}
+              {t('app.tables.search')}
             </label>
             <Input
               id='search-invoice'
@@ -55,9 +57,8 @@ const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t 
               onChange={e => handleFilter(e.target.value)}
             />
           </div>
-
-          <div className='d-flex align-items-center table-header-actions'>           
-            <Button className='add-new-user' color='primary' >
+          <div className='d-flex align-items-center table-header-actions'>
+            <Button className='add-new-user' color='primary' onClick={onAdd}>
               {t('purchases.form.add')}
             </Button>
           </div>
@@ -79,6 +80,7 @@ const Purchases = () => {
   // ** Store Vars
   const dispatch = useDispatch()
   const store = useSelector(state => state.purchases)
+  const navigate = useNavigate()
 
   const { t } = useTranslation()
 
@@ -129,7 +131,9 @@ const Purchases = () => {
            {t('app.tooltips.view')}
           </UncontrolledTooltip>
 
-          <Button.Ripple className='btn-icon' color='flat-secondary' onClick={() => setShow(true)}
+          <Button.Ripple className='btn-icon' color='flat-secondary'
+            tag={Link}
+            to={`/purchases/edit/${row.id}`}
             id={`edit-tooltip-${row.id}`}
           >
             <Archive size={14} />
@@ -144,89 +148,72 @@ const Purchases = () => {
 
   // ** Get data on mount
   useEffect(() => {
-    dispatch(
-      getAllData()
-    )
-    dispatch(      
-          getPaginatedData({
-            sort,
-            sortColumn: sortColumn,
-            q: searchTerm,
-            page: currentPage,
-            perPage: rowsPerPage
-          })      
-        )
+    dispatch(getAllData()).then(() => {
+      dispatch(getPaginatedData({
+        sort,
+        sortColumn,
+        q: searchTerm,
+        page: currentPage,
+        perPage: rowsPerPage
+      }))
+    })
   }, [dispatch])
 
   // ** Table data to render
   const dataToRender = () => {
-    const filters = {
-      q: searchTerm
-    }
-
-    const isFiltered = Object.keys(filters).some(function (k) {
-      return filters[k].length > 0
-    })
-
+    const filters = { q: searchTerm }
+    const isFiltered = Object.keys(filters).some(k => filters[k].length > 0)
     if (store.purchases.length === 0 && isFiltered) {
       return []
-    } else {
-      return store.filteredPurchases.slice(0, rowsPerPage)
     }
+    return store.filteredPurchases
   }
 
   const handlePagination = page => {
-    dispatch(      
-      getPaginatedData({
-        sort: sort,
-        sortColumn: sortColumn,
-        q: searchTerm,
-        page: page.selected + 1,
-        perPage: rowsPerPage
-      })      
-    )
+    dispatch(getPaginatedData({
+      sort,
+      sortColumn,
+      q: searchTerm,
+      page: page.selected + 1,
+      perPage: rowsPerPage
+    }))
     setCurrentPage(page.selected + 1)
   }
 
   const handlePerPage = e => {
     const value = parseInt(e.currentTarget.value)
-    dispatch(      
-      getPaginatedData({
-        sort,
-        sortColumn,
-        q: searchTerm,
-        page: currentPage,
-        perPage: value
-      })      
-    )
+    setCurrentPage(1)
     setRowsPerPage(value)
+    dispatch(getPaginatedData({
+      sort,
+      sortColumn,
+      q: searchTerm,
+      page: 1,
+      perPage: value
+    }))
   }
 
-  const handleFilter = val => {    
+  const handleFilter = val => {
     setSearchTerm(val)
-    dispatch(      
-      getPaginatedData({
-        sort,
-        sortColumn,
-        q: val,
-        page: currentPage,
-        perPage: rowsPerPage
-      })      
-    )
+    dispatch(getPaginatedData({
+      sort,
+      sortColumn,
+      q: val,
+      page: currentPage,
+      perPage: rowsPerPage
+    }))
   }
 
   const handleSort = (column, sortDirection) => {
     setSort(sortDirection)
     setSortColumn(column.sortField)
-    dispatch(      
-      getPaginatedData({
-        sort,
-        sortColumn,
-        q: searchTerm,
-        page: currentPage,
-        perPage: rowsPerPage
-      })      
-    )
+    dispatch(getPaginatedData({
+      sort: sortDirection,
+      sortColumn: column.sortField,
+      q: searchTerm,
+      page: currentPage,
+      perPage: rowsPerPage
+    }))
   }
 
   const CustomPagination = () => {
@@ -276,6 +263,7 @@ const Purchases = () => {
                 rowsPerPage={rowsPerPage}
                 handleFilter={handleFilter}
                 handlePerPage={handlePerPage}
+                onAdd={() => navigate('/create-purchase-cart')}
                 t={t}
               />
             }

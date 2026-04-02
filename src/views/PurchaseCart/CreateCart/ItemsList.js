@@ -1,62 +1,79 @@
 // ** Third Party Components
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, ArrowRight, Trash } from 'react-feather'
-import { Row, Card, CardHeader, CardTitle, Table, Button } from 'reactstrap'
+import { Trash } from 'react-feather'
+import { Row, Card, CardHeader, CardTitle, Table } from 'reactstrap'
 
 // ** Store & Actions
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
+import { removeItem } from '../store'
+import StepNavigation from './StepNavigation'
 
-const ItemsList = ({ stepper }) => {
+const ItemsList = ({ stepper, wizardStep }) => {
 
-  // translation 
   const { t } = useTranslation()
 
   // ** Store Vars
-  const items = useSelector(state => state.cart.items)
+  const items    = useSelector(state => state.cart.items)
+  const supplier = useSelector(state => state.cart.supplier)
+  const dispatch = useDispatch()
+
+  // Redux step for normal flow; wizardStep prop (from bs-stepper event) covers
+  // direct sidebar navigation which bypasses Redux dispatch
+  const currentStep = useSelector(state => state.cart.currentStep || 0)
+  const visibleStep = (wizardStep !== undefined && wizardStep !== null) ? wizardStep : currentStep
+
+  // PurchaseSummary owns the full layout on the last step — hide the cart panel
+  if (visibleStep === 3) return null
+
+  // Supplier is confirmed when a new supplier has a name, or an existing one is selected
+  const supplierSelected = !!(
+    (supplier && supplier.newSupplier && supplier.name) ||
+    (supplier && supplier.selectedSupplier && supplier.selectedSupplier.id)
+  )
 
   return (
     <Row className='mb-2'>
       <Card className='overflow-hidden'>
         <CardHeader>
-          <CardTitle tag='h4'>{ t('app.cart.table.title') }</CardTitle>
+          <CardTitle tag='h4'>{t('app.cart.table.title')}</CardTitle>
         </CardHeader>
         <Table responsive className='mb-2'>
           <thead>
             <tr>
-              <th>{ t('app.cart.table.number') }</th>
-              <th>{ t('app.cart.table.product') }</th>
-              <th>{ t('app.cart.table.price') }</th>
-              <th>{ t('app.cart.table.quantity') }</th>
+              <th>{t('app.cart.table.number')}</th>
+              <th>{t('app.cart.table.product')}</th>
+              <th>{t('app.cart.table.price')}</th>
+              <th>{t('app.cart.table.quantity')}</th>
               <th>Total</th>
               <th></th>
             </tr>
           </thead>
           <tbody>
-            {
-              items.map( (item, index) =>
-                <tr key={index}>
-                  <td width="10%"> {index+1} </td>
-                  <td width="40%"> {item.product.name} </td>
-                  <td width="10%"> {item.price} </td>
-                  <td width="10%"> {item.quantity} </td>
-                  <td width="20%"> {item.quantity * item.price} </td>
-                  <td width="10%">
-                    <Trash className='me-50' size={15} /> 
-                  </td>
-                </tr> )
-            }
+            {items.map((item, index) => (
+              <tr key={index}>
+                <td width='10%'>{index + 1}</td>
+                <td width='40%'>{item.product?.name}</td>
+                <td width='10%'>{item.price}</td>
+                <td width='10%'>{item.quantity}</td>
+                <td width='20%'>{(Number(item.quantity) || 0) * (Number(item.price) || 0)}</td>
+                <td width='10%'>
+                  <Trash
+                    className='me-50'
+                    size={15}
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => dispatch(removeItem(index))}
+                  />
+                </td>
+              </tr>
+            ))}
           </tbody>
-        </Table>        
-        <div className='d-flex justify-content-between mb-3'>
-          <Button color='secondary' className='btn-prev' outline onClick={() => stepper.previous()}>
-            <ArrowLeft size={14} className='align-middle me-sm-25 me-0'></ArrowLeft>
-            <span className='align-middle d-sm-inline-block d-none'>{t('app.buttons.previous')}</span>
-          </Button>
-          <Button color='primary' className='btn-next' onClick={() => stepper.next()}>
-            <span className='align-middle d-sm-inline-block d-none'>{t('app.buttons.next')}</span>
-            <ArrowRight size={14} className='align-middle ms-sm-25 ms-0'></ArrowRight>
-          </Button>
-        </div>
+        </Table>
+        <StepNavigation
+          stepper={stepper}
+          step={visibleStep}
+          itemsLength={items.length}
+          supplierSelected={supplierSelected}
+        />
       </Card>
     </Row>
   )

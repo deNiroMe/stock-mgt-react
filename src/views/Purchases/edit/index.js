@@ -1,63 +1,78 @@
 // ** React Imports
-import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useRef, useState } from 'react'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 
-// ** Store Actions
-import { find } from '../store'
-import { useSelector, useDispatch } from 'react-redux'
+// ** Store
+import { useSelector } from 'react-redux'
+
+// ** Axios
+import axios from 'axios'
+
+// ** Toast
+import toast from 'react-hot-toast'
 
 // ** Reactstrap Imports
 import { Alert, Row, Col } from 'reactstrap'
 
-// ** Invoice Edit Components
+// ** Edit Components
 import EditCard from './EditCard'
 import EditActions from './EditActions'
 import SendInvoiceSidebar from '../shared-sidebar/SidebarSendInvoice'
 import AddPaymentSidebar from '../shared-sidebar/SidebarAddPayment'
 
 const PurchaseEdit = () => {
-  // ** Hooks
   const { id } = useParams()
+  const navigate = useNavigate()
 
-  // * Store
-  const dispatch = useDispatch()
-  const store = useSelector(state => state.invoices)
-  const items = useSelector(state => state.statementLine)
+  // ** Data already in store from the view page — no extra API call needed
+  const store = useSelector(state => state.purchases)
+
+  // ** Ref to EditCard so we can read payload on save
+  const cardRef = useRef(null)
 
   // ** States
-  const [data, setData] = useState(null)
   const [sendSidebarOpen, setSendSidebarOpen] = useState(false)
-  const [addPaymentOpen, setAddPaymentOpen] = useState(false)
+  const [addPaymentOpen, setAddPaymentOpen]   = useState(false)
 
-  // ** Functions to toggle add & send sidebar
   const toggleSendSidebar = () => setSendSidebarOpen(!sendSidebarOpen)
-  const toggleAddSidebar = () => setAddPaymentOpen(!addPaymentOpen)
+  const toggleAddSidebar  = () => setAddPaymentOpen(!addPaymentOpen)
 
-  // ** Get invoice on mount based on id
-  useEffect(() => {
-    //dispatch(getInvoiceItems({reference : id, type : 'SALE'}))
-    dispatch(find(id))
-  }, [])
+  const handleSave = async () => {
+    if (!cardRef.current) return
+    const payload = cardRef.current.getPayload()
+    try {
+      await axios.patch('http://localhost:8090/api/v1/purchase-cart/edit', payload)
+      toast.success('Purchase saved successfully', { position: 'top-center' })
+      navigate(`/purchases/view/${id}`)
+    } catch (err) {
+      toast.error('Failed to save purchase', { position: 'top-center' })
+    }
+  }
 
-  return store.invoice !== null && store.invoice !== undefined ? (
+  return store.purchase?.id || store.purchase?.reference ? (
     <div className='invoice-edit-wrapper'>
       <Row className='invoice-edit'>
         <Col xl={9} md={8} sm={12}>
-          <EditCard invoice={store.invoice} items={items.statementLines}/>
+          <EditCard ref={cardRef} purchase={store.purchase} items={store.operations} />
         </Col>
         <Col xl={3} md={4} sm={12}>
-          <EditActions id={id} setSendSidebarOpen={setSendSidebarOpen} setAddPaymentOpen={setAddPaymentOpen} />
+          <EditActions
+            id={id}
+            onSave={handleSave}
+            setSendSidebarOpen={setSendSidebarOpen}
+            setAddPaymentOpen={setAddPaymentOpen}
+          />
         </Col>
       </Row>
       <SendInvoiceSidebar toggleSidebar={toggleSendSidebar} open={sendSidebarOpen} />
-      <AddPaymentSidebar toggleSidebar={toggleAddSidebar} open={addPaymentOpen} />
+      <AddPaymentSidebar  toggleSidebar={toggleAddSidebar}  open={addPaymentOpen} />
     </div>
   ) : (
     <Alert color='danger'>
-      <h4 className='alert-heading'>Invoice not found</h4>
+      <h4 className='alert-heading'>Purchase not found</h4>
       <div className='alert-body'>
-        Invoice with id: {id} doesn't exist. Check list of all invoices:{' '}
-        <Link to='/apps/invoice/list'>Invoice List</Link>
+        Purchase with id: {id} doesn't exist. Go back to{' '}
+        <Link to='/purchases'>Purchase List</Link>
       </div>
     </Alert>
   )

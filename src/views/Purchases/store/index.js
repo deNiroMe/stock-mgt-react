@@ -4,17 +4,28 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 // ** axios 
 import axios from 'axios'
 
-const URL = 'http://localhost:8090/api/v1/purchases'
+const URL          = 'http://localhost:8090/api/v1/purchases'
+const OPERATIONS_URL = 'http://localhost:8090/api/v1/operations'
+
+export const findOperations = createAsyncThunk(
+  'purchases/findOperations',
+  async (referenceId, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${OPERATIONS_URL}/reference/${referenceId}`)
+      return response.data
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || err.message)
+    }
+  }
+)
 
 export const find = createAsyncThunk(
-  'purchases/find', 
-  async (id) => {  
+  'purchases/find',
+  async (id) => {
     const response = await axios.get(`${URL}/${id}`)
-    let purchase = response.data
-    return {
-      purchase: purchase
-    } 
-})
+    return { purchase: response.data }
+  }
+)
 
 export const add = createAsyncThunk(
   'purchases/add', 
@@ -65,12 +76,15 @@ export const getPaginatedData = createAsyncThunk(
 
     let dataToFilter = sort === 'asc' ? dataAsc : dataAsc.reverse()
     let filteredData = dataToFilter.filter(
-      p => p.reference.toLowerCase().includes(queryLowered)
+      p =>
+        p.reference.toLowerCase().includes(queryLowered) ||
+        (p.date && p.date.toLowerCase().includes(queryLowered)) ||
+        (p.supplier?.name && p.supplier.name.toLowerCase().includes(queryLowered))
     )
     let paginateArray = filteredData.slice((page - 1) * perPage, page * perPage)
-    
+
     return {
-      total: purchases.length,
+      total: filteredData.length,
       filteredPurchases: paginateArray,
       params: config
     }  
@@ -85,6 +99,7 @@ export const purchasesSlice = createSlice({
       supplier: {},
       salesPerson: {}
     },
+    operations: [],
     params: {},
     total: 1
   },
@@ -106,6 +121,9 @@ export const purchasesSlice = createSlice({
       })
       .addCase(find.fulfilled, (state, action) => {
         state.purchase = action.payload.purchase
+      })
+      .addCase(findOperations.fulfilled, (state, action) => {
+        state.operations = action.payload
       })
   }
 })

@@ -78,6 +78,7 @@ export const cartSlice = createSlice({
   initialState: {
     items: [],
     client: {},
+    supplier: {},
     cartInfo: {},
     currentStep: 0
   },
@@ -89,6 +90,10 @@ export const cartSlice = createSlice({
     setClient: (state, action) => {
       console.log(action.payload)
       state.client = action.payload
+    },
+    setSupplier: (state, action) => {
+      console.log(action.payload)
+      state.supplier = action.payload
     },
     addCartDetails: (state, action) => {
       console.log(action.payload)
@@ -103,6 +108,7 @@ export const cartSlice = createSlice({
     resetCart: (state) => {
       state.items = []
       state.client = {}
+      state.supplier = {}
       state.cartInfo = {}
       state.currentStep = 0
     }
@@ -112,6 +118,7 @@ export const cartSlice = createSlice({
 export const {
   addItem,
   setClient,
+  setSupplier,
   addCartDetails,
   removeItem,
   setCurrentStep,

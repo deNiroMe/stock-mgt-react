@@ -191,7 +191,7 @@ const InvoiceEditCard = ({ invoice, items }) => {
                   />
                 </Col>
               </Row>
-              <div className='d-flex align-items-end justify-content-center border-start invoice-product-actions pb-2 px-25'>
+              <div className='d-flex align-items-center justify-content-center border-start invoice-product-actions px-25'>
                 <Trash2 size={18} className='cursor-pointer text-danger' onClick={e => deleteForm(e, i)} />
               </div>
             </Col>

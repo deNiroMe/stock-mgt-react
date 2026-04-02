@@ -1,10 +1,8 @@
 // ** React Imports
 import { useState, useEffect, Fragment } from 'react'
 
-// ** Store & Actions
-
 // ** Reactstrap Imports
-import { Row, Col, Input, Form, Button, Label } from 'reactstrap'
+import { Row, Col, Input, Form, Button, Label, FormFeedback } from 'reactstrap'
 
 // ** Third Party Components
 import Flatpickr from 'react-flatpickr'
@@ -13,53 +11,64 @@ import { useForm, Controller } from 'react-hook-form'
 
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 
-const PaymentInfo = () => {
+const PaymentInfo = ({ stepper, onPaymentInfoConfirmed }) => {
 
   const {
     control,
     setValue,
-    handleSubmit
+    watch,
+    handleSubmit,
+    formState: { errors }
   } = useForm({
-    payment_for: 'client',
-    payedPrice: 0,
-    date: null,
-    time: null,
-    client: {},
-    supplier: {}
+    defaultValues: {
+      payedPrice: '',
+      method: 'CASH',
+      date: '',
+      time: ''
+    }
   })
-  const [picker, setPicker] = useState(new Date())
-  const [basic, setBasic] = useState(new Date())
+
+  const [picker,      setPicker]      = useState(new Date())
+  const [timePicker,  setTimePicker]  = useState(new Date())
+
   const paymentMethods = [
-    { value: 'CASH', label: 'Cash' },
+    { value: 'CASH',        label: 'Cash' },
     { value: 'CREDIT_CARD', label: 'Credit Card' },
-    { value: 'VIREMENT', label: 'Virement' }
+    { value: 'VIREMENT',    label: 'Virement' }
   ]
 
-  useEffect(() => {    
-    setValue('payedPrice', 0)
-    setValue('date', new Date().toLocaleString().substring(0, 10))
-    setValue('time', new Date().toLocaleString().substring(11, 16))
+  useEffect(() => {
+    setValue('date', new Date().toLocaleDateString())
+    setValue('time', new Date().toLocaleTimeString().substring(0, 5))
   }, [])
 
-
+  const payedPrice   = watch('payedPrice')
+  const isNextEnabled = payedPrice !== '' && Number(payedPrice) > 0 && !errors.payedPrice
 
   const onDateChange = date => {
     setPicker(date)
-    setValue('date', date[0].toLocaleString().substring(0, 10))
+    setValue('date', date[0].toLocaleDateString())
   }
 
   const onTimeChange = time => {
-    setBasic(time)
-    setValue('time', time[0].toLocaleString().substring(11, 16))
+    setTimePicker(time)
+    setValue('time', time[0].toLocaleTimeString().substring(0, 5))
   }
 
   const onMethodChange = method => {
     setValue('method', method.value)
   }
 
-
   const onSubmit = data => {
-    console.log(data)
+    if (onPaymentInfoConfirmed) {
+      onPaymentInfoConfirmed({
+        payedPrice: Number(data.payedPrice) || 0,
+        method:     data.method,
+        date:       data.date,
+        time:       data.time
+      })
+    }
+    if (stepper) stepper.next()
   }
 
   return (
@@ -69,22 +78,30 @@ const PaymentInfo = () => {
         <Row>
           <Col md='6' sm='12' className='mb-1'>
             <Label className='form-label' for='payedPrice'>
-              Payed Price
+              Payed Price <span className='text-danger'>*</span>
             </Label>
             <Controller
               control={control}
               name='payedPrice'
-              id='payedPrice'
-              placeholder='Price'
-              render={({ field }) =>
-                <Input type='text'
-                  name='payedPrice'
+              rules={{
+                required: 'Payed price is required',
+                validate: val => Number(val) > 0 || 'Price must be greater than 0'
+              }}
+              render={({ field }) => (
+                <Input
+                  type='number'
                   id='payedPrice'
-                  placeholder='payedPrice'
-                  {...field} />
-              }
+                  placeholder='Enter price'
+                  invalid={!!errors.payedPrice}
+                  {...field}
+                />
+              )}
             />
+            {errors.payedPrice && (
+              <FormFeedback>{errors.payedPrice.message}</FormFeedback>
+            )}
           </Col>
+
           <Col md='6' sm='12' className='mb-1'>
             <Label className='form-label' for='payment_method'>
               Payment Method
@@ -92,37 +109,37 @@ const PaymentInfo = () => {
             <Select
               isClearable={false}
               onChange={onMethodChange}
-              defaultValue={[paymentMethods[0]]}
+              defaultValue={paymentMethods[0]}
               name='method'
               options={paymentMethods}
               className='react-select'
               classNamePrefix='select'
             />
           </Col>
+
           <Col md='6' sm='12' className='mb-1'>
             <Label className='form-label' for='date'>
               Date
             </Label>
             <Flatpickr
               id='date'
-              name="date"
+              name='date'
               className='form-control'
               value={picker}
-              options={{
-                allowInput: true
-              }}
+              options={{ allowInput: true }}
               onChange={onDateChange}
             />
           </Col>
+
           <Col md='6' sm='12' className='mb-1'>
-            <Label className='form-label' for='time'>
+            <Label className='form-label' for='timepicker'>
               Time
             </Label>
             <Flatpickr
-              className='form-control'
-              value={basic}
               id='timepicker'
-              name="time"
+              name='time'
+              className='form-control'
+              value={timePicker}
               readOnly={false}
               options={{
                 allowInput: true,
@@ -135,19 +152,25 @@ const PaymentInfo = () => {
             />
           </Col>
         </Row>
+
         <Row className='mb-1'>
           <Col className='d-flex flex-row-reverse' md={{ size: 9, offset: 3 }}>
-            <Button className='me-1 float-right' color='primary' type='submit'>
-              Submit
+            <Button
+              className='me-1'
+              color='primary'
+              type='submit'
+              disabled={!isNextEnabled}
+            >
+              Next
             </Button>
-            <Button className='me-1 float-right' outline color='secondary' type='reset'>
+            <Button className='me-1' outline color='secondary' type='reset'>
               Cancel
             </Button>
           </Col>
         </Row>
-      </Form>
 
-    </Fragment >
+      </Form>
+    </Fragment>
   )
 }
 

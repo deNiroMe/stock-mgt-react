@@ -91,6 +91,7 @@
   "cart.purchase.form.product.quantity" : "Quantity",
   "cart.purchase.form.product.price" : "Price",
   "cart.purchase.form.product.purchasePrice" : "Purchase Price",
+  "cart.purchase.form.product.sellingPrice" : "Selling Price",
   "cart.purchase.form.product.select_product" : "Select Product",
   "cart.purchase.form.product.add_product" : "Add New Product",
   "cart.purchase.form.supplier.select_supplier" : "Select Supplier",
@@ -108,6 +109,22 @@
   "cart.purchase.stepper.subtitle.select_supplier_info" : "Select/Add supplier",
   "cart.purchase.stepper.title.invoice_details" : "Complete Order",
   "cart.purchase.stepper.subtitle.invoice_details_info" : "Complete order info",
+  "cart.purchase.stepper.title.summary" : "Purchase Summary",
+  "cart.purchase.stepper.subtitle.summary_info" : "Review before submitting",
+
+  "cart.purchase.steps.continue_to_summary" : "Continue to Summary",
+  "cart.purchase.steps.hint.select_products" : "Please select at least one product to continue.",
+  "cart.purchase.steps.hint.select_supplier" : "Please select an existing supplier or add a new one.",
+
+  "cart.purchase.summary.title" : "Purchase Order",
+  "cart.purchase.summary.supplier" : "Supplier",
+  "cart.purchase.summary.submit" : "Submit Purchase",
+
+  "cart.purchase.form.product.added" : "Product added to cart successfully!",
+  "cart.purchase.form.supplier.added" : "Supplier added to cart successfully!",
+  "cart.purchase.form.errors.no_product_selected" : "Please select a product.",
+  "cart.purchase.form.errors.name_required" : "Product name is required.",
+  "cart.purchase.form.errors.quantity_required" : "Please enter a valid quantity.",
 
   "cart.purchase.swal.title" : "Finilize this Order", 
   "cart.purchase.swal.confirmButtonText" : "Yes, Finilize this order!",
@@ -209,6 +226,7 @@
   "purchases.table.payedAmount" : "Payed Amount",
   "purchases.table.supplier" : "Supplier",
   "purchases.table.agent" : "Salses Person",
+  "purchases.form.add" : "Add New Purchase",
 
   "payments.table.reference" : "Reference",
   "payments.table.date" : "Creation Date",
@@ -330,6 +348,27 @@
   "sales.edit.swal.success.confirmButtonText" : "OK",
   "sales.edit.swal.error.title" : "Error",
   "sales.edit.swal.error.text" : "Failed to update sale. Please try again.",
-  "sales.edit.swal.error.confirmButtonText" : "OK"
+  "sales.edit.swal.error.confirmButtonText" : "OK",
+
+  "products.view.table.id"           : "ID",
+  "products.view.table.date"         : "Date",
+  "products.view.table.price"        : "Price",
+  "products.view.table.total_amount" : "Total Amount",
+  "products.view.table.quantity"     : "Quantity",
+  "products.view.table.actions"      : "Actions",
+  "products.view.table.view_details" : "View Details",
+
+  "products.add.swal.error.text"  : "An error occurred while adding the product. Please try again.",
+  "products.edit.swal.error.text" : "An error occurred while editing the product. Please try again.",
+
+  "payments.swal.warning.title"             : "No Items Selected",
+  "payments.swal.warning.text"              : "Please select at least one item to pay.",
+  "payments.swal.warning.confirmButtonText" : "OK",
+  "payments.swal.success.title"             : "Payment Submitted",
+  "payments.swal.success.text"              : "The payment has been recorded successfully.",
+  "payments.swal.success.confirmButtonText" : "View Payment",
+  "payments.swal.error.title"               : "Submission Failed",
+  "payments.swal.error.text"                : "An error occurred while submitting the payment. Please try again.",
+  "payments.swal.error.confirmButtonText"   : "OK"
 
 }

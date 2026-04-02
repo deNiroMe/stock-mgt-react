@@ -1,7 +1,12 @@
 // ** Reactstrap Imports
 import { Card, CardBody, CardText, Row, Col, Table } from 'reactstrap'
 
-const PreviewCard = ({ purchase, items }) => {
+const PreviewCard = ({ purchase, items = [] }) => {
+  const subtotal = items.reduce(
+    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
+    0
+  )
+
   return purchase !== null ? (
     <Card className='invoice-preview-card'>
       <CardBody className='invoice-padding pb-0'>
@@ -58,7 +63,7 @@ const PreviewCard = ({ purchase, items }) => {
                   </g>
                 </g>
               </svg>
-              <h3 className='text-primary invoice-logo'>Vuexy</h3>
+              <h3 className='text-primary invoice-logo'>Stock Manager</h3>
             </div>
             <CardText className='mb-25'>Office 149, 450 South Brand Brooklyn</CardText>
             <CardText className='mb-25'>San Diego County, CA 91905, USA</CardText>
@@ -128,20 +133,16 @@ const PreviewCard = ({ purchase, items }) => {
             <div className='invoice-total-wrapper'>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>Subtotal:</p>
-                <p className='invoice-total-amount'>$1800</p>
+                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>Discount:</p>
-                <p className='invoice-total-amount'>$28</p>
-              </div>
-              <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Tax:</p>
-                <p className='invoice-total-amount'>21%</p>
+                <p className='invoice-total-amount'>0</p>
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>Total:</p>
-                <p className='invoice-total-amount'>$1690</p>
+                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
             </div>
           </Col>

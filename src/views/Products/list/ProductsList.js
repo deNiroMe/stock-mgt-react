@@ -147,16 +147,17 @@ const ProductsList = () => {
 
   const handlePerPage = e => {
     const value = parseInt(e.currentTarget.value)
-    dispatch(      
+    dispatch(
       getPaginatedData({
         sort,
         sortColumn,
         q: searchTerm,
-        page: currentPage,
+        page: 1,
         perPage: value
-      })      
+      })
     )
     setRowsPerPage(value)
+    setCurrentPage(1)
   }
 
   const handleFilter = val => {    

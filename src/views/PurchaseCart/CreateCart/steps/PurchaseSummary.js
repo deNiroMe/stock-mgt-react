@@ -1,0 +1,177 @@
+// ** React Imports
+import PropTypes from 'prop-types'
+
+// ** Store & Actions
+import { useSelector, useDispatch } from 'react-redux'
+import { addPurchase, resetCart, setCurrentStep } from '../../store/index'
+
+// ** Reactstrap Imports
+import { CardText, Row, Col, Table, Button } from 'reactstrap'
+
+// ** Third Party
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
+import { ArrowLeft } from 'react-feather'
+import Swal from 'sweetalert2'
+import withReactContent from 'sweetalert2-react-content'
+
+const PurchaseSummary = ({ stepper }) => {
+  const MySwal = withReactContent(Swal)
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
+
+  const items    = useSelector(state => state.cart.items)
+  const supplier = useSelector(state => state.cart.supplier)
+  const cartInfo = useSelector(state => state.cart.cartInfo)
+
+  const isNewSupplier  = !!supplier.newSupplier
+  const supplierName   = isNewSupplier
+    ? (supplier.name ?? '—')
+    : (supplier.selectedSupplier?.name ?? '—')
+
+  const subtotal = items.reduce(
+    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
+    0
+  )
+
+  const displayDate   = cartInfo.date   ?? new Date().toLocaleDateString()
+  const displayMethod = cartInfo.method ?? 'CASH'
+
+  const handlePrev = () => {
+    if (stepper && stepper.previous) stepper.previous()
+    dispatch(setCurrentStep(2))
+  }
+
+  const handleSubmitPurchase = () => {
+    dispatch(addPurchase())
+      .unwrap()
+      .then((reference) => {
+        MySwal.fire({
+          icon: 'success',
+          title: t('cart.purchase.swal.success.title'),
+          text:  t('cart.purchase.swal.success.text'),
+          confirmButtonText: t('cart.purchase.swal.success.confirmButtonText'),
+          customClass: { confirmButton: 'btn btn-success' }
+        }).then(() => {
+          dispatch(resetCart())
+          dispatch(setCurrentStep(0))
+          navigate(`/purchases/view/${reference}`)
+        })
+      })
+      .catch(err => {
+        const errMsg = typeof err === 'string' ? err : (err?.message || t('cart.purchase.swal.error.text'))
+        MySwal.fire({
+          icon: 'error',
+          title: t('cart.purchase.swal.error.title'),
+          text:  errMsg,
+          confirmButtonText: t('cart.purchase.swal.error.confirmButtonText'),
+          customClass: { confirmButton: 'btn btn-danger' }
+        })
+      })
+  }
+
+  return (
+    <div>
+
+      {/* ── Header: supplier + order meta ── */}
+      <div className='d-flex justify-content-between flex-md-row flex-column invoice-spacing mt-0'>
+        <div>
+          <h4 className='fw-bold mb-25'>{t('cart.purchase.summary.title')}</h4>
+          <CardText className='mb-25'>{t('sales.invoice.address_line1')}</CardText>
+          <CardText className='mb-25'>{t('sales.invoice.address_line2')}</CardText>
+          <CardText className='mb-0'>{t('sales.invoice.phone')}</CardText>
+        </div>
+        <div className='mt-md-0 mt-2'>
+          <div className='mb-25'>
+            <span className='fw-bold'>{t('sales.invoice.date')} :</span>
+            <span className='ms-75'>{displayDate}</span>
+          </div>
+          <div className='mb-25'>
+            <span className='fw-bold'>{t('cart.purchase.summary.supplier')} :</span>
+            <span className='ms-75'>{supplierName}</span>
+          </div>
+          <div className='mb-0'>
+            <span className='fw-bold'>{t('sales.invoice.payment')} :</span>
+            <span className='ms-75'>{displayMethod}</span>
+          </div>
+        </div>
+      </div>
+
+      <hr className='invoice-spacing' />
+
+      {/* ── Product table ── */}
+      <Table responsive>
+        <thead>
+          <tr>
+            <th className='py-1'>{t('sales.invoice.table.product')}</th>
+            <th className='py-1'>{t('cart.purchase.form.product.purchasePrice')}</th>
+            <th className='py-1'>{t('sales.invoice.table.quantity')}</th>
+            <th className='py-1'>{t('sales.invoice.table.total')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item, i) => (
+            <tr key={i}>
+              <td className='py-1'>
+                <p className='card-text fw-bold mb-25'>{item.product?.name ?? `Product #${i + 1}`}</p>
+              </td>
+              <td className='py-1'><span className='fw-bold'>{item.price}</span></td>
+              <td className='py-1'><span className='fw-bold'>{item.quantity}</span></td>
+              <td className='py-1'>
+                <span className='fw-bold'>{(Number(item.price) || 0) * (Number(item.quantity) || 0)}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+
+      {/* ── Totals + buttons ── */}
+      <Row className='invoice-sales-total-wrapper mb-2'>
+        <Col className='d-flex align-items-start' md='6'>
+          <CardText className='mb-0'>
+            <span className='fw-bold'>{t('cart.summary.paid_amount')} :</span>
+            <span className='ms-75'>{cartInfo.price}</span>
+          </CardText>
+        </Col>
+        <Col className='d-flex justify-content-end' md='6'>
+          <div style={{ minWidth: '160px' }}>
+            <div className='d-flex justify-content-between mb-25'>
+              <span>{t('sales.invoice.subtotal')} :</span>
+              <span className='fw-bold ms-2'>{subtotal.toLocaleString()}</span>
+            </div>
+            <div className='d-flex justify-content-between mb-25'>
+              <span>{t('sales.invoice.discount')} :</span>
+              <span className='fw-bold ms-2'>0</span>
+            </div>
+            <hr className='my-50' />
+            <div className='d-flex justify-content-between'>
+              <span className='fw-bold'>{t('sales.invoice.total')} :</span>
+              <span className='fw-bold ms-2'>{subtotal.toLocaleString()}</span>
+            </div>
+          </div>
+        </Col>
+      </Row>
+
+      <hr className='my-50' />
+
+      {/* ── Navigation buttons ── */}
+      <div className='d-flex justify-content-between pt-50'>
+        <Button color='secondary' outline onClick={handlePrev}>
+          <ArrowLeft size={14} className='align-middle me-25' />
+          <span className='align-middle'>{t('app.buttons.previous')}</span>
+        </Button>
+        <Button color='success' onClick={handleSubmitPurchase}>
+          {t('cart.purchase.summary.submit')}
+        </Button>
+      </div>
+
+    </div>
+  )
+}
+
+PurchaseSummary.propTypes = {
+  stepper: PropTypes.object
+}
+
+export default PurchaseSummary

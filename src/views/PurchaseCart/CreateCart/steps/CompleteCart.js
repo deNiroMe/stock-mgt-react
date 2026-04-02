@@ -1,232 +1,186 @@
 // ** React Imports
-import { useEffect, useState } from 'react'
+import { useState, useEffect } from 'react'
+import PropTypes from 'prop-types'
 
 // ** Store & Actions
-import { addCartDetails } from '../../store/index'
-//import { addAll } from '../../../Products/ProductStatementLine/store'
-import { add as addInvoice } from '../../../Sales/store'
+import { addCartDetails, setCurrentStep } from '../../store/index'
 import { useSelector, useDispatch } from 'react-redux'
 
 // ** Reactstrap Imports
 import { Row, Col, Input, Form, Button, Label } from 'reactstrap'
 
 // ** Third Party Components
-import Swal from 'sweetalert2'
 import Flatpickr from 'react-flatpickr'
 import Select from 'react-select'
 
 // ** Third Party hooks
 import { useTranslation } from 'react-i18next'
 import { useForm, Controller } from 'react-hook-form'
-import { useNavigate } from "react-router-dom";
-import withReactContent from 'sweetalert2-react-content'
+import { ArrowRight } from 'react-feather'
 
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 
-const CompleteCart = () => {
+const paymentMethods = [
+  { value: 'CASH', label: 'Cash' },
+  { value: 'CREDIT_CARD', label: 'Credit Card' },
+  { value: 'VIREMENT', label: 'Virement' }
+]
 
-  const MySwal = withReactContent(Swal)
-  const [picker, setPicker] = useState(new Date())
-  const [basic, setBasic] = useState(new Date())
-  const paymentMethods = [
-    { value: 'CASH', label: 'Cash' },
-    { value: 'CREDIT_CARD', label: 'Credit Card' },
-    { value: 'VIREMENT', label: 'Virement' }
-  ]
-
-  // translation 
+const CompleteCart = ({ stepper }) => {
   const { t } = useTranslation()
+  const dispatch = useDispatch()
 
-  const navigate = useNavigate()
+  const cartInfo = useSelector(state => state.cart.cartInfo)
+
+  const [picker, setPicker] = useState(
+    cartInfo.date ? new Date(cartInfo.date) : new Date()
+  )
+  const [basic, setBasic] = useState(new Date())
+
+  const _now = new Date()
+  const _pad = n => String(n).padStart(2, '0')
+  const initialTime = cartInfo.time ?? `${_pad(_now.getHours())}:${_pad(_now.getMinutes())}`
+  const initialDate = cartInfo.date ?? `${_pad(_now.getDate())}/${_pad(_now.getMonth() + 1)}/${_now.getFullYear()}`
 
   const {
-    reset,
     control,
     setValue,
-    handleSubmit
-  } = useForm()
+    getValues,
+    formState: { errors }
+  } = useForm({
+    defaultValues: {
+      price: cartInfo.price ?? '',
+      method: cartInfo.method ?? 'CASH',
+      date: initialDate,
+      time: initialTime
+    }
+  })
 
-  // ** Store Vars
-  const dispatch = useDispatch()
-  const items = useSelector(state => state.cart.items)
-  const client = useSelector(state => state.cart.client)
-  const order = useSelector(state => state.cart.cartInfo)
-
-  // ** Get data on mount
   useEffect(() => {
-    setValue('date', new Date().toLocaleString().substring(0,10))
-    setValue('time', new Date().toLocaleString().substring(11,16))
-  }, [items])
+    setValue('date', initialDate)
+    setValue('time', initialTime)
+  }, [])
 
-  const onSubmit = data => {
-    dispatch(addCartDetails(data))
-    return MySwal.fire({
-      title: t('cart.swal.title'),
-      icon: 'info',
-      showCancelButton: true,
-      confirmButtonText: t('cart.swal.confirmButtonText'),
-      customClass: {
-        confirmButton: 'btn btn-primary',
-        cancelButton: 'btn btn-outline-danger ms-1'
-      },
-      buttonsStyling: false
-    }).then(function (result) {
-      if (result.value) {
-        const ref = Math.floor(Math.random() * 1100) + 3
-        const list = items.map((item,i) => {
-          return {
-            id: ref+i,
-            type: "PURCHASE",
-            date: order.date,
-            time: order.time,
-            referenceId: ref,
-            price: item.price,
-            quantity: item.quantity,
-            product:  item.product
-          }
-        })
-        const a = {
-          id: ref,
-          reference: `REF0${ref}`,
-          totalAmount: 186.46,
-          payedAmount: 113.99,
-          date: order.date,
-          time: order.time,
-          client: client.selectedClient,
-          salesPerson: {
-            "id": 0,
-            "name": "Hannah Joyner"
-          }
-        }
-        console.log(list)
-        console.log(a)
-       // dispatch( addAll(list) )
-        dispatch( addInvoice(a) )        
-        MySwal.fire({
-          icon: 'success',
-          title: t('cart.swal.success.title'),
-          text: t('cart.swal.success.text'),
-          confirmButtonText: t('cart.swal.success.confirmButtonText'),
-          customClass: {
-            confirmButton: 'btn btn-success'
-          }
-        })
-        .then(function () { navigate("/sales"); })
-      } 
-      else if (result.dismiss === MySwal.DismissReason.cancel) {
-        MySwal.fire({          
-          title: t('cart.swal.error.title'),
-          text: t('cart.swal.error.text'),
-          icon: 'error',
-          customClass: {
-            confirmButton: 'btn btn-success'
-          }
-        })
-      }
-    })
+  const handleContinue = () => {
+    dispatch(addCartDetails(getValues()))
+    if (stepper && stepper.next) stepper.next()
+    dispatch(setCurrentStep(3))
   }
 
-  const onDateChange = date => { 
+  const onDateChange = date => {
     setPicker(date)
-    setValue('date', date[0].toLocaleString().substring(0,10))
+    const d = date[0]
+    setValue('date', `${_pad(d.getDate())}/${_pad(d.getMonth() + 1)}/${d.getFullYear()}`)
   }
 
   const onTimeChange = time => {
     setBasic(time)
-    setValue('time', time[0].toLocaleString().substring(11,16))
+    const tm = time[0]
+    setValue('time', `${_pad(tm.getHours())}:${_pad(tm.getMinutes())}`)
   }
 
   const onMethodChange = method => {
     setValue('method', method.value)
   }
 
-  const handleReset = () => {
-    reset({})
-  }
+  const defaultMethod = paymentMethods.find(m => m.value === (cartInfo.method ?? 'CASH')) ?? paymentMethods[0]
 
   return (
-    <Form onSubmit={handleSubmit(onSubmit)}>
-      <Row>
-        <Col md='6' sm='12' className='mb-1'>
-          <Label className='form-label' for='price'>
-            { t('cart.form.detail.price') }
-          </Label>
-          <Controller
-            control={control}
-            name='price'
-            id='price'
-            placeholder='Price'
-            render={({ field }) =>
-              <Input type='text'
-                name='price'
-                id='price'
-                placeholder='Price'
-                {...field} />
-            }
-          />
+    <div>
+      <Form>
+        <Row>
+          <Col md='6' sm='12' className='mb-1'>
+            <Label className='form-label' for='price'>
+              {t('cart.purchase.form.detail.price')}
+            </Label>
+            <Controller
+              control={control}
+              name='price'
+              render={({ field }) =>
+                <Input
+                  type='number'
+                  step='0.01'
+                  min='0'
+                  placeholder='0.00'
+                  {...field}
+                />
+              }
+            />
+          </Col>
 
-        </Col>
-        <Col md='6' sm='12' className='mb-1'>
-          <Label className='form-label' for='payment_method'>
-          { t('cart.form.detail.payment_method') }
-          </Label>
-          <Select
+          <Col md='6' sm='12' className='mb-1'>
+            <Label className='form-label' for='payment_method'>
+              {t('cart.purchase.form.detail.payment_method')}
+            </Label>
+            <Select
               isClearable={false}
               onChange={onMethodChange}
-              defaultValue={[paymentMethods[0]]}
+              defaultValue={defaultMethod}
               name='method'
               options={paymentMethods}
               className='react-select'
               classNamePrefix='select'
             />
-        </Col>
-        <Col md='6' sm='12' className='mb-1'>
-          <Label className='form-label' for='date'>
-          { t('cart.form.detail.date') }
-          </Label>
-          <Flatpickr
-            id='date'
-            name="date"
-            className='form-control'
-            value={picker}
-            options={{
-              allowInput: true
-            }}
-            onChange={onDateChange}
-          />
-        </Col>
-        <Col md='6' sm='12' className='mb-1'>
-          <Label className='form-label' for='time'>
-          { t('cart.form.detail.time') }
-          </Label>
-          <Flatpickr
-            className='form-control'
-            value={basic}
-            id='timepicker'
-            name="time"
-            readOnly={false}
-            options={{
-              allowInput: true,
-              enableTime: true,
-              noCalendar: true,
-              dateFormat: 'H:i',
-              time_24hr: true
-            }}
-            onChange={onTimeChange}
-          />
-        </Col>
-        <Col sm='12' className='mb-1'>
-          <div className='d-flex flex-row-reverse'>
-            <Button color='primary' type='submit'>
-             { t('app.buttons.submit') }
-            </Button>
-            <Button outline color='secondary' className='me-1' type='reset'>
-             { t('app.buttons.reset') }
-            </Button>
-          </div>
-        </Col>
-      </Row>
-    </Form>
+          </Col>
+
+          <Col md='6' sm='12' className='mb-1'>
+            <Label className='form-label' for='date'>
+              {t('cart.purchase.form.detail.date')}
+            </Label>
+            <Flatpickr
+              id='date'
+              name='date'
+              className='form-control'
+              value={picker}
+              options={{ allowInput: true, dateFormat: 'd/m/Y' }}
+              onChange={onDateChange}
+            />
+          </Col>
+
+          <Col md='6' sm='12' className='mb-1'>
+            <Label className='form-label' for='time'>
+              {t('cart.purchase.form.detail.time')}
+            </Label>
+            <Flatpickr
+              className='form-control'
+              value={basic}
+              id='timepicker'
+              name='time'
+              readOnly={false}
+              options={{
+                allowInput: true,
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: 'H:i',
+                time_24hr: true
+              }}
+              onChange={onTimeChange}
+            />
+          </Col>
+
+          <Col sm='12' className='mb-1'>
+            <div className='d-flex flex-row-reverse'>
+              <Button
+                type='button'
+                color='primary'
+                className='btn-next'
+                onClick={handleContinue}
+              >
+                <span className='align-middle d-sm-inline-block d-none me-25'>
+                  {t('app.buttons.next')}
+                </span>
+                <ArrowRight size={14} className='align-middle' />
+              </Button>
+            </div>
+          </Col>
+        </Row>
+      </Form>
+    </div>
   )
 }
+
+CompleteCart.propTypes = {
+  stepper: PropTypes.object
+}
+
 export default CompleteCart

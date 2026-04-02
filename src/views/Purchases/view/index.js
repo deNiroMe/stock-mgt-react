@@ -3,8 +3,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 
 // ** Store Actions
-import { find } from '../store'
-//import { getInvoiceItems } from '../../Products/ProductStatementLine/store'
+import { find, findOperations } from '../store'
 import { useSelector, useDispatch } from 'react-redux'
 
 // ** Reactstrap Imports
@@ -27,7 +26,6 @@ const PurchasePreview = () => {
   // * Store
   const dispatch = useDispatch()
   const store = useSelector(state => state.purchases)
-  const items = useSelector(state => state.mouvements)
 
   // ** States
   const [sendSidebarOpen, setSendSidebarOpen] = useState(false)
@@ -37,23 +35,34 @@ const PurchasePreview = () => {
   const toggleSendSidebar = () => setSendSidebarOpen(!sendSidebarOpen)
   const toggleAddSidebar = () => setAddPaymentOpen(!addPaymentOpen)
 
-  // ** Get invoice on mount based on id
+  // ** Fetch purchase by id on mount
   useEffect(() => {
-  //  dispatch(getInvoiceItems({ reference: id, type: 'PURCHASE' }))
     dispatch(find(id))
-  }, [dispatch, id]);
+  }, [dispatch, id])
+
+  // ** Once purchase loads, fetch its operations by reference
+  useEffect(() => {
+    if (store.purchase?.reference) {
+      dispatch(findOperations(store.purchase.reference))
+    }
+  }, [dispatch, store.purchase?.reference])
 
   return store.purchase !== null && store.purchase !== undefined ? (
     <div className='invoice-preview-wrapper'>
       <Row className='invoice-preview'>
         <Col xl={9} md={8} sm={12}>
-          <PreviewCard purchase={store.purchase} items={items.filteredPurchases} />
+          <PreviewCard purchase={store.purchase} items={store.operations} />
         </Col>
         <Col xl={3} md={4} sm={12}>
           <PreviewActions id={id} setSendSidebarOpen={setSendSidebarOpen} setAddPaymentOpen={setAddPaymentOpen} />
         </Col>
       </Row>
-      <SendInvoiceSidebar toggleSidebar={toggleSendSidebar} open={sendSidebarOpen} />
+      <SendInvoiceSidebar
+        toggleSidebar={toggleSendSidebar}
+        open={sendSidebarOpen}
+        purchase={store.purchase}
+        onOperationsRefresh={() => dispatch(findOperations(store.purchase?.reference))}
+      />
       <AddPaymentSidebar toggleSidebar={toggleAddSidebar} open={addPaymentOpen} />
     </div>
   ) : (

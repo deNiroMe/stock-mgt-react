@@ -47,44 +47,45 @@ const ProductPurchases = ({ active }) => {
 
   const columns = [
     {
-      name: 'ID',
+      name: t('products.view.table.id'),
       sortable: true,
-      width: '80px',
+      width: '10%',
       selector: row => row.id
     },
     {
-      name: t('Date'),
+      name: t('products.view.table.date'),
       sortable: true,
-      width: '150px',
+      width: '22%',
       selector: row => row.date
     },
     {
-      name: t('Price'),
+      name: t('products.view.table.price'),
       sortable: true,
-      width: '120px',
+      width: '20%',
       selector: row => row.price
     },
     {
-      name: t('Total Amount'),
+      name: t('products.view.table.quantity'),
       sortable: true,
-      width: '150px',
-      selector: row => row.price * row.quantity
-    },
-    {
-      name: t('Quantity'),
-      sortable: true,
-      width: '120px',
+      width: '20%',
       selector: row => row.quantity
     },
     {
-      name: t('Actions'),
+      name: t('products.view.table.total_amount'),
+      sortable: true,
+      width: '22%',
+      selector: row => row.price * row.quantity
+    },
+    {
+      name: '',
+      width: '9%',
       cell: (row) => (
         <div className='d-flex align-items-center'>
           <Link to={`/mouvements/${row.id}`} id={`view-purchase-${row.id}`}>
             <Eye className='cursor-pointer' size={18} />
           </Link>
           <UncontrolledTooltip target={`view-purchase-${row.id}`}>
-            {t('View Details')}
+            {t('products.view.table.view_details')}
           </UncontrolledTooltip>
         </div>
       )

@@ -13,6 +13,7 @@ import { Col, Input, Form, Button, Label, Row } from 'reactstrap'
 import { useTranslation } from 'react-i18next'
 import Select from 'react-select'
 import { useForm, Controller } from 'react-hook-form'
+import toast from 'react-hot-toast'
 
 const AddSupplier = () => {
 
@@ -55,6 +56,7 @@ const AddSupplier = () => {
       phonenumber: data.phonenumber
     }
     dispatch(setSupplier(supplier))
+    toast.success(t('cart.purchase.form.supplier.added'), { position: 'top-center' })
   }
 
   const onSelectsupplier = option => { 

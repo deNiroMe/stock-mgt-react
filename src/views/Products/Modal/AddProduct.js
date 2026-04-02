@@ -68,7 +68,7 @@ export const AddProduct = ({ products, show, setShow }) => {
           return MySwal.fire({
             icon: 'error',
             title: t('products.add.swal.error.title'),
-            text: 'error',
+            text: t('products.add.swal.error.text'),
             confirmButtonText: t('cart.swal.error.confirmButtonText'),
             customClass: {
               confirmButton: 'btn btn-danger'
