@@ -53,7 +53,7 @@ const PurchaseEdit = () => {
     <div className='invoice-edit-wrapper'>
       <Row className='invoice-edit'>
         <Col xl={9} md={8} sm={12}>
-          <EditCard ref={cardRef} purchase={store.purchase} items={store.operations} />
+          <EditCard ref={cardRef} purchase={store.purchase} items={store.operations} onSave={handleSave} />
         </Col>
         <Col xl={3} md={4} sm={12}>
           <EditActions
@@ -64,7 +64,13 @@ const PurchaseEdit = () => {
           />
         </Col>
       </Row>
-      <SendInvoiceSidebar toggleSidebar={toggleSendSidebar} open={sendSidebarOpen} />
+      <SendInvoiceSidebar
+        toggleSidebar={toggleSendSidebar}
+        open={sendSidebarOpen}
+        purchase={store.purchase}
+        existingItems={store.operations}
+        onOperationsRefresh={() => {}}
+      />
       <AddPaymentSidebar  toggleSidebar={toggleAddSidebar}  open={addPaymentOpen} />
     </div>
   ) : (

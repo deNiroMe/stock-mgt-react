@@ -23,7 +23,7 @@ import { Form, Input, Label, Button, FormFeedback, Row, Col } from 'reactstrap'
 
 const _pad = n => String(n).padStart(2, '0')
 
-const SidebarSendInvoice = ({ open, toggleSidebar, purchase, onOperationsRefresh }) => {
+const SidebarSendInvoice = ({ open, toggleSidebar, purchase, existingItems, onOperationsRefresh }) => {
   const { t } = useTranslation()
   const MySwal = withReactContent(Swal)
   const dispatch = useDispatch()
@@ -80,6 +80,10 @@ const SidebarSendInvoice = ({ open, toggleSidebar, purchase, onOperationsRefresh
     const errs = {}
     if (!isNewProduct && !selectedProduct) {
       errs.product = t('cart.purchase.form.errors.no_product_selected')
+    } else if (!isNewProduct && selectedProduct && Array.isArray(existingItems) && existingItems.some(
+      item => String(item.product?.id ?? item.id ?? '') === String(selectedProduct.id)
+    )) {
+      errs.product = t('cart.form.errors.duplicate_product')
     }
     if (isNewProduct && !name.trim()) {
       errs.name = t('cart.purchase.form.errors.name_required')
@@ -268,6 +272,7 @@ SidebarSendInvoice.propTypes = {
   open: PropTypes.bool,
   toggleSidebar: PropTypes.func,
   purchase: PropTypes.object,
+  existingItems: PropTypes.array,
   onOperationsRefresh: PropTypes.func
 }
 

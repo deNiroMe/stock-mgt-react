@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next'
 
 // ** Sub-components
 import PaymentInfoCard from './PaymentInfoCard'
-import PaymentVentilations from './PaymentVentilations'
+import PaymentItems from './PaymentItems'
 
 // ** Styles
 import '@styles/react/apps/app-users.scss'
@@ -47,7 +47,7 @@ const PaymentView = () => {
           <PaymentInfoCard payment={store.payment} />
         </Col>
         <Col xl='8' lg='7' xs={{ order: 0 }} md={{ order: 1, size: 7 }}>
-          <PaymentVentilations ventilations={store.payment.ventilations ?? []} />
+          <PaymentItems />
         </Col>
       </Row>
     </div>

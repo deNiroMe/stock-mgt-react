@@ -1,5 +1,5 @@
 // ** React Imports
-import { useState, useEffect } from 'react'
+import { useState, useEffect, forwardRef, useImperativeHandle } from 'react'
 import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import PropTypes from 'prop-types'
@@ -27,7 +27,7 @@ import InvoiceHeader from './InvoiceHeader'
 const _pad = n => String(n).padStart(2, '0')
 const formatDate = d => `${_pad(d.getDate())}/${_pad(d.getMonth() + 1)}/${d.getFullYear()}`
 
-const InvoiceEditCard = ({ invoice, items }) => {
+const InvoiceEditCard = forwardRef(({ invoice, items }, ref) => {
   const MySwal = withReactContent(Swal)
   const { t } = useTranslation()
   const dispatch = useDispatch()
@@ -102,6 +102,10 @@ const InvoiceEditCard = ({ invoice, items }) => {
         })
       })
   }
+
+  useImperativeHandle(ref, () => ({
+    triggerSave: handleSaveClick
+  }))
 
   const subtotal = editedItems.reduce(
     (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
@@ -246,7 +250,7 @@ const InvoiceEditCard = ({ invoice, items }) => {
       <span className='invoice-spacing mt-0'></span>
     </Card>
   )
-}
+})
 
 InvoiceEditCard.propTypes = {
   invoice: PropTypes.object,

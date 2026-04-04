@@ -46,7 +46,7 @@ const PurchaseSummary = ({ stepper }) => {
   const handleSubmitPurchase = () => {
     dispatch(addPurchase())
       .unwrap()
-      .then((reference) => {
+      .then((purchase) => {
         MySwal.fire({
           icon: 'success',
           title: t('cart.purchase.swal.success.title'),
@@ -56,7 +56,7 @@ const PurchaseSummary = ({ stepper }) => {
         }).then(() => {
           dispatch(resetCart())
           dispatch(setCurrentStep(0))
-          navigate(`/purchases/view/${reference}`)
+          navigate(`/purchases/view/${purchase?.id ?? purchase}`)
         })
       })
       .catch(err => {

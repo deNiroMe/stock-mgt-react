@@ -49,36 +49,36 @@ const ProductPurchases = ({ active }) => {
     {
       name: t('products.view.table.id'),
       sortable: true,
-      width: '10%',
+      width: '17%',
       selector: row => row.id
     },
     {
       name: t('products.view.table.date'),
       sortable: true,
-      width: '22%',
+      width: '23%',
       selector: row => row.date
     },
     {
       name: t('products.view.table.price'),
       sortable: true,
-      width: '20%',
+      width: '15%',
       selector: row => row.price
     },
     {
       name: t('products.view.table.quantity'),
       sortable: true,
-      width: '20%',
+      width: '15%',
       selector: row => row.quantity
     },
     {
       name: t('products.view.table.total_amount'),
       sortable: true,
-      width: '22%',
+      width: '20%',
       selector: row => row.price * row.quantity
     },
     {
       name: '',
-      width: '9%',
+      width: '10%',
       cell: (row) => (
         <div className='d-flex align-items-center'>
           <Link to={`/mouvements/${row.id}`} id={`view-purchase-${row.id}`}>

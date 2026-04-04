@@ -3,7 +3,7 @@ import { Fragment, useEffect, useState } from 'react'
 
 // ** Store & Actions
 import { useSelector, useDispatch } from 'react-redux'
-import { setClient } from '../../store/index'
+import { setClient, setCurrentStep } from '../../store/index'
 import { getAllData } from '../../../Clients/store'
 
 // ** Reactstrap Imports
@@ -16,7 +16,7 @@ import { useForm, Controller } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import PropTypes from 'prop-types'
 
-const AddClient = () => {
+const AddClient = ({ stepper }) => {
 
   // State
   const [clientSelection, setClientSelection] = useState(false)
@@ -97,6 +97,8 @@ const AddClient = () => {
 
     dispatch(setClient(clientPayload))
     toast.success('Client added to cart successfully!', { position: 'top-center' })
+    if (stepper && stepper.next) stepper.next()
+    dispatch(setCurrentStep(1))
   }
 
   const clientConfirmed = !!(

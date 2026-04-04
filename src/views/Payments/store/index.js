@@ -1,23 +1,23 @@
 // ** Redux Imports
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 
-// ** axios 
+// ** axios
 import axios from 'axios'
 
 const URL = 'http://localhost:8090/api/v1/payments'
 
 export const find = createAsyncThunk(
-  'payments/find', 
-  async (id) => {   
+  'payments/find',
+  async (id) => {
     const response = await axios.get(`${URL}/${id}`)
     let payment = response.data
     return {
       payment: payment
-    } 
+    }
 })
 
 export const add = createAsyncThunk(
-  'payments/add', 
+  'payments/add',
   async (payment, { dispatch, rejectWithValue }) => {
     try {
       const response = await axios.post(`${URL}/add`, payment)
@@ -35,7 +35,7 @@ export const add = createAsyncThunk(
 })
 
 export const getAllData = createAsyncThunk(
-  'payments/getAllData', 
+  'payments/getAllData',
   async () => {
     const response = await axios.get(`${URL}`)
     return {
@@ -46,9 +46,9 @@ export const getAllData = createAsyncThunk(
 })
 
 export const getPaginatedData = createAsyncThunk(
-  'payments/getPaginatedData', 
-  async (config, { getState }) => {  
-          
+  'payments/getPaginatedData',
+  async (config, { getState }) => {
+
     const payments = getState().payments.payments
     const {
       q = '',
@@ -57,7 +57,7 @@ export const getPaginatedData = createAsyncThunk(
       sort = 'desc',
       sortColumn = 'reference'
     } = config
-    
+
     const queryLowered = q.toLowerCase()
     const dataAsc = [...payments].sort((a, b) => {
       return (a[sortColumn] < b[sortColumn] ? -1 : 1)
@@ -75,7 +75,7 @@ export const getPaginatedData = createAsyncThunk(
       total: filteredData.length,
       filteredPayments: paginateArray,
       params: config
-    }    
+    }
 })
 
 export const paymentsSlice = createSlice({
@@ -99,10 +99,10 @@ export const paymentsSlice = createSlice({
         state.filteredPayments = action.payload.filteredPayments
         state.total = action.payload.total
         state.params = action.payload.params
-      })       
+      })
       .addCase(find.fulfilled, (state, action) => {
         state.payment = action.payload.payment
-      })   
+      })
       .addCase(add.fulfilled, (state, action) => {
         state.payment = action.payload.payment
       })

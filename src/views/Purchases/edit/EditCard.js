@@ -1,5 +1,6 @@
 // ** React Imports
 import { useState, forwardRef, useImperativeHandle } from 'react'
+import PropTypes from 'prop-types'
 
 // ** Third Party Components
 import Flatpickr from 'react-flatpickr'
@@ -15,7 +16,7 @@ import {
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 import '@styles/base/pages/app-invoice.scss'
 
-const InvoiceEditCard = forwardRef(({ purchase, items = [] }, ref) => {
+const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
 
   // Pre-fill date from purchase — parse "dd/mm/yyyy" if needed
   const parseDate = str => {
@@ -231,6 +232,9 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [] }, ref) => {
             </div>
           </Col>
         </Row>
+        <div className='d-flex justify-content-end mt-1'>
+          <Button color='primary' onClick={onSave}>Save</Button>
+        </div>
       </CardBody>
 
       <span className='invoice-spacing mt-0'></span>
@@ -238,5 +242,11 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [] }, ref) => {
     </Card>
   )
 })
+
+InvoiceEditCard.propTypes = {
+  purchase: PropTypes.object,
+  items: PropTypes.array,
+  onSave: PropTypes.func
+}
 
 export default InvoiceEditCard

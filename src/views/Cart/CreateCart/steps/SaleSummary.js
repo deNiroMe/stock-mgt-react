@@ -48,7 +48,7 @@ const SaleSummary = ({ stepper }) => {
   const handleSubmitSale = () => {
     dispatch(addCart())
       .unwrap()
-      .then((reference) => {
+      .then((sale) => {
         MySwal.fire({
           icon: 'success',
           title: t('cart.swal.success.title'),
@@ -57,7 +57,7 @@ const SaleSummary = ({ stepper }) => {
           customClass: { confirmButton: 'btn btn-success' }
         }).then(() => {
           dispatch(resetCart())
-          navigate(`/sales/view/${reference}`)
+          navigate(`/sales/view/${sale?.id ?? sale}`)
         })
       })
       .catch(err => {

@@ -65,12 +65,12 @@ export const SidebarAddPayment = ({ open, toggleSidebar }) => {
           </Label>
           <Input type='textarea' rows='5' id='payment-note' placeholder='Internal Payment Note' />
         </div>
-        <div className='d-flex flex-wrap mb-0'>
-          <Button className='me-1' color='primary' onClick={toggleSidebar}>
-            Send
-          </Button>
-          <Button color='secondary' outline onClick={toggleSidebar}>
+        <div className='d-flex flex-wrap mb-0 justify-content-end'>
+          <Button color='secondary' outline className='me-1' onClick={toggleSidebar}>
             Cancel
+          </Button>
+          <Button color='primary' onClick={toggleSidebar}>
+            Send
           </Button>
         </div>
       </Form>

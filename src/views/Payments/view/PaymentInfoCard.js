@@ -9,8 +9,6 @@ import { DollarSign } from 'react-feather'
 import { useTranslation } from 'react-i18next'
 import PropTypes from 'prop-types'
 
-// ** Custom Components
-import Avatar from '@components/avatar'
 
 const PaymentInfoCard = ({ payment }) => {
   const { t } = useTranslation()
@@ -19,31 +17,6 @@ const PaymentInfoCard = ({ payment }) => {
     <Fragment>
       <Card>
         <CardBody>
-          {/* Avatar + reference */}
-          <div className='user-avatar-section'>
-            <div className='d-flex align-items-center flex-column'>
-              <Avatar
-                initials
-                color='light-success'
-                className='rounded mt-3 mb-2'
-                content={payment.reference || 'PAY'}
-                contentStyles={{
-                  borderRadius: 0,
-                  fontSize: 'calc(16px)',
-                  width: '100%',
-                  height: '100%'
-                }}
-                style={{ height: '110px', width: '110px' }}
-              />
-              <div className='d-flex flex-column align-items-center text-center'>
-                <h4>{payment.reference}</h4>
-                <Badge color='light-primary' pill className='text-capitalize'>
-                  {payment.type}
-                </Badge>
-              </div>
-            </div>
-          </div>
-
           {/* Total amount stat */}
           <div className='d-flex justify-content-around my-2 pt-75'>
             <div className='d-flex align-items-start'>

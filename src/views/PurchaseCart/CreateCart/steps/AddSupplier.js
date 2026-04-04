@@ -3,11 +3,14 @@ import { Fragment, useEffect, useState } from 'react'
 
 // ** Store & Actions
 import { useSelector, useDispatch } from 'react-redux'
-import { setSupplier } from '../../store/index'
+import { setSupplier, setCurrentStep } from '../../store/index'
 import { getAllData } from '../../../Suppliers/store'
 
 // ** Reactstrap Imports
 import { Col, Input, Form, Button, Label, Row } from 'reactstrap'
+
+// ** Prop Types
+import PropTypes from 'prop-types'
 
 // ** Third Party Components
 import { useTranslation } from 'react-i18next'
@@ -15,7 +18,7 @@ import Select from 'react-select'
 import { useForm, Controller } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-const AddSupplier = () => {
+const AddSupplier = ({ stepper }) => {
 
   // State
   const [supplierSelection, setSupplierSelection] = useState(false)
@@ -57,6 +60,8 @@ const AddSupplier = () => {
     }
     dispatch(setSupplier(supplier))
     toast.success(t('cart.purchase.form.supplier.added'), { position: 'top-center' })
+    if (stepper && stepper.next) stepper.next()
+    dispatch(setCurrentStep(1))
   }
 
   const onSelectsupplier = option => { 
@@ -202,4 +207,9 @@ const AddSupplier = () => {
     </Form>
   )
 }
+
+AddSupplier.propTypes = {
+  stepper: PropTypes.object
+}
+
 export default AddSupplier

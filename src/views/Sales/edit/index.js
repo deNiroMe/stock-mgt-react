@@ -1,5 +1,5 @@
 // ** React Imports
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 
 // ** Axios
@@ -8,7 +8,6 @@ import axios from 'axios'
 // ** Store Actions
 import { find } from '../store'
 import { useSelector, useDispatch } from 'react-redux'
-import { update } from '../store'
 
 // ** Reactstrap Imports
 import { Alert, Row, Col } from 'reactstrap'
@@ -28,6 +27,9 @@ const InvoiceEdit = () => {
   const dispatch = useDispatch()
   const store = useSelector(state => state.invoices)
 
+  // ** Ref to EditCard so we can trigger save from EditActions
+  const cardRef = useRef(null)
+
   // ** States
   const [operations, setOperations] = useState([])
   const [sendSidebarOpen, setSendSidebarOpen] = useState(false)
@@ -37,24 +39,24 @@ const InvoiceEdit = () => {
   const toggleSendSidebar = () => setSendSidebarOpen(!sendSidebarOpen)
   const toggleAddSidebar = () => setAddPaymentOpen(!addPaymentOpen)
 
-  const handleSave = async (editedItems, salesperson) => {
-    await dispatch(update({
-      invoiceId: store.invoice.id,
-      items: editedItems,
-      salesperson
-    }))
-    // Optionally show a toast/message here
+  const handleSave = () => {
+    if (cardRef.current) {
+      cardRef.current.triggerSave()
+    }
+  }
+
+  const fetchOperations = (reference) => {
+    if (!reference) return
+    axios.get(`http://localhost:8090/api/v1/operations/reference/${reference}`)
+      .then(res => setOperations(res.data))
+      .catch(() => setOperations([]))
   }
 
   // ** Get invoice then fetch its operations using the invoice reference
   useEffect(() => {
     dispatch(find(id)).then((action) => {
       const reference = action.payload?.invoice?.reference
-      if (reference) {
-        axios.get(`http://localhost:8090/api/v1/operations/reference/${reference}`)
-          .then(res => setOperations(res.data))
-          .catch(() => setOperations([]))
-      }
+      fetchOperations(reference)
     })
   }, [id])
 
@@ -62,13 +64,19 @@ const InvoiceEdit = () => {
     <div className='invoice-edit-wrapper'>
       <Row className='invoice-edit'>
         <Col xl={9} md={8} sm={12}>
-          <EditCard invoice={store.invoice} items={operations} onSave={handleSave}/>
+          <EditCard ref={cardRef} invoice={store.invoice} items={operations} />
         </Col>
         <Col xl={3} md={4} sm={12}>
           <EditActions id={id} setSendSidebarOpen={setSendSidebarOpen} setAddPaymentOpen={setAddPaymentOpen} onSave={handleSave}/>
         </Col>
       </Row>
-      <SendInvoiceSidebar toggleSidebar={toggleSendSidebar} open={sendSidebarOpen} />
+      <SendInvoiceSidebar
+        toggleSidebar={toggleSendSidebar}
+        open={sendSidebarOpen}
+        invoice={store.invoice}
+        existingItems={operations}
+        onOperationsRefresh={() => fetchOperations(store.invoice?.reference)}
+      />
       <AddPaymentSidebar toggleSidebar={toggleAddSidebar} open={addPaymentOpen} />
     </div>
   ) : (

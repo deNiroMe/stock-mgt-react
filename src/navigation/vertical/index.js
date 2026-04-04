@@ -1,4 +1,4 @@
-import { Mail, Home, Package, List, DollarSign, ArrowDown, Users, Book, Edit2 } from "react-feather"
+import { Home, Package, ShoppingCart, FilePlus, TrendingUp, ShoppingBag, Clipboard, CreditCard, PlusCircle, Users, Truck, UserCheck } from "react-feather"
 
 export default [
   {
@@ -16,43 +16,43 @@ export default [
   {
     id: "sales",
     title: "app.sidebar.sales",
-    icon: <List size={20} />,
+    icon: <ShoppingCart size={20} />,
     navLink: "/sales"
   },
   {
     id: "createCart",
     title: "app.sidebar.create_cart",
-    icon: <Edit2 size={20} />,
+    icon: <FilePlus size={20} />,
     navLink: "/create-cart"
   },
   {
     id: "benefits",
     title: "app.sidebar.benifits",
-    icon: <DollarSign size={20} />,
+    icon: <TrendingUp size={20} />,
     navLink: "/benefits"
-  },
-  {
-    id: "createPurchaseCart",
-    title: "app.sidebar.create_purchase_cart",
-    icon: <Edit2 size={20} />,
-    navLink: "/create-purchase-cart"
   },
   {
     id: "purchases",
     title: "app.sidebar.purchases",
-    icon: <ArrowDown size={20} />,
+    icon: <ShoppingBag size={20} />,
     navLink: "/purchases"
+  },
+  {
+    id: "createPurchaseCart",
+    title: "app.sidebar.create_purchase_cart",
+    icon: <Clipboard size={20} />,
+    navLink: "/create-purchase-cart"
   },
   {
     id: "payments",
     title: "app.sidebar.payments",
-    icon: <Book size={20} />,
+    icon: <CreditCard size={20} />,
     navLink: "/payments"
   },
   {
     id: "createPayment",
     title: "app.sidebar.create_payment",
-    icon: <Book size={20} />,
+    icon: <PlusCircle size={20} />,
     navLink: "/create-payment"
   },
   {
@@ -64,13 +64,13 @@ export default [
   {
     id: "suppliers",
     title: "app.sidebar.suppliers",
-    icon: <Users size={20} />,
+    icon: <Truck size={20} />,
     navLink: "/suppliers"
   },
   {
     id: "users",
     title: "app.sidebar.users",
-    icon: <Users size={20} />,
+    icon: <UserCheck size={20} />,
     navLink: "/users"
   }
 ]

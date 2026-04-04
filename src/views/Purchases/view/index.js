@@ -61,6 +61,7 @@ const PurchasePreview = () => {
         toggleSidebar={toggleSendSidebar}
         open={sendSidebarOpen}
         purchase={store.purchase}
+        existingItems={store.operations}
         onOperationsRefresh={() => dispatch(findOperations(store.purchase?.reference))}
       />
       <AddPaymentSidebar toggleSidebar={toggleAddSidebar} open={addPaymentOpen} />

@@ -214,6 +214,7 @@
   "invoices.table.agent" : "العميل المكلف",
   "invoices.form.add": "إضافة فاتورة جديدة",
 
+  "payments.list.add": "إضافة دفعة جديدة",
   "payments.table.reference" : "المرجع",
   "payments.table.date" : "تاريخ الإضافة",
   "payments.table.totalAmount" : "الثمن الإجمالي",
@@ -232,6 +233,12 @@
   "payments.ventilations.table.reference" : "المرجع",
   "payments.ventilations.table.date" : "التاريخ",
   "payments.ventilations.table.amount" : "المبلغ",
+
+  "payments.items.title" : "الفواتير المدفوعة",
+  "payments.items.table.reference" : "المرجع",
+  "payments.items.table.date" : "التاريخ",
+  "payments.items.table.total_amount" : "المبلغ الإجمالي",
+  "payments.items.table.paid_amount" : "المبلغ المدفوع",
 
   "payments.view.not_found" : "الدفعة غير موجودة",
   "payments.view.back_to_list" : "العودة إلى القائمة",

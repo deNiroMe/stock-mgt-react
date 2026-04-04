@@ -68,6 +68,7 @@ const InvoicePreview = () => {
         toggleSidebar={toggleSendSidebar}
         open={sendSidebarOpen}
         invoice={store.invoice}
+        existingItems={operations}
         onOperationsRefresh={() => fetchOperations(store.invoice?.reference)}
       />
       <AddPaymentSidebar toggleSidebar={toggleAddSidebar} open={addPaymentOpen} />

@@ -228,6 +228,7 @@
   "purchases.table.agent" : "Salses Person",
   "purchases.form.add" : "Add New Purchase",
 
+  "payments.list.add": "Add New Payment",
   "payments.table.reference" : "Reference",
   "payments.table.date" : "Creation Date",
   "payments.table.totalAmount" : "Total Amount",
@@ -246,6 +247,12 @@
   "payments.ventilations.table.reference" : "Reference",
   "payments.ventilations.table.date" : "Date",
   "payments.ventilations.table.amount" : "Amount",
+
+  "payments.items.title" : "Paid Invoices",
+  "payments.items.table.reference" : "Reference",
+  "payments.items.table.date" : "Date",
+  "payments.items.table.total_amount" : "Total Amount",
+  "payments.items.table.paid_amount" : "Paid Amount",
 
   "payments.view.not_found" : "Payment not found",
   "payments.view.back_to_list" : "Back to payments list",

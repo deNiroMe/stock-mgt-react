@@ -170,9 +170,7 @@ export const clientsSlice = createSlice({
         state.sidebarOpen = action.payload.sidebarOpen
       })
       .addCase(edit.fulfilled, (state, action) => {
-        state.clients = action.payload.clients
         state.toEditClient = action.payload.toEditClient
-
       })
       .addCase(remove.fulfilled, (state, action) => {
         state.clients = action.payload.clients

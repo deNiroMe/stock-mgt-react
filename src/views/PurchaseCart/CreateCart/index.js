@@ -54,7 +54,7 @@ const CreateCart = () => {
       title: t('cart.purchase.stepper.title.select_supplier'),
       subtitle: t('cart.purchase.stepper.subtitle.select_supplier_info'),
       icon: <User size={18} />,
-      content: <AddSupplier type='modern-vertical' />
+      content: <AddSupplier type='modern-vertical' stepper={stepper} />
     },
     {
       id: 'order-details',

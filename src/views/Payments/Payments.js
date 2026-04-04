@@ -1,6 +1,9 @@
 // ** React Imports
 import { useState, useEffect, Fragment } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+
+// ** Styles
+import '@styles/react/libs/tables/react-dataTable-component.scss'
 
 // ** Store & Actions
 import { getAllData, getPaginatedData } from './store'
@@ -16,7 +19,7 @@ import { useTranslation } from 'react-i18next'
 import { Card, Row, Col, Input, Button, UncontrolledTooltip } from 'reactstrap'
 
 // ** Table Header
-const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t }) => {
+const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t, onAddNew }) => {
   return (
     <div className='invoice-list-table-header w-100 me-1 ms-50 mt-2 mb-75'>
       <Row>
@@ -56,8 +59,8 @@ const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t 
           </div>
 
           <div className='d-flex align-items-center table-header-actions'>
-            <Button className='add-new-user' color='primary'>
-              {t('invoices.form.add')}
+            <Button className='add-new-user' color='primary' onClick={onAddNew}>
+              {t('payments.list.add')}
             </Button>
           </div>
         </Col>
@@ -67,6 +70,7 @@ const CustomHeader = ({ handlePerPage, rowsPerPage, handleFilter, searchTerm, t 
 }
 
 const Payments = () => {
+  const navigate = useNavigate()
 
   // Table
   const [sort, setSort] = useState('desc')
@@ -265,6 +269,7 @@ const Payments = () => {
                 handleFilter={handleFilter}
                 handlePerPage={handlePerPage}
                 t={t}
+                onAddNew={() => navigate('/create-payment')}
               />
             }
           />

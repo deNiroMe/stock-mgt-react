@@ -26,7 +26,7 @@ import { Form, Input, Label, Button, FormFeedback } from 'reactstrap'
 
 const _pad = n => String(n).padStart(2, '0')
 
-export const SidebarSendInvoice = ({ open, toggleSidebar, invoice, onOperationsRefresh }) => {
+export const SidebarSendInvoice = ({ open, toggleSidebar, invoice, existingItems, onOperationsRefresh }) => {
   const { t } = useTranslation()
   const MySwal = withReactContent(Swal)
   const navigate = useNavigate()
@@ -66,6 +66,10 @@ export const SidebarSendInvoice = ({ open, toggleSidebar, invoice, onOperationsR
     const newErrors = {}
     if (!selectedProduct) {
       newErrors.product = t('products.form.errors.name')
+    } else if (Array.isArray(existingItems) && existingItems.some(
+      item => String(item.product?.id ?? item.id ?? '') === String(selectedProduct.id)
+    )) {
+      newErrors.product = t('cart.form.errors.duplicate_product')
     }
     if (!price || Number(price) <= 0 || isNaN(Number(price))) {
       newErrors.price = t('products.form.errors.price')
@@ -167,12 +171,12 @@ export const SidebarSendInvoice = ({ open, toggleSidebar, invoice, onOperationsR
           )}
         </div>
 
-        <div className='d-flex flex-wrap mt-2'>
-          <Button className='me-1' color='primary' onClick={handleSubmit}>
-            {t('app.buttons.submit')}
-          </Button>
-          <Button color='secondary' outline onClick={toggleSidebar}>
+        <div className='d-flex flex-wrap mt-2 justify-content-end'>
+          <Button color='secondary' outline className='me-1' onClick={toggleSidebar}>
             {t('app.buttons.cancel')}
+          </Button>
+          <Button color='primary' onClick={handleSubmit}>
+            {t('app.buttons.submit')}
           </Button>
         </div>
       </Form>
@@ -184,6 +188,7 @@ SidebarSendInvoice.propTypes = {
   open: PropTypes.bool,
   toggleSidebar: PropTypes.func,
   invoice: PropTypes.object,
+  existingItems: PropTypes.array,
   onOperationsRefresh: PropTypes.func
 }
 

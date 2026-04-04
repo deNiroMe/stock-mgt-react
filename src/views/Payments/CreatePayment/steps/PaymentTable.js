@@ -20,6 +20,7 @@ import DataTable from 'react-data-table-component'
 import { ChevronDown } from 'react-feather'
 
 import '@styles/react/libs/flatpickr/flatpickr.scss'
+import '@styles/react/libs/tables/react-dataTable-component.scss'
 
 const BASE_URL = 'http://localhost:8090/api/v1'
 

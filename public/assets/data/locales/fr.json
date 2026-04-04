@@ -210,6 +210,7 @@
   "invoices.table.agent" : "Agent",
   "invoices.form.add": "Ajouter une nouvelle facture",
 
+  "payments.list.add": "Ajouter un nouveau paiement",
   "payments.table.reference" : "Réference",
   "payments.table.date" : "Date Création",
   "payments.table.totalAmount" : "Montant Total",
@@ -228,6 +229,12 @@
   "payments.ventilations.table.reference" : "Référence",
   "payments.ventilations.table.date" : "Date",
   "payments.ventilations.table.amount" : "Montant",
+
+  "payments.items.title" : "Factures Payées",
+  "payments.items.table.reference" : "Référence",
+  "payments.items.table.date" : "Date",
+  "payments.items.table.total_amount" : "Montant Total",
+  "payments.items.table.paid_amount" : "Montant Payé",
 
   "payments.view.not_found" : "Paiement introuvable",
   "payments.view.back_to_list" : "Retour à la liste",

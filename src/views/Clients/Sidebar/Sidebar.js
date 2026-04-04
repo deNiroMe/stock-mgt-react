@@ -158,12 +158,14 @@ const SidebarNewClient = ({ open, toggleSidebar }) => {
             )}
           />
         </div>
-        <Button type='submit' className='me-1' color='primary'>
-          {action == 'add' ? t('clients.buttons.submit') : t('clients.buttons.edit')}
-        </Button>
-        <Button type='reset' color='secondary' outline onClick={toggleSidebar}>
-          {t('clients.buttons.cancel')}
-        </Button>
+        <div className='d-flex justify-content-end'>
+          <Button type='reset' color='secondary' outline className='me-1' onClick={toggleSidebar}>
+            {t('clients.buttons.cancel')}
+          </Button>
+          <Button type='submit' color='primary'>
+            {action == 'add' ? t('clients.buttons.submit') : t('clients.buttons.edit')}
+          </Button>
+        </div>
       </Form>
     </Sidebar>
   )
