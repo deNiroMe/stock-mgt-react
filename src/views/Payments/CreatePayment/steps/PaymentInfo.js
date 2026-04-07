@@ -1,6 +1,9 @@
 // ** React Imports
 import { useState, useEffect, Fragment } from 'react'
 
+// ** i18n
+import { useTranslation } from 'react-i18next'
+
 // ** Reactstrap Imports
 import { Row, Col, Input, Form, Button, Label, FormFeedback } from 'reactstrap'
 
@@ -12,6 +15,8 @@ import { useForm, Controller } from 'react-hook-form'
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 
 const PaymentInfo = ({ stepper, onPaymentInfoConfirmed }) => {
+
+  const { t } = useTranslation()
 
   const {
     control,
@@ -32,9 +37,9 @@ const PaymentInfo = ({ stepper, onPaymentInfoConfirmed }) => {
   const [timePicker,  setTimePicker]  = useState(new Date())
 
   const paymentMethods = [
-    { value: 'CASH',        label: 'Cash' },
-    { value: 'CREDIT_CARD', label: 'Credit Card' },
-    { value: 'VIREMENT',    label: 'Virement' }
+    { value: 'CASH',        label: t('payments.info.method.cash') },
+    { value: 'CREDIT_CARD', label: t('payments.info.method.credit_card') },
+    { value: 'VIREMENT',    label: t('payments.info.method.virement') }
   ]
 
   useEffect(() => {
@@ -78,20 +83,20 @@ const PaymentInfo = ({ stepper, onPaymentInfoConfirmed }) => {
         <Row>
           <Col md='6' sm='12' className='mb-1'>
             <Label className='form-label' for='payedPrice'>
-              Payed Price <span className='text-danger'>*</span>
+              {t('payments.info.payed_price')} <span className='text-danger'>*</span>
             </Label>
             <Controller
               control={control}
               name='payedPrice'
               rules={{
-                required: 'Payed price is required',
-                validate: val => Number(val) > 0 || 'Price must be greater than 0'
+                required: t('payments.info.payed_price_required'),
+                validate: val => Number(val) > 0 || t('payments.info.price_min')
               }}
               render={({ field }) => (
                 <Input
                   type='number'
                   id='payedPrice'
-                  placeholder='Enter price'
+                  placeholder={t('payments.info.price_placeholder')}
                   invalid={!!errors.payedPrice}
                   {...field}
                 />
@@ -104,7 +109,7 @@ const PaymentInfo = ({ stepper, onPaymentInfoConfirmed }) => {
 
           <Col md='6' sm='12' className='mb-1'>
             <Label className='form-label' for='payment_method'>
-              Payment Method
+              {t('payments.info.payment_method')}
             </Label>
             <Select
               isClearable={false}
@@ -119,7 +124,7 @@ const PaymentInfo = ({ stepper, onPaymentInfoConfirmed }) => {
 
           <Col md='6' sm='12' className='mb-1'>
             <Label className='form-label' for='date'>
-              Date
+              {t('payments.info.date')}
             </Label>
             <Flatpickr
               id='date'
@@ -133,7 +138,7 @@ const PaymentInfo = ({ stepper, onPaymentInfoConfirmed }) => {
 
           <Col md='6' sm='12' className='mb-1'>
             <Label className='form-label' for='timepicker'>
-              Time
+              {t('payments.info.time')}
             </Label>
             <Flatpickr
               id='timepicker'
@@ -161,10 +166,10 @@ const PaymentInfo = ({ stepper, onPaymentInfoConfirmed }) => {
               type='submit'
               disabled={!isNextEnabled}
             >
-              Next
+              {t('app.buttons.next')}
             </Button>
             <Button className='me-1' outline color='secondary' type='reset'>
-              Cancel
+              {t('app.buttons.cancel')}
             </Button>
           </Col>
         </Row>

@@ -10,8 +10,11 @@ import { Row, Col, Input, Form, Button, Label } from 'reactstrap'
 // ** Third Party Components
 import Select from 'react-select'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 const PaymentSource = ({ stepper, onSourceSelected }) => {
+
+  const { t } = useTranslation()
 
   const { setValue, register } = useForm({
     defaultValues: {
@@ -72,7 +75,7 @@ const PaymentSource = ({ stepper, onSourceSelected }) => {
                 {...register('payment_for')}
               />
               <Label className='form-check-label' for='payment-for-client'>
-                Client
+                {t('payments.source.client')}
               </Label>
             </div>
           </Col>
@@ -88,7 +91,7 @@ const PaymentSource = ({ stepper, onSourceSelected }) => {
                 {...register('payment_for')}
               />
               <Label className='form-check-label' for='payment-for-supplier'>
-                Supplier
+                {t('payments.source.supplier')}
               </Label>
             </div>
           </Col>
@@ -97,7 +100,7 @@ const PaymentSource = ({ stepper, onSourceSelected }) => {
         <Row className='mb-2'>
           {clientOrSupplierSelection === true && (
             <Col sm='6'>
-              <Label for='select-client'>Select client</Label>
+              <Label for='select-client'>{t('payments.source.select_client')}</Label>
               <Select
                 inputId='select-client'
                 onChange={onSelectPaymentSource}
@@ -110,7 +113,7 @@ const PaymentSource = ({ stepper, onSourceSelected }) => {
           )}
           {clientOrSupplierSelection === false && (
             <Col sm='6'>
-              <Label for='select-supplier'>Select supplier</Label>
+              <Label for='select-supplier'>{t('payments.source.select_supplier')}</Label>
               <Select
                 inputId='select-supplier'
                 onChange={onSelectPaymentSource}
@@ -132,10 +135,10 @@ const PaymentSource = ({ stepper, onSourceSelected }) => {
               disabled={!selectedEntity}
               onClick={handleNext}
             >
-              Next
+              {t('app.buttons.next')}
             </Button>
             <Button className='me-1' outline color='secondary' type='reset'>
-              Cancel
+              {t('app.buttons.cancel')}
             </Button>
           </Col>
         </Row>

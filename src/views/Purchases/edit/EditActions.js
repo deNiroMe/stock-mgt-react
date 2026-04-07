@@ -2,25 +2,29 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 
+// ** i18n
+import { useTranslation } from 'react-i18next'
+
 // ** Reactstrap Imports
 import { Card, CardBody, Button } from 'reactstrap'
 
 const EditActions = ({ id, onSave, setSendSidebarOpen, setAddPaymentOpen }) => {
+  const { t } = useTranslation()
   return (
     <Fragment>
       <Card className='invoice-action-wrapper'>
         <CardBody>
           <Button tag={Link} to={`/purchases/view/${id}`} color='primary' block outline className='mb-75'>
-            Preview
+            {t('purchases.actions.preview')}
           </Button>
           <Button color='primary' block outline className='mb-75' onClick={onSave}>
-            Save
+            {t('purchases.actions.save')}
           </Button>
           <Button color='primary' block className='mb-75' onClick={() => setSendSidebarOpen(true)}>
-            Add Product
+            {t('purchases.actions.add_product')}
           </Button>
           <Button color='success' block onClick={() => setAddPaymentOpen(true)}>
-            Add Payment
+            {t('purchases.actions.add_payment')}
           </Button>
         </CardBody>
       </Card>

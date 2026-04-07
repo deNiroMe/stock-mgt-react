@@ -2,6 +2,9 @@
 import { useState, forwardRef, useImperativeHandle } from 'react'
 import PropTypes from 'prop-types'
 
+// ** i18n
+import { useTranslation } from 'react-i18next'
+
 // ** Third Party Components
 import Flatpickr from 'react-flatpickr'
 import { Trash2, Hash } from 'react-feather'
@@ -17,6 +20,8 @@ import '@styles/react/libs/flatpickr/flatpickr.scss'
 import '@styles/base/pages/app-invoice.scss'
 
 const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
+
+  const { t } = useTranslation()
 
   // Pre-fill date from purchase — parse "dd/mm/yyyy" if needed
   const parseDate = str => {
@@ -111,17 +116,17 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
                   </g>
                 </g>
               </svg>
-              <h3 className='text-primary invoice-logo'>Stock Manager</h3>
+              <h3 className='text-primary invoice-logo'>{t('purchases.invoice.logo')}</h3>
             </div>
-            <p className='card-text mb-25'>Office 149, 450 South Brand Brooklyn</p>
-            <p className='card-text mb-25'>San Diego County, CA 91905, USA</p>
-            <p className='card-text mb-0'>+1 (123) 456 7891, +44 (876) 543 2198</p>
+            <p className='card-text mb-25'>{t('purchases.invoice.address_line1')}</p>
+            <p className='card-text mb-25'>{t('purchases.invoice.address_line2')}</p>
+            <p className='card-text mb-0'>{t('purchases.invoice.phone')}</p>
           </div>
 
           <div className='invoice-number-date mt-md-0 mt-2'>
             <div style={{ minWidth: '220px' }}>
               <div className='d-flex align-items-center mb-1'>
-                <span className='fw-bold me-1' style={{ minWidth: '80px' }}>Purchase</span>
+                <span className='fw-bold me-1' style={{ minWidth: '80px' }}>{t('purchases.invoice.title')}</span>
                 <InputGroup className='input-group-merge invoice-edit-input-group disabled'>
                   <InputGroupText>
                     <Hash size={15} />
@@ -134,7 +139,7 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
                 </InputGroup>
               </div>
               <div className='d-flex align-items-center mb-1'>
-                <span className='fw-bold me-1' style={{ minWidth: '80px' }}>Date:</span>
+                <span className='fw-bold me-1' style={{ minWidth: '80px' }}>{t('purchases.invoice.date')}:</span>
                 <Flatpickr
                   value={picker}
                   onChange={date => setPicker(date)}
@@ -143,7 +148,7 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
                 />
               </div>
               <div className='d-flex align-items-center mb-1'>
-                <span className='fw-bold me-1' style={{ minWidth: '80px' }}>Time:</span>
+                <span className='fw-bold me-1' style={{ minWidth: '80px' }}>{t('purchases.invoice.time')}:</span>
                 <Flatpickr
                   value={timePicker}
                   onChange={date => setTimePicker(date)}
@@ -170,11 +175,11 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
             <Col className='d-flex product-details-border position-relative pe-0' sm='12'>
               <Row className='w-100 pe-lg-0 pe-1 py-2 align-items-end'>
                 <Col className='mb-lg-0 mb-2' lg='5' sm='12'>
-                  <CardText className='col-title mb-md-50 mb-0'>Item</CardText>
+                  <CardText className='col-title mb-md-50 mb-0'>{t('purchases.invoice.table.item')}</CardText>
                   <Input value={item.product?.name ?? ''} disabled />
                 </Col>
                 <Col className='mb-lg-0 mb-2' lg='3' sm='12'>
-                  <CardText className='col-title mb-md-50 mb-0'>Price</CardText>
+                  <CardText className='col-title mb-md-50 mb-0'>{t('purchases.invoice.table.price')}</CardText>
                   <Input
                     type='number'
                     value={item.price}
@@ -182,7 +187,7 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
                   />
                 </Col>
                 <Col className='mb-lg-0 mb-2' lg='3' sm='12'>
-                  <CardText className='col-title mb-md-50 mb-0'>Qty</CardText>
+                  <CardText className='col-title mb-md-50 mb-0'>{t('purchases.invoice.table.qty')}</CardText>
                   <Input
                     type='number'
                     value={item.quantity}
@@ -204,7 +209,7 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
           <Col className='mt-md-0 mt-3' md={{ size: '6', order: 1 }} xs={{ size: 12, order: 2 }}>
             <div className='d-flex align-items-center mb-1'>
               <Label for='paid-amount' className='form-label mb-0 me-50 text-nowrap'>
-                Paid Amount:
+                {t('purchases.invoice.paid_amount')}:
               </Label>
               <Input
                 type='number'
@@ -217,23 +222,23 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
           <Col className='d-flex justify-content-end' md={{ size: '6', order: 2 }} xs={{ size: 12, order: 1 }}>
             <div className='invoice-total-wrapper'>
               <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Subtotal:</p>
+                <p className='invoice-total-title'>{t('purchases.invoice.subtotal')}:</p>
                 <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
               <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Discount:</p>
+                <p className='invoice-total-title'>{t('purchases.invoice.discount')}:</p>
                 <p className='invoice-total-amount'>0</p>
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Total:</p>
+                <p className='invoice-total-title'>{t('purchases.invoice.total')}:</p>
                 <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
             </div>
           </Col>
         </Row>
         <div className='d-flex justify-content-end mt-1'>
-          <Button color='primary' onClick={onSave}>Save</Button>
+          <Button color='primary' onClick={onSave}>{t('app.buttons.save')}</Button>
         </div>
       </CardBody>
 

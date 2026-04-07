@@ -1,6 +1,9 @@
 // ** React Imports
 import { useRef, useState } from 'react'
 
+// ** i18n
+import { useTranslation } from 'react-i18next'
+
 // ** Custom Components
 import Wizard from '@components/wizard'
 
@@ -13,6 +16,8 @@ import PaymentTable from './steps/PaymentTable'
 import { FileText, User, List } from 'react-feather'
 
 const CreatePayment = () => {
+
+  const { t } = useTranslation()
   // ** Ref
   const ref = useRef(null)
 
@@ -35,8 +40,8 @@ const CreatePayment = () => {
   const steps = [
     {
       id: 'payment-source',
-      title: 'Payment Source',
-      subtitle: 'Select Payment source.',
+      title: t('payments.wizard.source.title'),
+      subtitle: t('payments.wizard.source.subtitle'),
       icon: <User size={18} />,
       content: (
         <PaymentSource
@@ -47,8 +52,8 @@ const CreatePayment = () => {
     },
     {
       id: 'payment-info',
-      title: 'Payment Info',
-      subtitle: 'Enter Payment Infos.',
+      title: t('payments.wizard.info.title'),
+      subtitle: t('payments.wizard.info.subtitle'),
       icon: <FileText size={18} />,
       content: (
         <PaymentInfo
@@ -59,8 +64,8 @@ const CreatePayment = () => {
     },
     {
       id: 'payment-table',
-      title: 'Payment Table',
-      subtitle: 'Select Payments to add.',
+      title: t('payments.wizard.table.title'),
+      subtitle: t('payments.wizard.table.subtitle'),
       icon: <List size={18} />,
       content: (
         <PaymentTable

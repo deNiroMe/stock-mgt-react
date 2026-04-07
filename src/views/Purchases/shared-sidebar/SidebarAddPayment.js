@@ -1,6 +1,9 @@
 // ** React Imports
 import { useState } from 'react'
 
+// ** i18n
+import { useTranslation } from 'react-i18next'
+
 // ** Third Party Components
 import Flatpickr from 'react-flatpickr'
 
@@ -18,58 +21,60 @@ const SidebarAddPayment = ({ open, toggleSidebar }) => {
   // ** States
   const [picker, setPicker] = useState(new Date())
 
+  const { t } = useTranslation()
+
   return (
     <Sidebar
       size='lg'
       open={open}
-      title='Add Payment'
+      title={t('sidebar.add_payment.title')}
       headerClassName='mb-1'
       contentClassName='p-0'
       toggleSidebar={toggleSidebar}
     >
       <Form>
         <div className='mb-1'>
-          <Input id='balance' defaultValue='Invoice Balance: 5000.00' disabled />
+          <Input id='balance' defaultValue={t('sidebar.add_payment.invoice_balance_placeholder')} disabled />
         </div>
         <div className='mb-1'>
           <Label for='amount' className='form-label'>
-            Payment Amount
+            {t('sidebar.add_payment.amount')}
           </Label>
           <Input type='number' id='amount' placeholder='$1000' />
         </div>
         <div className='mb-1'>
           <Label for='payment-amount' className='form-label'>
-            Payment Date
+            {t('sidebar.add_payment.date')}
           </Label>
           <Flatpickr id='payment-amount' value={picker} onChange={date => setPicker(date)} className='form-control' />
         </div>
         <div className='mb-1'>
           <Label for='payment-method' className='form-label'>
-            Payment Method
+            {t('sidebar.add_payment.method')}
           </Label>
           <Input type='select' id='payment-method' defaultValue=''>
             <option value='' disabled>
-              Select payment method
+              {t('sidebar.add_payment.method_placeholder')}
             </option>
-            <option value='Cash'>Cash</option>
-            <option value='Bank Transfer'>Bank Transfer</option>
-            <option value='Debit'>Debit</option>
-            <option value='Credit'>Credit</option>
-            <option value='Paypal'>Paypal</option>
+            <option value='Cash'>{t('sidebar.add_payment.method_cash')}</option>
+            <option value='Bank Transfer'>{t('sidebar.add_payment.method_bank_transfer')}</option>
+            <option value='Debit'>{t('sidebar.add_payment.method_debit')}</option>
+            <option value='Credit'>{t('sidebar.add_payment.method_credit')}</option>
+            <option value='Paypal'>{t('sidebar.add_payment.method_paypal')}</option>
           </Input>
         </div>
         <div className='mb-1'>
           <Label for='payment-note' className='form-label'>
-            Internal Payment Note
+            {t('sidebar.add_payment.note')}
           </Label>
-          <Input type='textarea' rows='5' id='payment-note' placeholder='Internal Payment Note' />
+          <Input type='textarea' rows='5' id='payment-note' placeholder={t('sidebar.add_payment.note')} />
         </div>
         <div className='d-flex flex-wrap mb-0 justify-content-end'>
           <Button color='secondary' outline className='me-1' onClick={toggleSidebar}>
-            Cancel
+            {t('app.buttons.cancel')}
           </Button>
           <Button color='primary' onClick={toggleSidebar}>
-            Send
+            {t('sidebar.add_payment.send')}
           </Button>
         </div>
       </Form>

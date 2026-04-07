@@ -167,36 +167,36 @@ const PaymentTable = ({ stepper, paymentSource, paymentInfo }) => {
       )
     },
     {
-      name: 'Reference',
+      name: t('payments.table.reference'),
       width: '18%',
       sortable: true,
       selector: row => row.reference
     },
     {
-      name: 'Date',
+      name: t('payments.table.date'),
       width: '16%',
       sortable: true,
       selector: row => row.date
     },
     {
-      name: 'Total Price',
+      name: t('payments.table.total_price'),
       width: '16%',
       sortable: true,
       selector: row => fmt(row.totalAmount)
     },
     {
-      name: 'Paid Amount',
+      name: t('payments.table.paid_amount'),
       width: '16%',
       sortable: true,
       selector: row => fmt(row.payedAmount)
     },
     {
-      name: 'Remaining',
+      name: t('payments.table.remaining'),
       width: '13%',
       selector: row => fmt(Number(row.totalAmount) - Number(row.payedAmount))
     },
     {
-      name: 'Amount to Pay',
+      name: t('payments.table.amount_to_pay'),
       width: '16%',
       cell: (row, index) => (
         <Input
@@ -216,17 +216,17 @@ const PaymentTable = ({ stepper, paymentSource, paymentInfo }) => {
     <Fragment>
       {!paymentSource && (
         <p className='text-muted text-center py-2'>
-          Please complete the previous steps first.
+          {t('payments.table.incomplete_steps')}
         </p>
       )}
 
       {paymentSource && (
         <>
           <p className='mb-1'>
-            <strong>{paymentSource.type === 'client' ? 'Client' : 'Supplier'}:</strong>{' '}
+            <strong>{paymentSource.type === 'client' ? t('payments.table.client') : t('payments.table.supplier')}:</strong>{' '}
             {paymentSource.name}
             {' · '}
-            <strong>Budget:</strong> {fmt(payedPrice)}
+            <strong>{t('payments.table.budget')}:</strong> {fmt(payedPrice)}
           </p>
 
           {loading && (
@@ -249,7 +249,7 @@ const PaymentTable = ({ stepper, paymentSource, paymentInfo }) => {
                 sortIcon={<ChevronDown size={10} />}
                 noDataComponent={
                   <p className='text-muted py-2'>
-                    No unpaid {paymentSource.type === 'client' ? 'sales' : 'purchases'} found.
+                    {paymentSource.type === 'client' ? t('payments.table.no_unpaid_sales') : t('payments.table.no_unpaid_purchases')}
                   </p>
                 }
               />
@@ -259,7 +259,7 @@ const PaymentTable = ({ stepper, paymentSource, paymentInfo }) => {
           <Row className='mt-1 mb-1'>
             <Col className='d-flex flex-row-reverse'>
               <Button color='success' type='button' disabled={submitting} onClick={handleSubmit}>
-                {submitting ? 'Submitting...' : 'Submit'}
+                {submitting ? t('payments.table.submitting') : t('payments.table.submit')}
               </Button>
             </Col>
           </Row>

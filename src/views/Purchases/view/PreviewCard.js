@@ -1,7 +1,10 @@
 // ** Reactstrap Imports
 import { Card, CardBody, CardText, Row, Col, Table } from 'reactstrap'
+// ** i18n
+import { useTranslation } from 'react-i18next'
 
 const PreviewCard = ({ purchase, items = [] }) => {
+  const { t } = useTranslation()
   const subtotal = items.reduce(
     (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
     0
@@ -63,22 +66,22 @@ const PreviewCard = ({ purchase, items = [] }) => {
                   </g>
                 </g>
               </svg>
-              <h3 className='text-primary invoice-logo'>Stock Manager</h3>
+              <h3 className='text-primary invoice-logo'>{t('purchases.invoice.logo')}</h3>
             </div>
-            <CardText className='mb-25'>Office 149, 450 South Brand Brooklyn</CardText>
-            <CardText className='mb-25'>San Diego County, CA 91905, USA</CardText>
-            <CardText className='mb-0'>+1 (123) 456 7891, +44 (876) 543 2198</CardText>
+            <CardText className='mb-25'>{t('purchases.invoice.address_line1')}</CardText>
+            <CardText className='mb-25'>{t('purchases.invoice.address_line2')}</CardText>
+            <CardText className='mb-0'>{t('purchases.invoice.phone')}</CardText>
           </div>
           <div className='mt-md-0 mt-2'>
             <h4 className='invoice-title'>
-              Purchase <span className='purchase-number'># {purchase.reference}</span>
+              {t('purchases.invoice.title')} <span className='purchase-number'># {purchase.reference}</span>
             </h4>
             <div className='invoice-date-wrapper'>
-              <p className='invoice-date-title'>Date :</p>
+              <p className='invoice-date-title'>{t('purchases.invoice.date')}:</p>
               <p className='invoice-date'>{purchase.date}</p>
             </div>
             <div className='invoice-date-wrapper'>
-              <p className='invoice-date-title'>Purchase From:</p>
+              <p className='invoice-date-title'>{t('purchases.invoice.purchase_from')}:</p>
               <p className='invoice-date'>{purchase.supplier.name}</p>
             </div>
           </div>
@@ -92,10 +95,10 @@ const PreviewCard = ({ purchase, items = [] }) => {
       <Table responsive>
         <thead>
           <tr>
-            <th className='py-1'>Product</th>
-            <th className='py-1'>Price</th>
-            <th className='py-1'>quantity</th>
-            <th className='py-1'>Total</th>
+            <th className='py-1'>{t('purchases.invoice.table.product')}</th>
+            <th className='py-1'>{t('purchases.invoice.table.price')}</th>
+            <th className='py-1'>{t('purchases.invoice.table.quantity')}</th>
+            <th className='py-1'>{t('purchases.invoice.table.total')}</th>
           </tr>
         </thead>
         <tbody>
@@ -126,22 +129,22 @@ const PreviewCard = ({ purchase, items = [] }) => {
         <Row className='invoice-sales-total-wrapper'>
           <Col className='mt-md-0 mt-3' md='6' order={{ md: 1, lg: 2 }}>
             <CardText className='mb-0'>
-              <span className='fw-bold'>Salesperson:</span> <span className='ms-75'>{purchase.salesPerson.name}</span>
+              <span className='fw-bold'>{t('purchases.invoice.salesperson')}:</span> <span className='ms-75'>{purchase.salesPerson.name}</span>
             </CardText>
           </Col>
           <Col className='d-flex justify-content-end' md='6' order={{ md: 2, lg: 1 }}>
             <div className='invoice-total-wrapper'>
               <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Subtotal:</p>
+                <p className='invoice-total-title'>{t('purchases.invoice.subtotal')}:</p>
                 <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
               <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Discount:</p>
+                <p className='invoice-total-title'>{t('purchases.invoice.discount')}:</p>
                 <p className='invoice-total-amount'>0</p>
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
-                <p className='invoice-total-title'>Total:</p>
+                <p className='invoice-total-title'>{t('purchases.invoice.total')}:</p>
                 <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
               </div>
             </div>

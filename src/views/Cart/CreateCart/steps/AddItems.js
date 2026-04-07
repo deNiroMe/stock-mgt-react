@@ -169,7 +169,7 @@ const AddItems = () => {
         <Row className='mb-2'>
           <Col className='d-flex flex-row-reverse' md={{ size: 9, offset: 3 }}>
             <Button className='me-1 float-right' color='primary' type='submit'>
-              {t('app.buttons.submit')}
+              {t('app.buttons.add')}
             </Button>
             <Button className='me-1 float-right' outline color='secondary' type='reset' onClick={handleReset}>
               {t('app.buttons.reset')}

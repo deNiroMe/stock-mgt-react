@@ -198,7 +198,7 @@ const AddSupplier = ({ stepper }) => {
               {t('app.buttons.reset')}
             </Button>
             <Button color='primary' type='submit'>
-              {t('app.buttons.submit')}
+              {t('app.buttons.select')}
             </Button>
           </div>
         </Col>

@@ -235,7 +235,7 @@ export const EditProduct = ({ products, show, setShow }) => {
             </Col>
             <Col md={12} xs={12}>
               <Label className='form-label' for='status'>
-                Supplier:
+                {t('products.form.supplier')}
               </Label>
               <Controller
                 control={control}

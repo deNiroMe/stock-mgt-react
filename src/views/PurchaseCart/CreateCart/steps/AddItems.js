@@ -272,7 +272,7 @@ const AddItems = () => {
                 {t('app.buttons.reset')}
               </Button>
               <Button color='primary' type='submit'>
-                {t('app.buttons.submit')}
+                {t('app.buttons.add')}
               </Button>
             </div>
           </Col>

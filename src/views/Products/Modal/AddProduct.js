@@ -222,7 +222,7 @@ export const AddProduct = ({ products, show, setShow }) => {
             </Col>
             <Col md={12} xs={12}>
               <Label className='form-label' for='status'>
-                Supplier:
+                {t('products.form.supplier')}:
               </Label>
               <Select
                 id='status'

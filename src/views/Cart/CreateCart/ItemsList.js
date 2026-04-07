@@ -44,7 +44,7 @@ const ItemsList = ({ stepper, wizardStep }) => {
               <th>{ t('app.cart.table.product') }</th>
               <th>{ t('app.cart.table.price') }</th>
               <th>{ t('app.cart.table.quantity') }</th>
-              <th>Total</th>
+              <th>{ t('app.cart.table.total') }</th>
               <th></th>
             </tr>
           </thead>
