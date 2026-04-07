@@ -13,6 +13,7 @@ import { Row, Col, Alert } from 'reactstrap'
 // ** Custom Components
 import ProductSales from './Mouvements/ProductSales'
 import ProductPurchases from './Mouvements/ProductPurchases'
+import ProductAdjustments from './Mouvements/ProductAdjustments'
 import ProductTabs from './Mouvements/ProductTabs'
 import ProductInfoCard from './InfoCard/ProductInfoCard'
 
@@ -65,8 +66,9 @@ const ProductView = () => {
             active={active}
             toggleTab={toggleTab}
             productId={id}
-            sales={<ProductSales type='SALE' active={active}/>}
-            purchases={<ProductPurchases type='PURCHASE'/>}
+            sales={<ProductSales type='SALE' active={active} />}
+            purchases={<ProductPurchases type='PURCHASE' />}
+            adjustments={<ProductAdjustments />}
           />
         </Col>
       </Row>

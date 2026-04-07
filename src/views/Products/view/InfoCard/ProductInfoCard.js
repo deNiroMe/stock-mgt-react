@@ -12,11 +12,13 @@ import { useTranslation } from 'react-i18next'
 // ** Store & Actions
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from "react-router-dom"
-import { remove, setToEditDirect } from '../../store/products'
+import { find, remove, setToEditDirect } from '../../store/products'
+import { fetchAllMouvements } from '../../store/mouvements/mouvementsThunks'
 import { selectTotalSalesAmount, selectTotalPurchasesAmount } from '../../store/mouvements/mouvementsSelectors'
-// ** Custom Compenents 
+// ** Custom Compenents
 import Avatar from '@components/avatar'
 import { EditProduct } from '../../Modal/EditProduct'
+import AdjustQuantityModal from '../../Modal/AdjustQuantityModal'
 // ** Styles
 import '@styles/react/libs/react-select/_react-select.scss'
 import PropTypes from 'prop-types'
@@ -29,6 +31,7 @@ const formatAmount = value => {
 const ProductInfoCard = ({ products, product }) => {
   // ** State
   const [show, setShow] = useState(false)
+  const [showAdjust, setShowAdjust] = useState(false)
   const MySwal = withReactContent(Swal)
   // ** Store
   const dispatch = useDispatch()
@@ -82,6 +85,11 @@ const ProductInfoCard = ({ products, product }) => {
   const editProduct = () => {
     dispatch(setToEditDirect(product))
     setShow(true)
+  }
+
+  const onAdjustSuccess = () => {
+    dispatch(find(product.id))
+    dispatch(fetchAllMouvements(product.id))
   }
 
   return (
@@ -172,12 +180,15 @@ const ProductInfoCard = ({ products, product }) => {
               ) : null}
             </div>
           </Row>
-          <Row >
-            <div className='d-flex justify-content-center pt-2'>
+          <Row>
+            <div className='d-flex justify-content-center pt-2 flex-wrap gap-1'>
               <Button color='primary' onClick={editProduct}>
                 {t('app.buttons.edit')}
               </Button>
-              <Button className='ms-1' color='danger' outline onClick={handleSuspendedClick}>
+              <Button color='warning' onClick={() => setShowAdjust(true)}>
+                {t('products.adjust.button')}
+              </Button>
+              <Button color='danger' outline onClick={handleSuspendedClick}>
                 {t('app.buttons.delete')}
               </Button>
             </div>
@@ -185,6 +196,12 @@ const ProductInfoCard = ({ products, product }) => {
         </CardBody>
       </Card>
       <EditProduct products={products} show={show} setShow={setShow} />
+      <AdjustQuantityModal
+        show={showAdjust}
+        setShow={setShowAdjust}
+        productId={product?.id}
+        onSuccess={onAdjustSuccess}
+      />
     </Fragment>
   )
 }

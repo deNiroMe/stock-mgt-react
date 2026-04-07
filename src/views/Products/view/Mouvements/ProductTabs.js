@@ -6,13 +6,13 @@ import { useTranslation } from 'react-i18next'
 // ** Reactstrap Imports
 import { Nav, NavItem, NavLink, TabContent, TabPane } from 'reactstrap'
 // ** Icons Imports
-import { User, Lock } from 'react-feather'
+import { User, Lock, Sliders } from 'react-feather'
 // ** Store & Actions
 import { fetchAllMouvements } from '../../store/mouvements/mouvementsThunks'
 import { useDispatch } from 'react-redux'
 import PropTypes from 'prop-types'
 
-const ProductTabs = ({ active, toggleTab, sales, purchases, productId }) => {
+const ProductTabs = ({ active, toggleTab, sales, purchases, adjustments, productId }) => {
   // ** translation
   const { t } = useTranslation()
   // dispatch
@@ -35,13 +35,22 @@ const ProductTabs = ({ active, toggleTab, sales, purchases, productId }) => {
             <span className='fw-bold'>{t('products.tabs.sales')}</span>
           </NavLink>
         </NavItem>
+        <NavItem>
+          <NavLink active={active === '3'} onClick={() => toggleTab('3')}>
+            <Sliders className='font-medium-3 me-50' />
+            <span className='fw-bold'>{t('products.tabs.adjustments')}</span>
+          </NavLink>
+        </NavItem>
       </Nav>
       <TabContent activeTab={active}>
         <TabPane tabId='1'>
-          {purchases} 
+          {purchases}
         </TabPane>
         <TabPane tabId='2'>
-          {sales} 
+          {sales}
+        </TabPane>
+        <TabPane tabId='3'>
+          {adjustments}
         </TabPane>
       </TabContent>
     </Fragment>
@@ -53,6 +62,7 @@ ProductTabs.propTypes = {
   toggleTab: PropTypes.func.isRequired,
   sales: PropTypes.node.isRequired,
   purchases: PropTypes.node.isRequired,
+  adjustments: PropTypes.node.isRequired,
   productId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired
 }
 

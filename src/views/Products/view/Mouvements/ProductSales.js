@@ -4,11 +4,12 @@ import { Link } from 'react-router-dom'
 // ** translation
 import { useTranslation } from 'react-i18next'
 // ** Third Party Components
-import ReactPaginate from 'react-paginate'
 import DataTable from 'react-data-table-component'
-import { ChevronDown, Eye } from 'react-feather'
+import { Eye } from 'react-feather'
 // ** Reactstrap Imports
 import { Card, UncontrolledTooltip } from 'reactstrap'
+// ** Local Components
+import OperationDetailModal from './OperationDetailModal'
 // ** Store & Actions
 import { fetchPaginatedMouvements } from '../../store/mouvements/mouvementsThunks'
 import { useDispatch, useSelector } from 'react-redux'
@@ -23,7 +24,12 @@ const ProductSales = ({ type, active }) => {
   const filteredSales = useSelector(selectFilteredSales)
   const totalSales = useSelector(selectTotalSales)
   const [currentPage, setCurrentPage] = useState(1)
-  const [perPage, setPerPage] = useState(10)
+  const [perPage, setPerPage]         = useState(10)
+  const [modalOpen, setModalOpen]     = useState(false)
+  const [selectedOp, setSelectedOp]   = useState(null)
+
+  const openDetail = row => { setSelectedOp(row); setModalOpen(true) }
+  const closeDetail = () => setModalOpen(false)
 
   // Fetch mouvements data when the component mounts or currentPage/perPage changes
   useEffect(() => {
@@ -43,46 +49,59 @@ const ProductSales = ({ type, active }) => {
     dispatch(fetchPaginatedMouvements({ type: 'SALE', page, perPage: newPerPage, sort: 'desc', sortColumn: 'date' }))
   }
 
+  const extractId = ref => ref ? parseInt(ref.replace(/^[A-Za-z]+0*/, ''), 10) : null
+
   // Columns for DataTable
   const columns = [
     {
       name: t('products.view.table.id'),
       sortable: true,
-      width: '17%',
+      width: '10%',
       selector: row => row.id
     },
     {
+      name: t('products.view.operation.reference'),
+      width: '20%',
+      sortable: true,
+      cell: row => {
+        const saleId = extractId(row.referenceId)
+        return saleId
+          ? <Link to={`/sales/view/${saleId}`}>{row.referenceId}</Link>
+          : '—'
+      }
+    },
+    {
       name: t('products.view.table.date'),
-      width: '23%',
+      width: '18%',
       sortable: true,
       selector: row => row.date
     },
     {
       name: t('products.view.table.price'),
-      width: '15%',
+      width: '12%',
       sortable: true,
       selector: row => row.price
     },
     {
       name: t('products.view.table.quantity'),
-      width: '15%',
+      width: '12%',
       sortable: true,
       selector: row => row.quantity
     },
     {
       name: t('products.view.table.total_amount'),
-      width: '20%',
+      width: '18%',
       sortable: true,
       selector: row => row.price * row.quantity
     },
     {
-      name: '',
+      name: t('app.tables.actions'),
       width: '10%',
       cell: (row) => (
         <div className='d-flex align-items-center'>
-          <Link to={`/mouvements/${row.id}`} id={`view-sale-${row.id}`}>
-            <Eye className='cursor-pointer' size={18} />
-          </Link>
+          <span id={`view-sale-${row.id}`} onClick={() => openDetail(row)} style={{ cursor: 'pointer' }}>
+            <Eye size={18} />
+          </span>
           <UncontrolledTooltip placement='top' target={`view-sale-${row.id}`}>
             {t('products.view.table.view_details')}
           </UncontrolledTooltip>
@@ -93,6 +112,7 @@ const ProductSales = ({ type, active }) => {
 
   return (
     <Card>
+      <OperationDetailModal open={modalOpen} toggle={closeDetail} operation={selectedOp} />
       <div className='react-dataTable'>
         <DataTable
           columns={columns}
@@ -105,6 +125,7 @@ const ProductSales = ({ type, active }) => {
           paginationPerPage={perPage}
           onChangePage={handlePageChange}
           onChangeRowsPerPage={handlePerRowsChange}
+          paginationComponentOptions={{ rowsPerPageText: t('products.view.table.rows_per_page') }}
           sortServer
         />
       </div>

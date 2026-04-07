@@ -8,15 +8,19 @@ export const fetchAllMouvements = createAsyncThunk(
   'mouvements/fetchAllMouvements',
   async (productId) => {
     const response = await fetchAllMouvementsApi(productId)
-    const sales = sortByDateDesc(response.data.filter(item => item.type === 'SALE'))
-    const purchases = sortByDateDesc(response.data.filter(item => item.type === 'PURCHASE'))
+    const sales       = sortByDateDesc(response.data.filter(item => item.type === 'SALE'     && (item.referenceId !== null && item.referenceId !== undefined && item.referenceId !== '')))
+    const purchases   = sortByDateDesc(response.data.filter(item => item.type === 'PURCHASE' && (item.referenceId !== null && item.referenceId !== undefined && item.referenceId !== '')))
+    const adjustments = sortByDateDesc(response.data.filter(item => !item.referenceId))
     return {
       sales,
       purchases,
+      adjustments,
       totalSales: sales.length,
       totalPurchases: purchases.length,
+      totalAdjustments: adjustments.length,
       filteredSales: sales.slice(0, 10),
-      filteredPurchases: purchases.slice(0, 10)
+      filteredPurchases: purchases.slice(0, 10),
+      filteredAdjustments: adjustments.slice(0, 10)
     }
   }
 )
@@ -32,7 +36,8 @@ export const fetchPaginatedMouvements = createAsyncThunk(
       sortColumn = 'date',
       type = 'PURCHASE'
     } = config
-    let mouvements = type === 'SALE' ? state.sales : state.purchases
+    const sourceMap = { SALE: state.sales, PURCHASE: state.purchases, ADJUSTMENT: state.adjustments }
+    let mouvements = sourceMap[type] ?? state.purchases
     const dataAsc = [...mouvements].sort((a, b) => {
       const valA = a[sortColumn]
       const valB = b[sortColumn]
@@ -44,24 +49,14 @@ export const fetchPaginatedMouvements = createAsyncThunk(
     })
     let dataToFilter = sort === 'asc' ? dataAsc : [...dataAsc].reverse()
     let paginateArray = dataToFilter.slice((page - 1) * perPage, page * perPage)
-    return type === 'SALE'
-      ? {
-          sales: mouvements,
-          totalSales: mouvements.length,
-          filteredSales: paginateArray,
-          purchases: state.purchases,
-          totalPurchases: state.totalPurchases,
-          filteredPurchases: state.filteredPurchases,
-          params: config
-        }
-      : {
-          purchases: mouvements,
-          totalPurchases: mouvements.length,
-          filteredPurchases: paginateArray,
-          sales: state.sales,
-          totalSales: state.totalSales,
-          filteredSales: state.filteredSales,
-          params: config
-        }
+    const base = {
+      sales: state.sales, totalSales: state.totalSales, filteredSales: state.filteredSales,
+      purchases: state.purchases, totalPurchases: state.totalPurchases, filteredPurchases: state.filteredPurchases,
+      adjustments: state.adjustments, totalAdjustments: state.totalAdjustments, filteredAdjustments: state.filteredAdjustments,
+      params: config
+    }
+    if (type === 'SALE')       return { ...base, sales: mouvements, totalSales: mouvements.length, filteredSales: paginateArray }
+    if (type === 'ADJUSTMENT') return { ...base, adjustments: mouvements, totalAdjustments: mouvements.length, filteredAdjustments: paginateArray }
+    return { ...base, purchases: mouvements, totalPurchases: mouvements.length, filteredPurchases: paginateArray }
   }
 )

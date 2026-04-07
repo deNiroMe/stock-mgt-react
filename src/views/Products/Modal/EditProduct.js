@@ -228,7 +228,7 @@ export const EditProduct = ({ products, show, setShow }) => {
                 name='quantity'
                 type='number'
                 render={({ field }) => (
-                  <Input {...field} id='quantity' type='number' placeholder='100' invalid={errors.quantity && true} />
+                  <Input {...field} id='quantity' type='number' placeholder='100' disabled />
                 )}
               />
               {errors.quantity && <FormFeedback>{errors.quantity.message}</FormFeedback>}
