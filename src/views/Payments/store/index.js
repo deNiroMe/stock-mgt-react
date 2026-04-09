@@ -3,8 +3,9 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 
 // ** axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
-const URL = 'http://localhost:8090/api/v1/payments'
+const URL = `${BASE_URL}/payments`
 
 export const find = createAsyncThunk(
   'payments/find',

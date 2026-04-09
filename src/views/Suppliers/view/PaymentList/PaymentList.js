@@ -15,6 +15,7 @@ import { Card, UncontrolledTooltip } from 'reactstrap'
 
 // ** Axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
 // ** Styles
 import '@styles/react/apps/app-invoice.scss'
@@ -35,7 +36,7 @@ const PaymentList = () => {
 
   const fetchPayments = (page = currentPage) => {
     axios
-      .get(`http://localhost:8090/api/v1/payments/supplier/${id}`, {
+      .get(`${BASE_URL}/payments/supplier/${id}`, {
         params: { page, perPage: rowsPerPage, sort, sortColumn }
       })
       .then(res => {
@@ -99,7 +100,7 @@ const PaymentList = () => {
     setSort(sortDirection)
     setSortColumn(column.sortField)
     axios
-      .get(`http://localhost:8090/api/v1/payments/supplier/${id}`, {
+      .get(`${BASE_URL}/payments/supplier/${id}`, {
         params: { page: currentPage, perPage: rowsPerPage, sort: sortDirection, sortColumn: column.sortField }
       })
       .then(res => {

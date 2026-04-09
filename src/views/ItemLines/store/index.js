@@ -1,8 +1,9 @@
 // ** Redux Imports
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 
-// ** axios 
+// ** axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
 import { data } from '../data/data'
 
@@ -97,7 +98,7 @@ export const getInvoiceItems = createAsyncThunk(
 export const getAllData = createAsyncThunk(
   'items/getAllData', 
   async (type) => {   
-    const response = await axios.get('http://localhost:8090/api/v1/operations')
+    const response = await axios.get(`${BASE_URL}/operations`)
     let filteredData = response.data.filter(
       item => item.type === type
     )

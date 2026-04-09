@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom'
 
 // ** Axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
 // ** Store Actions
 import { find } from '../store'
@@ -47,7 +48,7 @@ const InvoiceEdit = () => {
 
   const fetchOperations = (reference) => {
     if (!reference) return
-    axios.get(`http://localhost:8090/api/v1/operations/reference/${reference}`)
+    axios.get(`${BASE_URL}/operations/reference/${reference}`)
       .then(res => setOperations(res.data))
       .catch(() => setOperations([]))
   }

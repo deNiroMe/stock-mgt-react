@@ -8,6 +8,7 @@ import { getAllData as fetchProducts } from '../../Products/store/products/index
 
 // ** Axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
 // ** Third Party
 import Select from 'react-select'
@@ -113,7 +114,7 @@ const SidebarSendInvoice = ({ open, toggleSidebar, purchase, existingItems, onOp
       quantity: Number(quantity)
     }
 
-    axios.post('http://localhost:8090/api/v1/purchase-cart/operation', payload)
+    axios.post(`${BASE_URL}/purchase-cart/operation`, payload)
       .then(() => {
         toggleSidebar()
         if (onOperationsRefresh) onOperationsRefresh()

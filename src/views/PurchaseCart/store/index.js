@@ -11,8 +11,9 @@ export {
 // ** Redux / axios
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
-const URL = 'http://localhost:8090/api/v1/purchase-cart'
+const URL = `${BASE_URL}/purchase-cart`
 
 // ** Add Purchase – reads items / supplier / cartInfo from shared cart state
 export const addPurchase = createAsyncThunk(

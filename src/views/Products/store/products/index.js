@@ -1,13 +1,14 @@
 // ** Redux Imports
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 
-// ** axios 
+// ** axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
 export const getAllData = createAsyncThunk(
   'products/getAllData',
   async () => {
-    const response = await axios.get('http://localhost:8090/api/v1/products')
+    const response = await axios.get(`${BASE_URL}/products`)
     const sorted = [...response.data].sort((a, b) => b.id - a.id)
     return {
       products: sorted,
@@ -36,7 +37,7 @@ export const setElementToEdit = createAsyncThunk(
 export const find = createAsyncThunk(
   'products/find', 
   async (id) => { 
-    const response = await axios.get(`http://localhost:8090/api/v1/products/${id}`) 
+    const response = await axios.get(`${BASE_URL}/products/${id}`) 
     let product = response.data
     if(response.data.suppliers === undefined || response.data.suppliers === null){
       product.suppliers = []
@@ -50,7 +51,7 @@ export const edit = createAsyncThunk(
   'products/edit', 
   async (product, {dispatch, rejectWithValue}) => {
     try{
-      const response = await axios.put(`http://localhost:8090/api/v1/products/edit`, product)
+      const response = await axios.put(`${BASE_URL}/products/edit`, product)
       dispatch(getAllData())
       return {
         product: response.data,
@@ -69,7 +70,7 @@ export const add = createAsyncThunk(
   'products/add', 
   async (product, {dispatch, rejectWithValue}) => {
     try{
-      const response = await axios.post(`http://localhost:8090/api/v1/products/add`, product)
+      const response = await axios.post(`${BASE_URL}/products/add`, product)
       dispatch(getAllData())
       return {
         product:response.data,
@@ -87,7 +88,7 @@ export const remove = createAsyncThunk(
   'products/remove',
   async (productId, {dispatch, rejectWithValue}) => {
     try{
-      await axios.delete(`http://localhost:8090/api/v1/products/remove/${productId}`)
+      await axios.delete(`${BASE_URL}/products/remove/${productId}`)
       dispatch(getAllData())
       return {
         showError: false

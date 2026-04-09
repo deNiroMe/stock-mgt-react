@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 import { Info } from 'react-feather'
 
 // ** Styles
@@ -66,7 +67,7 @@ const AdjustQuantityModal = ({ show, setShow, productId, onSuccess }) => {
       quantity: Number(quantity)
     }
 
-    axios.post(`http://localhost:8090/api/v1/products/${productId}/adjust-quantity`, payload)
+    axios.post(`${BASE_URL}/products/${productId}/adjust-quantity`, payload)
       .then(() => {
         handleClose()
         MySwal.fire({

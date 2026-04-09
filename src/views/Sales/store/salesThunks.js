@@ -1,8 +1,9 @@
 // Async thunks for sales (invoices)
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
-const URL = 'http://localhost:8090/api/v1/sales'
+const URL = `${BASE_URL}/sales`
 
 export const find = createAsyncThunk(
   'invoices/find',

@@ -1,10 +1,11 @@
 // ** Redux Imports
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 
-// ** axios 
+// ** axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
-const URL = 'http://localhost:8090/api/v1/clients'
+const URL = `${BASE_URL}/clients`
 
 export const toggleSidebar = createAsyncThunk(
   'clients/toggleSidebar',

@@ -7,8 +7,9 @@ import { Card, CardBody, CardHeader, CardTitle, Row, Col, Badge, Button, Spinner
 import { useTranslation } from 'react-i18next'
 // ** Axios
 import axios from 'axios'
+import API_BASE from '@configs/apiConfig'
 
-const BASE_URL = 'http://localhost:8090/api/v1/operations'
+const BASE_URL = `${API_BASE}/operations`
 
 const OperationView = () => {
   const { id } = useParams()

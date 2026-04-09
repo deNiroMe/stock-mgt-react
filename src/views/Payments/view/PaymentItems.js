@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 
 // ** Axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
 // ** Redux
 import { useSelector } from 'react-redux'
@@ -19,7 +20,6 @@ import { Card, Row, Col, Input, Label } from 'reactstrap'
 // ** Styles
 import '@styles/react/libs/tables/react-dataTable-component.scss'
 
-const BASE_URL = 'http://localhost:8090/api/v1'
 
 const PaymentItems = () => {
   const { t } = useTranslation()

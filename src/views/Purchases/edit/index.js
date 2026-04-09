@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux'
 
 // ** Axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
 // ** Toast
 import toast from 'react-hot-toast'
@@ -41,7 +42,7 @@ const PurchaseEdit = () => {
     if (!cardRef.current) return
     const payload = cardRef.current.getPayload()
     try {
-      await axios.patch('http://localhost:8090/api/v1/purchase-cart/edit', payload)
+      await axios.patch(`${BASE_URL}/purchase-cart/edit`, payload)
       toast.success('Purchase saved successfully', { position: 'top-center' })
       navigate(`/purchases/view/${id}`)
     } catch (err) {

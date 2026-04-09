@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 
 // ** Axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
 // ** Router
 import { useNavigate } from 'react-router-dom'
@@ -22,7 +23,6 @@ import { ChevronDown } from 'react-feather'
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 import '@styles/react/libs/tables/react-dataTable-component.scss'
 
-const BASE_URL = 'http://localhost:8090/api/v1'
 
 const fmt = n => Number(n ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 

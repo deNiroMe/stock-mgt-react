@@ -8,6 +8,7 @@ import { useSelector, useDispatch } from 'react-redux'
 
 // ** Axios
 import axios from 'axios'
+import BASE_URL from '@configs/apiConfig'
 
 // ** Reactstrap Imports
 import { Row, Col, Alert } from 'reactstrap'
@@ -41,7 +42,7 @@ const InvoicePreview = () => {
   const toggleAddSidebar = () => setAddPaymentOpen(!addPaymentOpen)
 
   const fetchOperations = (reference) => {
-    axios.get(`http://localhost:8090/api/v1/operations/reference/${reference}`)
+    axios.get(`${BASE_URL}/operations/reference/${reference}`)
       .then(res => setOperations(res.data))
       .catch(() => setOperations([]))
   }

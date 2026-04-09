@@ -1,7 +1,8 @@
 // API functions for products
 import axios from 'axios'
+import API_BASE from '@configs/apiConfig'
 
-const BASE_URL = 'http://localhost:8090/api/v1/products'
+const BASE_URL = `${API_BASE}/products`
 
 export const fetchAllProductsApi = () => axios.get(BASE_URL)
 export const fetchProductByIdApi = (id) => axios.get(`${BASE_URL}/${id}`)
