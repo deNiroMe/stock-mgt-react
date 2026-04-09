@@ -18,6 +18,7 @@ import withReactContent from 'sweetalert2-react-content'
 
 // ** Utils
 import { selectThemeColors } from '@utils'
+import { useSkin } from '@hooks/useSkin'
 import { formatDate } from '../utils/utils.js'
 import PropTypes from 'prop-types'
 
@@ -29,6 +30,7 @@ export const AddProduct = ({ products, show, setShow }) => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const { t } = useTranslation()
+  const { skin } = useSkin()
 
   const MySwal = withReactContent(Swal)
 
@@ -69,9 +71,10 @@ export const AddProduct = ({ products, show, setShow }) => {
             icon: 'error',
             title: t('products.add.swal.error.title'),
             text: t('products.add.swal.error.text'),
-            confirmButtonText: t('cart.swal.error.confirmButtonText'),
+            confirmButtonText: t('products.add.swal.error.confirmButtonText'),
             customClass: {
-              confirmButton: 'btn btn-danger'
+              confirmButton: 'btn btn-danger',
+              popup: skin === 'dark' ? 'dark-layout' : ''
             }
           })
         } else {
@@ -81,7 +84,8 @@ export const AddProduct = ({ products, show, setShow }) => {
             text: t('products.add.swal.success.text'),
             confirmButtonText: t('products.add.swal.confirmButtonText'),
             customClass: {
-              confirmButton: 'btn btn-success'
+              confirmButton: 'btn btn-success',
+              popup: skin === 'dark' ? 'dark-layout' : ''
             }
           }).then(function () { navigate(`/products/view/${action.payload.product.id}`); })
         }
@@ -109,6 +113,7 @@ export const AddProduct = ({ products, show, setShow }) => {
         type: 'manual',
         message: t('products.form.errors.name_exists')
       })
+      isValid = false
     }
     if (data.quantity <= 0) {
       setError('quantity', {

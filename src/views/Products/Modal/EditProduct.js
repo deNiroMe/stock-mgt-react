@@ -19,6 +19,7 @@ import PropTypes from 'prop-types'
 
 // ** Utils
 import { selectThemeColors } from '@utils'
+import { useSkin } from '@hooks/useSkin'
 
 export const EditProduct = ({ products, show, setShow }) => {
 
@@ -27,6 +28,7 @@ export const EditProduct = ({ products, show, setShow }) => {
   const [options, setOptions] = useState([])
 
   const { t } = useTranslation()
+  const { skin } = useSkin()
   const dispatch = useDispatch()
   const navigate = useNavigate()
 
@@ -73,11 +75,12 @@ export const EditProduct = ({ products, show, setShow }) => {
         if(action.payload.showError === true){
           return MySwal.fire({
             icon: 'error',
-            title: t('products.add.swal.error.title'),
+            title: t('products.edit.swal.error.title'),
             text: t('products.edit.swal.error.text'),
-            confirmButtonText: t('cart.swal.error.confirmButtonText'),
+            confirmButtonText: t('products.edit.swal.error.confirmButtonText'),
             customClass: {
-              confirmButton: 'btn btn-danger'
+              confirmButton: 'btn btn-danger',
+              popup: skin === 'dark' ? 'dark-layout' : ''
             }
           })
         } else {
@@ -87,7 +90,8 @@ export const EditProduct = ({ products, show, setShow }) => {
             text: t('products.edit.swal.success.text'),
             confirmButtonText: t('products.edit.swal.confirmButtonText'),
             customClass: {
-              confirmButton: 'btn btn-success'
+              confirmButton: 'btn btn-success',
+              popup: skin === 'dark' ? 'dark-layout' : ''
             }
           }).then(function () { navigate(`/products/view/${product.id}`); })
         }

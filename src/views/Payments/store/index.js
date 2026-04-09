@@ -16,6 +16,19 @@ export const find = createAsyncThunk(
     }
 })
 
+export const edit = createAsyncThunk(
+  'payments/edit',
+  async ({ id, data }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.put(`${URL}/edit`, { id, ...data })
+      dispatch(find(id))
+      return { payment: response.data, showError: false }
+    } catch (e) {
+      return rejectWithValue({ errors: e.response?.data, showError: true })
+    }
+  }
+)
+
 export const add = createAsyncThunk(
   'payments/add',
   async (payment, { dispatch, rejectWithValue }) => {
@@ -104,6 +117,9 @@ export const paymentsSlice = createSlice({
         state.payment = action.payload.payment
       })
       .addCase(add.fulfilled, (state, action) => {
+        state.payment = action.payload.payment
+      })
+      .addCase(edit.fulfilled, (state, action) => {
         state.payment = action.payload.payment
       })
   }

@@ -363,8 +363,18 @@
   "products.view.operation.title"     : "Opération",
   "products.view.operation.reference" : "Référence",
 
-  "products.add.swal.error.text"  : "Une erreur s'est produite lors de l'ajout du produit. Veuillez réessayer.",
-  "products.edit.swal.error.text" : "Une erreur s'est produite lors de la modification du produit. Veuillez réessayer.",
+  "products.add.swal.error.title"             : "Erreur lors de l'ajout",
+  "products.add.swal.error.text"              : "Une erreur s'est produite lors de l'ajout du produit. Veuillez réessayer.",
+  "products.add.swal.error.confirmButtonText" : "OK",
+  "products.add.swal.confirmButtonText"       : "OK",
+  "products.add.swal.success.title"           : "Produit ajouté !",
+  "products.add.swal.success.text"            : "Le produit a été ajouté avec succès.",
+  "products.edit.swal.error.title"             : "Erreur lors de la modification",
+  "products.edit.swal.error.text"              : "Une erreur s'est produite lors de la modification du produit. Veuillez réessayer.",
+  "products.edit.swal.error.confirmButtonText" : "OK",
+  "products.edit.swal.confirmButtonText"       : "OK",
+  "products.edit.swal.success.title"           : "Produit modifié !",
+  "products.edit.swal.success.text"            : "Le produit a été modifié avec succès.",
 
   "products.adjust.button"                : "Ajuster la quantité",
   "products.adjust.title"                 : "Ajuster la quantité",
@@ -385,6 +395,14 @@
   "payments.swal.warning.title"             : "Aucun élément sélectionné",
   "payments.swal.warning.text"              : "Veuillez sélectionner au moins un élément à payer.",
   "payments.swal.warning.confirmButtonText" : "OK",
+
+  "payments.swal.ventilation_exceeds.title"             : "Incohérence de montant",
+  "payments.swal.ventilation_exceeds.text"              : "Le montant total payé ne peut pas dépasser la somme des ventilations distribuées.",
+  "payments.swal.ventilation_exceeds.confirmButtonText" : "OK",
+
+  "payments.swal.ventilation_mismatch.title"             : "Incohérence de montant",
+  "payments.swal.ventilation_mismatch.text"              : "Le montant payé ({{total}}) doit être égal à la somme des ventilations ({{sum}}).",
+  "payments.swal.ventilation_mismatch.confirmButtonText" : "OK",
   "payments.swal.success.title"             : "Paiement soumis",
   "payments.swal.success.text"              : "Le paiement a été enregistré avec succès.",
   "payments.swal.success.confirmButtonText" : "Voir le paiement",
@@ -470,6 +488,19 @@
   "payments.wizard.info.title"      : "Infos paiement",
   "payments.wizard.info.subtitle"   : "Saisir les informations de paiement.",
   "payments.wizard.table.title"     : "Tableau de paiement",
-  "payments.wizard.table.subtitle"  : "Sélectionner les paiements à ajouter."
+  "payments.wizard.table.subtitle"  : "Sélectionner les paiements à ajouter.",
+
+  "payments.view.edit" : "Modifier le paiement",
+
+  "payments.edit.actions.preview" : "Aperçu",
+  "payments.edit.actions.save"    : "Enregistrer",
+  "payments.edit.actions.saving"  : "Enregistrement...",
+
+  "payments.edit.swal.success.title"             : "Paiement mis à jour !",
+  "payments.edit.swal.success.text"              : "Le paiement a été mis à jour avec succès.",
+  "payments.edit.swal.success.confirmButtonText" : "Voir le paiement",
+  "payments.edit.swal.error.title"               : "Échec de la mise à jour",
+  "payments.edit.swal.error.text"                : "Une erreur s'est produite lors de la mise à jour du paiement. Veuillez réessayer.",
+  "payments.edit.swal.error.confirmButtonText"   : "OK"
 
 }

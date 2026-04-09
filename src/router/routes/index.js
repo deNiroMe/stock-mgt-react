@@ -42,6 +42,7 @@ const Suppliers = lazy(() => import("../../views/Suppliers/Suppliers"))
 const SupplierView = lazy(() => import("../../views/Suppliers/view/index"))
 const Payments = lazy(() => import("../../views/Payments/Payments"))
 const PaymentView = lazy(() => import("../../views/Payments/view/index"))
+const PaymentEdit = lazy(() => import("../../views/Payments/edit/index"))
 const CreatePayment = lazy(() => import("../../views/Payments/CreatePayment/index"))
 const Users = lazy(() => import("../../views/Users/Users"))
 const Sales = lazy(() => import("../../views/Sales/Sales"))
@@ -142,6 +143,10 @@ const Routes = [
   {
     path: "/payments/view/:id",
     element: <PaymentView />
+  },
+  {
+    path: "/payments/edit/:id",
+    element: <PaymentEdit />
   },
   {
     path: "/create-payment",

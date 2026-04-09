@@ -93,7 +93,7 @@ const Purchases = () => {
     },
     {
       name: t('purchases.table.date'),
-      width: '20%',
+      width: '15%',
       sortable: true,
       selector: row => row.date
     },
@@ -117,7 +117,7 @@ const Purchases = () => {
     },    
     {
       name: '',
-      minWidth: '10%',
+      minWidth: '15%',
       cell: row => (
         <div className='column-action'>
           <Button.Ripple className='btn-icon' color='flat-secondary'

@@ -85,7 +85,7 @@
   "cart.preview.title" : "Review Sale Payload",
   "cart.preview.confirm" : "Confirm & Send",
   "cart.preview.cancel" : "Cancel",
-  "products.add.swal.error.title" : "Product add Error", 
+  "products.add.swal.error.title" : "Product Add Error",
 
   "cart.purchase.form.product.name" : "Select Product",
   "cart.purchase.form.product.quantity" : "Quantity",
@@ -296,12 +296,15 @@
   "products.card.suppliers" : "Suppliers : ",
 
   
-  "products.add.swal.confirmButtonText" : "Yes, Add this product!",
-  "products.add.swal.success.title" : "Product added!", 
-  "products.add.swal.success.text" : "Product has been added successfully.", 
-  "products.edit.swal.confirmButtonText" : "Yes, Edit this product!",
-  "products.edit.swal.success.title" : "Product added!", 
-  "products.edit.swal.success.text" : "Product has been added successfully.", 
+  "products.add.swal.confirmButtonText"       : "OK",
+  "products.add.swal.success.title"           : "Product Added!",
+  "products.add.swal.success.text"            : "Product has been added successfully.",
+  "products.add.swal.error.confirmButtonText" : "OK",
+  "products.edit.swal.confirmButtonText"       : "OK",
+  "products.edit.swal.success.title"           : "Product Edited!",
+  "products.edit.swal.success.text"            : "Product has been edited successfully.",
+  "products.edit.swal.error.title"             : "Product Edit Error",
+  "products.edit.swal.error.confirmButtonText" : "OK",
   "products.swal.title" : "Are you sure?", 
   "products.swal.text" : "You won't be able to revert this product!", 
   "products.swal.confirmButtonText" : "Yes, Delete this product!",
@@ -400,6 +403,14 @@
   "payments.swal.warning.title"             : "No Items Selected",
   "payments.swal.warning.text"              : "Please select at least one item to pay.",
   "payments.swal.warning.confirmButtonText" : "OK",
+
+  "payments.swal.ventilation_exceeds.title"             : "Amount Mismatch",
+  "payments.swal.ventilation_exceeds.text"              : "The total paid amount cannot exceed the sum of distributed ventilation amounts.",
+  "payments.swal.ventilation_exceeds.confirmButtonText" : "OK",
+
+  "payments.swal.ventilation_mismatch.title"             : "Amount Mismatch",
+  "payments.swal.ventilation_mismatch.text"              : "The paid amount ({{total}}) must equal the sum of ventilation amounts ({{sum}}).",
+  "payments.swal.ventilation_mismatch.confirmButtonText" : "OK",
   "payments.swal.success.title"             : "Payment Submitted",
   "payments.swal.success.text"              : "The payment has been recorded successfully.",
   "payments.swal.success.confirmButtonText" : "View Payment",
@@ -485,6 +496,19 @@
   "payments.wizard.info.title"      : "Payment Info",
   "payments.wizard.info.subtitle"   : "Enter Payment Infos.",
   "payments.wizard.table.title"     : "Payment Table",
-  "payments.wizard.table.subtitle"  : "Select Payments to add."
+  "payments.wizard.table.subtitle"  : "Select Payments to add.",
+
+  "payments.view.edit" : "Edit Payment",
+
+  "payments.edit.actions.preview" : "Preview",
+  "payments.edit.actions.save"    : "Save",
+  "payments.edit.actions.saving"  : "Saving...",
+
+  "payments.edit.swal.success.title"             : "Payment Updated!",
+  "payments.edit.swal.success.text"              : "The payment has been updated successfully.",
+  "payments.edit.swal.success.confirmButtonText" : "View Payment",
+  "payments.edit.swal.error.title"               : "Update Failed",
+  "payments.edit.swal.error.text"                : "An error occurred while updating the payment. Please try again.",
+  "payments.edit.swal.error.confirmButtonText"   : "OK"
 
 }

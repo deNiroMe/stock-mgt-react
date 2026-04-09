@@ -7,7 +7,7 @@ import { find } from '../store'
 import { useSelector, useDispatch } from 'react-redux'
 
 // ** Reactstrap Imports
-import { Row, Col, Alert } from 'reactstrap'
+import { Row, Col, Alert, Card, CardBody, Button } from 'reactstrap'
 
 // ** i18n
 import { useTranslation } from 'react-i18next'
@@ -45,6 +45,19 @@ const PaymentView = () => {
       <Row>
         <Col xl='4' lg='5' xs={{ order: 1 }} md={{ order: 0, size: 5 }}>
           <PaymentInfoCard payment={store.payment} />
+          <Card className='invoice-action-wrapper'>
+            <CardBody>
+              <Button
+                tag={Link}
+                to={`/payments/edit/${id}`}
+                color='primary'
+                block
+                className='mb-75'
+              >
+                {t('payments.view.edit')}
+              </Button>
+            </CardBody>
+          </Card>
         </Col>
         <Col xl='8' lg='7' xs={{ order: 0 }} md={{ order: 1, size: 7 }}>
           <PaymentItems />

@@ -370,8 +370,18 @@
   "products.view.operation.title"     : "عملية",
   "products.view.operation.reference" : "المرجع",
 
-  "products.add.swal.error.text"  : "حدث خطأ أثناء إضافة المنتج. يرجى المحاولة مرة أخرى.",
-  "products.edit.swal.error.text" : "حدث خطأ أثناء تعديل المنتج. يرجى المحاولة مرة أخرى.",
+  "products.add.swal.error.title"             : "خطأ في إضافة المنتج",
+  "products.add.swal.error.text"              : "حدث خطأ أثناء إضافة المنتج. يرجى المحاولة مرة أخرى.",
+  "products.add.swal.error.confirmButtonText" : "موافق",
+  "products.add.swal.confirmButtonText"       : "موافق",
+  "products.add.swal.success.title"           : "تم إضافة المنتج!",
+  "products.add.swal.success.text"            : "تم إضافة المنتج بنجاح.",
+  "products.edit.swal.error.title"             : "خطأ في تعديل المنتج",
+  "products.edit.swal.error.text"              : "حدث خطأ أثناء تعديل المنتج. يرجى المحاولة مرة أخرى.",
+  "products.edit.swal.error.confirmButtonText" : "موافق",
+  "products.edit.swal.confirmButtonText"       : "موافق",
+  "products.edit.swal.success.title"           : "تم تعديل المنتج!",
+  "products.edit.swal.success.text"            : "تم تعديل المنتج بنجاح.",
 
   "products.adjust.button"                : "تعديل الكمية",
   "products.adjust.title"                 : "تعديل الكمية",
@@ -392,6 +402,14 @@
   "payments.swal.warning.title"             : "لم يتم تحديد أي عنصر",
   "payments.swal.warning.text"              : "يرجى تحديد عنصر واحد على الأقل للدفع.",
   "payments.swal.warning.confirmButtonText" : "موافق",
+
+  "payments.swal.ventilation_exceeds.title"             : "تعارض في المبلغ",
+  "payments.swal.ventilation_exceeds.text"              : "لا يمكن أن يتجاوز إجمالي المبلغ المدفوع مجموع مبالغ التوزيع.",
+  "payments.swal.ventilation_exceeds.confirmButtonText" : "حسناً",
+
+  "payments.swal.ventilation_mismatch.title"             : "تعارض في المبلغ",
+  "payments.swal.ventilation_mismatch.text"              : "يجب أن يساوي المبلغ المدفوع ({{total}}) مجموع مبالغ التوزيع ({{sum}}).",
+  "payments.swal.ventilation_mismatch.confirmButtonText" : "حسناً",
   "payments.swal.success.title"             : "تم إرسال الدفع",
   "payments.swal.success.text"              : "تم تسجيل الدفع بنجاح.",
   "payments.swal.success.confirmButtonText" : "عرض الدفع",
@@ -477,5 +495,18 @@
   "payments.wizard.info.title"      : "معلومات الدفع",
   "payments.wizard.info.subtitle"   : "أدخل معلومات الدفع.",
   "payments.wizard.table.title"     : "جدول الدفع",
-  "payments.wizard.table.subtitle"  : "اختر الدفعات للإضافة."
+  "payments.wizard.table.subtitle"  : "اختر الدفعات للإضافة.",
+
+  "payments.view.edit" : "تعديل الدفعة",
+
+  "payments.edit.actions.preview" : "معاينة",
+  "payments.edit.actions.save"    : "حفظ",
+  "payments.edit.actions.saving"  : "جارٍ الحفظ...",
+
+  "payments.edit.swal.success.title"             : "تم تحديث الدفعة!",
+  "payments.edit.swal.success.text"              : "تم تحديث الدفعة بنجاح.",
+  "payments.edit.swal.success.confirmButtonText" : "عرض الدفعة",
+  "payments.edit.swal.error.title"               : "فشل التحديث",
+  "payments.edit.swal.error.text"                : "حدث خطأ أثناء تحديث الدفعة. يرجى المحاولة مرة أخرى.",
+  "payments.edit.swal.error.confirmButtonText"   : "حسناً"
 }

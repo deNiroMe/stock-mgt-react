@@ -108,10 +108,23 @@ const PaymentTable = ({ stepper, paymentSource, paymentInfo }) => {
       return
     }
 
+    // Validate total paid amount does not exceed sum of ventilation amounts
+    const ventilationSum = selected.reduce((sum, r) => sum + Number(r.amountToPay), 0)
+    if (Number(payedPrice) > ventilationSum) {
+      MySwal.fire({
+        icon:              'warning',
+        title:             t('payments.swal.ventilation_exceeds.title'),
+        text:              t('payments.swal.ventilation_exceeds.text'),
+        confirmButtonText: t('payments.swal.ventilation_exceeds.confirmButtonText'),
+        confirmButtonColor: '#7367f0'
+      })
+      return
+    }
+
     const payload = {
       sourceType:    paymentSource.type.toUpperCase(),
       source:        { id: String(paymentSource.id), name: paymentSource.name },
-      totalAmount:   selected.reduce((sum, r) => sum + (Number(r.amountToPay) || 0), 0),
+      totalAmount:   ventilationSum,
       paymentMethod: paymentInfo?.method ?? 'CASH',
       date:          paymentInfo?.date ?? '',
       time:          paymentInfo?.time ?? '',

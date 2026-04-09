@@ -148,121 +148,137 @@ const AddItems = () => {
 
         {/* ── Select existing product ── */}
         {productSelection === false && (
-          <Row className='mb-2'>
-            <Col sm='6'>
-              <Label for='product'>
+          <Fragment>
+            <Row className='mb-1'>
+              <Label sm='3' for='product'>
                 {t('cart.purchase.form.product.name')}
               </Label>
-              <Select
-                onChange={onSelectProduct}
-                value={selectedProductOption}
-                className='react-select'
-                classNamePrefix='select'
-                options={options}
-              />
-              {selectError && <small className='text-danger'>{selectError}</small>}
-            </Col>
-            <Col sm='2'>
-              <Label for='purchasePrice'>
+              <Col sm='9'>
+                <Select
+                  onChange={onSelectProduct}
+                  value={selectedProductOption}
+                  className='react-select'
+                  classNamePrefix='select'
+                  options={options}
+                />
+                {selectError && <small className='text-danger'>{selectError}</small>}
+              </Col>
+            </Row>
+            <Row className='mb-1'>
+              <Label sm='3' for='purchasePrice'>
                 {t('cart.purchase.form.product.purchasePrice')}
               </Label>
-              <Controller
-                defaultValue=''
-                control={control}
-                name='purchasePrice'
-                render={({ field }) =>
-                  <Input type='number' step='0.01' min='0' placeholder='0.00' {...field} />
-                }
-              />
-            </Col>
-            <Col sm='2'>
-              <Label for='sellingPrice'>
+              <Col sm='9'>
+                <Controller
+                  defaultValue=''
+                  control={control}
+                  name='purchasePrice'
+                  render={({ field }) =>
+                    <Input type='number' step='0.01' min='0' placeholder='0.00' {...field} />
+                  }
+                />
+              </Col>
+            </Row>
+            <Row className='mb-1'>
+              <Label sm='3' for='sellingPrice'>
                 {t('cart.purchase.form.product.sellingPrice')}
               </Label>
-              <Controller
-                defaultValue=''
-                control={control}
-                name='sellingPrice'
-                render={({ field }) =>
-                  <Input type='number' step='0.01' min='0' placeholder='0.00' {...field} />
-                }
-              />
-            </Col>
-            <Col sm='2'>
-              <Label for='quantity'>
+              <Col sm='9'>
+                <Controller
+                  defaultValue=''
+                  control={control}
+                  name='sellingPrice'
+                  render={({ field }) =>
+                    <Input type='number' step='0.01' min='0' placeholder='0.00' {...field} />
+                  }
+                />
+              </Col>
+            </Row>
+            <Row className='mb-1'>
+              <Label sm='3' for='quantity'>
                 {t('cart.purchase.form.product.quantity')}
               </Label>
-              <Controller
-                defaultValue=''
-                control={control}
-                name='quantity'
-                render={({ field }) =>
-                  <Input type='number' min='1' placeholder='1' invalid={!!errors.quantity} {...field} />
-                }
-              />
-              {errors.quantity && <FormFeedback>{errors.quantity.message}</FormFeedback>}
-            </Col>
-          </Row>
+              <Col sm='9'>
+                <Controller
+                  defaultValue=''
+                  control={control}
+                  name='quantity'
+                  render={({ field }) =>
+                    <Input type='number' min='1' placeholder='1' invalid={!!errors.quantity} {...field} />
+                  }
+                />
+                {errors.quantity && <FormFeedback>{errors.quantity.message}</FormFeedback>}
+              </Col>
+            </Row>
+          </Fragment>
         )}
 
         {/* ── Add new product ── */}
         {productSelection === true && (
-          <Row className='mb-2'>
-            <Col sm='6'>
-              <Label for='name'>
+          <Fragment>
+            <Row className='mb-1'>
+              <Label sm='3' for='name'>
                 {t('cart.purchase.form.product.name')}
               </Label>
-              <Controller
-                defaultValue=''
-                control={control}
-                name='name'
-                render={({ field }) =>
-                  <Input placeholder={t('cart.purchase.form.product.name')} invalid={!!errors.name} {...field} />
-                }
-              />
-              {errors.name && <FormFeedback>{errors.name.message}</FormFeedback>}
-            </Col>
-            <Col sm='2'>
-              <Label for='purchasePrice'>
+              <Col sm='9'>
+                <Controller
+                  defaultValue=''
+                  control={control}
+                  name='name'
+                  render={({ field }) =>
+                    <Input placeholder={t('cart.purchase.form.product.name')} invalid={!!errors.name} {...field} />
+                  }
+                />
+                {errors.name && <FormFeedback>{errors.name.message}</FormFeedback>}
+              </Col>
+            </Row>
+            <Row className='mb-1'>
+              <Label sm='3' for='purchasePrice'>
                 {t('cart.purchase.form.product.purchasePrice')}
               </Label>
-              <Controller
-                defaultValue=''
-                control={control}
-                name='purchasePrice'
-                render={({ field }) =>
-                  <Input type='number' step='0.01' min='0' placeholder='0.00' {...field} />
-                }
-              />
-            </Col>
-            <Col sm='2'>
-              <Label for='sellingPrice'>
+              <Col sm='9'>
+                <Controller
+                  defaultValue=''
+                  control={control}
+                  name='purchasePrice'
+                  render={({ field }) =>
+                    <Input type='number' step='0.01' min='0' placeholder='0.00' {...field} />
+                  }
+                />
+              </Col>
+            </Row>
+            <Row className='mb-1'>
+              <Label sm='3' for='sellingPrice'>
                 {t('cart.purchase.form.product.sellingPrice')}
               </Label>
-              <Controller
-                defaultValue=''
-                control={control}
-                name='sellingPrice'
-                render={({ field }) =>
-                  <Input type='number' step='0.01' min='0' placeholder='0.00' {...field} />
-                }
-              />
-            </Col>
-            <Col sm='2'>
-              <Label for='quantity'>
+              <Col sm='9'>
+                <Controller
+                  defaultValue=''
+                  control={control}
+                  name='sellingPrice'
+                  render={({ field }) =>
+                    <Input type='number' step='0.01' min='0' placeholder='0.00' {...field} />
+                  }
+                />
+              </Col>
+            </Row>
+            <Row className='mb-1'>
+              <Label sm='3' for='quantity'>
                 {t('cart.purchase.form.product.quantity')}
               </Label>
-              <Controller
-                defaultValue=''
-                control={control}
-                name='quantity'
-                render={({ field }) =>
-                  <Input type='number' min='1' placeholder='1' invalid={!!errors.quantity} {...field} />
-                }
-              />
-              {errors.quantity && <FormFeedback>{errors.quantity.message}</FormFeedback>}
-            </Col>
-          </Row>
+              <Col sm='9'>
+                <Controller
+                  defaultValue=''
+                  control={control}
+                  name='quantity'
+                  render={({ field }) =>
+                    <Input type='number' min='1' placeholder='1' invalid={!!errors.quantity} {...field} />
+                  }
+                />
+                {errors.quantity && <FormFeedback>{errors.quantity.message}</FormFeedback>}
+              </Col>
+            </Row>
+          </Fragment>
         )}
 
         <Row className='mb-1'>
