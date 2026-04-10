@@ -37,6 +37,7 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
     items.map(item => ({ ...item, price: item.price ?? 0, quantity: item.quantity ?? 1 }))
   )
   const [paidAmount, setPaidAmount] = useState(purchase?.payedAmount ?? purchase?.totalAmount ?? '')
+  const [discount,   setDiscount]   = useState(Number(purchase?.discount ?? 0))
 
   const deleteRow = index => setRows(prev => prev.filter((_, i) => i !== index))
 
@@ -68,6 +69,7 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
       date: formatDate(picker),
       time: formatTime(timePicker),
       payedAmount: Number(paidAmount) || 0,
+      discount: Number(discount) || 0,
       items: rows.map(row => ({
         id: String(row.id ?? ''),
         price: Number(row.price) || 0,
@@ -80,6 +82,7 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
     (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
     0
   )
+  const total = Math.max(0, subtotal - (Number(discount) || 0))
 
   return (
     <Card className='invoice-preview-card'>
@@ -227,12 +230,20 @@ const InvoiceEditCard = forwardRef(({ purchase, items = [], onSave }, ref) => {
               </div>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('purchases.invoice.discount')}:</p>
-                <p className='invoice-total-amount'>0</p>
+                <Input
+                  type='number'
+                  bsSize='sm'
+                  min='0'
+                  step='0.01'
+                  style={{ width: '110px', textAlign: 'right' }}
+                  value={discount}
+                  onChange={e => setDiscount(e.target.value)}
+                />
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('purchases.invoice.total')}:</p>
-                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
+                <p className='invoice-total-amount'>{total.toLocaleString()}</p>
               </div>
             </div>
           </Col>

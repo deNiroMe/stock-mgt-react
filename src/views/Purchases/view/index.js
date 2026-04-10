@@ -14,6 +14,7 @@ import PreviewCard from './PreviewCard'
 import PreviewActions from './PreviewActions'
 import AddPaymentSidebar from '../shared-sidebar/SidebarAddPayment'
 import SendInvoiceSidebar from '../shared-sidebar/SidebarSendInvoice'
+import PaymentsCard from '../../Sales/view/PaymentsCard'
 
 // ** Styles
 import '@styles/base/pages/app-invoice.scss'
@@ -55,6 +56,7 @@ const PurchasePreview = () => {
         </Col>
         <Col xl={3} md={4} sm={12}>
           <PreviewActions id={id} setSendSidebarOpen={setSendSidebarOpen} setAddPaymentOpen={setAddPaymentOpen} />
+          <PaymentsCard payments={store.purchase?.payments ?? []} />
         </Col>
       </Row>
       <SendInvoiceSidebar
@@ -64,7 +66,18 @@ const PurchasePreview = () => {
         existingItems={store.operations}
         onOperationsRefresh={() => dispatch(findOperations(store.purchase?.reference))}
       />
-      <AddPaymentSidebar toggleSidebar={toggleAddSidebar} open={addPaymentOpen} />
+      <AddPaymentSidebar
+        toggleSidebar={toggleAddSidebar}
+        open={addPaymentOpen}
+        purchase={store.purchase}
+        operations={store.operations}
+        onPaymentAdded={() => {
+          dispatch(find(id)).then(action => {
+            const reference = action.payload?.purchase?.reference
+            if (reference) dispatch(findOperations(reference))
+          })
+        }}
+      />
     </div>
   ) : (
     <Alert color='danger'>

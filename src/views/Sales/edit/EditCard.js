@@ -35,8 +35,9 @@ const InvoiceEditCard = forwardRef(({ invoice, items }, ref) => {
 
   const [editedItems, setEditedItems] = useState(items || [])
   const [salesperson, setSalesperson] = useState(invoice.salesPerson?.name || '')
-  const [date, setDate] = useState(invoice.date ? new Date(invoice.date) : new Date())
-  const [time, setTime] = useState(invoice.time ?? '')
+  const [date,        setDate]        = useState(invoice.date ? new Date(invoice.date) : new Date())
+  const [time,        setTime]        = useState(invoice.time ?? '')
+  const [discount,    setDiscount]    = useState(Number(invoice.discount ?? 0))
 
   useEffect(() => {
     setEditedItems(items || [])
@@ -70,6 +71,7 @@ const InvoiceEditCard = forwardRef(({ invoice, items }, ref) => {
     const payload = {
       id: String(invoice.id),
       payedAmount: String(invoice.payedAmount ?? ''),
+      discount: Number(discount) || 0,
       date: formatDate(date),
       time,
       paymentMethod: invoice.paymentMethod ?? 'CASH',
@@ -111,6 +113,7 @@ const InvoiceEditCard = forwardRef(({ invoice, items }, ref) => {
     (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
     0
   )
+  const total    = Math.max(0, subtotal - (Number(discount) || 0))
 
   return (
     <Card className='invoice-preview-card'>
@@ -231,12 +234,20 @@ const InvoiceEditCard = forwardRef(({ invoice, items }, ref) => {
               </div>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('sales.invoice.discount')}:</p>
-                <p className='invoice-total-amount'>0</p>
+                <Input
+                  type='number'
+                  bsSize='sm'
+                  min='0'
+                  step='0.01'
+                  style={{ width: '110px', textAlign: 'right' }}
+                  value={discount}
+                  onChange={e => setDiscount(e.target.value)}
+                />
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('sales.invoice.total')}:</p>
-                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
+                <p className='invoice-total-amount'>{total.toLocaleString()}</p>
               </div>
             </div>
           </Col>

@@ -7,7 +7,11 @@ import InvoiceHeader from './InvoiceHeader'
 
 const PreviewCard = ({ invoice, items }) => {
   const { t } = useTranslation()
-  const subtotal = (items || []).reduce((sum, item) => sum + (item.price ?? 0) * (item.quantity ?? 0), 0)
+  const subtotal   = (items || []).reduce((sum, item) => sum + (item.price ?? 0) * (item.quantity ?? 0), 0)
+  const discount   = Number(invoice?.discount ?? 0)
+  const total      = Math.max(0, subtotal - discount)
+  const paidAmount = Number(invoice?.payedAmount ?? 0)
+  const remaining  = Math.max(0, total - paidAmount)
 
   return invoice !== null ? (
     <Card className='invoice-preview-card'>
@@ -74,8 +78,11 @@ const PreviewCard = ({ invoice, items }) => {
 
       {/* Total & Sales Person */}
       <CardBody className='invoice-padding pb-0'>
-        <Row className='invoice-sales-total-wrapper'>
-          <Col className='mt-md-0 mt-3' md='6' order={{ md: 1, lg: 2 }}>
+        <Row className='invoice-sales-total-wrapper align-items-end'>
+          <Col className='d-flex flex-column justify-content-end mt-md-0 mt-3' md='6' order={{ md: 1, lg: 2 }}>
+            <CardText className='mb-50'>
+              <span className='fw-bold'>{t('sales.invoice.payment')}:</span> <span className='ms-75'>{invoice.paymentMethod ?? '—'}</span>
+            </CardText>
             <CardText className='mb-0'>
               <span className='fw-bold'>{t('sales.invoice.sales_person')}:</span> <span className='ms-75'>{invoice.salesPerson.name}</span>
             </CardText>
@@ -88,12 +95,21 @@ const PreviewCard = ({ invoice, items }) => {
               </div>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('sales.invoice.discount')}:</p>
-                <p className='invoice-total-amount'>0</p>
+                <p className='invoice-total-amount'>{discount.toLocaleString()}</p>
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('sales.invoice.total')}:</p>
-                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
+                <p className='invoice-total-amount'>{total.toLocaleString()}</p>
+              </div>
+              <div className='invoice-total-item'>
+                <p className='invoice-total-title'>{t('sales.invoice.paid_amount')}:</p>
+                <p className='invoice-total-amount'>{paidAmount.toLocaleString()}</p>
+              </div>
+              <hr className='my-50' />
+              <div className='invoice-total-item'>
+                <p className='invoice-total-title fw-bolder'>{t('sales.invoice.remaining')}:</p>
+                <p className='invoice-total-amount fw-bolder'>{remaining.toLocaleString()}</p>
               </div>
             </div>
           </Col>

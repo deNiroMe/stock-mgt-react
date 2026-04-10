@@ -32,10 +32,14 @@ const SaleSummary = ({ stepper }) => {
   const isNewClient = !!client.newClient
   const clientName  = isNewClient ? (client.name ?? '—') : (client.selectedClient?.name ?? '—')
 
-  const subtotal = items.reduce(
+  const subtotal  = items.reduce(
     (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
     0
   )
+  const discount   = Number(cartInfo.discount) || 0
+  const total      = Math.max(0, subtotal - discount)
+  const paidAmount = Number(cartInfo.price) || 0
+  const remaining  = Math.max(0, total - paidAmount)
 
   const displayDate   = cartInfo.date   ?? new Date().toLocaleDateString()
   const displayMethod = cartInfo.method ?? 'CASH'
@@ -131,8 +135,12 @@ const SaleSummary = ({ stepper }) => {
       </Table>
 
       {/* ── Totals + buttons ── */}
-      <Row className='invoice-sales-total-wrapper mb-2'>
-        <Col className='d-flex align-items-start' md='6'>
+      <Row className='invoice-sales-total-wrapper align-items-end mb-2'>
+        <Col className='d-flex flex-column justify-content-end' md='6'>
+          <CardText className='mb-50'>
+            <span className='fw-bold'>{t('sales.invoice.payment')} :</span>
+            <span className='ms-75'>{displayMethod}</span>
+          </CardText>
           <CardText className='mb-0'>
             <span className='fw-bold'>{t('cart.summary.paid_amount')} :</span>
             <span className='ms-75'>{cartInfo.price}</span>
@@ -146,12 +154,21 @@ const SaleSummary = ({ stepper }) => {
             </div>
             <div className='d-flex justify-content-between mb-25'>
               <span>{t('sales.invoice.discount')} :</span>
-              <span className='fw-bold ms-2'>0</span>
+              <span className='fw-bold ms-2'>{discount.toLocaleString()}</span>
+            </div>
+            <hr className='my-50' />
+            <div className='d-flex justify-content-between mb-25'>
+              <span className='fw-bold'>{t('sales.invoice.total')} :</span>
+              <span className='fw-bold ms-2'>{total.toLocaleString()}</span>
+            </div>
+            <div className='d-flex justify-content-between mb-25'>
+              <span>{t('sales.invoice.paid_amount')} :</span>
+              <span className='fw-bold ms-2'>{paidAmount.toLocaleString()}</span>
             </div>
             <hr className='my-50' />
             <div className='d-flex justify-content-between'>
-              <span className='fw-bold'>{t('sales.invoice.total')} :</span>
-              <span className='fw-bold ms-2'>{subtotal.toLocaleString()}</span>
+              <span className='fw-bolder'>{t('sales.invoice.remaining')} :</span>
+              <span className='fw-bolder ms-2'>{remaining.toLocaleString()}</span>
             </div>
           </div>
         </Col>

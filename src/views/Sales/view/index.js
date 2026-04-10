@@ -15,6 +15,7 @@ import { Row, Col, Alert } from 'reactstrap'
 
 // ** Invoice Preview Components
 import { PreviewCard, PreviewActions } from './'
+import PaymentsCard from './PaymentsCard'
 
 // ** Shared Sidebar Components
 import AddPaymentSidebar from '../shared-sidebar/SidebarAddPayment'
@@ -34,8 +35,8 @@ const InvoicePreview = () => {
 
   // ** States
   const [sendSidebarOpen, setSendSidebarOpen] = useState(false)
-  const [addPaymentOpen, setAddPaymentOpen] = useState(false)
-  const [operations, setOperations] = useState([])
+  const [addPaymentOpen, setAddPaymentOpen]   = useState(false)
+  const [operations, setOperations]           = useState([])
 
   // ** Functions to toggle add & send sidebar
   const toggleSendSidebar = () => setSendSidebarOpen(!sendSidebarOpen)
@@ -63,6 +64,7 @@ const InvoicePreview = () => {
         </Col>
         <Col xl={3} md={4} sm={12}>
           <PreviewActions id={id} setSendSidebarOpen={setSendSidebarOpen} setAddPaymentOpen={setAddPaymentOpen} />
+          <PaymentsCard payments={store.invoice?.payments ?? []} />
         </Col>
       </Row>
       <SendInvoiceSidebar
@@ -72,7 +74,18 @@ const InvoicePreview = () => {
         existingItems={operations}
         onOperationsRefresh={() => fetchOperations(store.invoice?.reference)}
       />
-      <AddPaymentSidebar toggleSidebar={toggleAddSidebar} open={addPaymentOpen} />
+      <AddPaymentSidebar
+        toggleSidebar={toggleAddSidebar}
+        open={addPaymentOpen}
+        invoice={store.invoice}
+        operations={operations}
+        onPaymentAdded={() => {
+          dispatch(find(id)).then(action => {
+            const reference = action.payload?.invoice?.reference
+            if (reference) fetchOperations(reference)
+          })
+        }}
+      />
     </div>
   ) : (
     <Alert color='danger'>

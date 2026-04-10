@@ -39,9 +39,10 @@ const PaymentInfo = () => {
   const [clientsOptions, setClientsoptions] = useState([])
   const [suppliersOptions, setSuppliersoptions] = useState([])
   const paymentMethods = [
-    { value: 'CASH', label: 'Cash' },
-    { value: 'CREDIT_CARD', label: 'Credit Card' },
-    { value: 'VIREMENT', label: 'Virement' }
+    { value: 'CASH',     label: t('payments.info.method.cash') },
+    { value: 'CARD',     label: t('payments.info.method.card') },
+    { value: 'TRANSFER', label: t('payments.info.method.transfer') },
+    { value: 'CHECK',    label: t('payments.info.method.check') }
   ]
 
   useEffect(() => {

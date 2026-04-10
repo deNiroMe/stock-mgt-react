@@ -44,6 +44,7 @@ export const addCart = createAsyncThunk(
     // Prepare cart body
     const cart = {
       payedAmount: stateCart.cartInfo.price,
+      discount: Number(stateCart.cartInfo.discount) || 0,
       date: stateCart.cartInfo.date,
       time: stateCart.cartInfo.time,
       paymentMethod: stateCart.cartInfo.method,

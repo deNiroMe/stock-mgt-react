@@ -58,6 +58,7 @@ export const addPurchase = createAsyncThunk(
 
     const purchase = {
       payedAmount: Number(stateCart.cartInfo.price) || 0,
+      discount:    Number(stateCart.cartInfo.discount) || 0,
       date: stateCart.cartInfo.date,
       time: stateCart.cartInfo.time,
       supplier,

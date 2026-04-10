@@ -36,7 +36,7 @@ const PaymentList = () => {
 
   const fetchPayments = (page = currentPage) => {
     axios
-      .get(`${BASE_URL}/payments/supplier/${id}`, {
+      .get(`${BASE_URL}/payments/source/${id}`, {
         params: { page, perPage: rowsPerPage, sort, sortColumn }
       })
       .then(res => {
@@ -100,7 +100,7 @@ const PaymentList = () => {
     setSort(sortDirection)
     setSortColumn(column.sortField)
     axios
-      .get(`${BASE_URL}/payments/supplier/${id}`, {
+      .get(`${BASE_URL}/payments/source/${id}`, {
         params: { page: currentPage, perPage: rowsPerPage, sort: sortDirection, sortColumn: column.sortField }
       })
       .then(res => {

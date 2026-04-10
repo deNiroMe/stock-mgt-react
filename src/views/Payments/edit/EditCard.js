@@ -62,9 +62,10 @@ const EditCard = forwardRef(({ payment }, ref) => {
   const [loading, setLoading] = useState(false)
 
   const paymentMethods = [
-    { value: 'CASH',        label: t('payments.info.method.cash') },
-    { value: 'CREDIT_CARD', label: t('payments.info.method.credit_card') },
-    { value: 'VIREMENT',    label: t('payments.info.method.virement') }
+    { value: 'CASH',     label: t('payments.info.method.cash') },
+    { value: 'CARD',     label: t('payments.info.method.card') },
+    { value: 'TRANSFER', label: t('payments.info.method.transfer') },
+    { value: 'CHECK',    label: t('payments.info.method.check') }
   ]
 
   // Fetch sales / purchases for this payment's source and prefill ventilation

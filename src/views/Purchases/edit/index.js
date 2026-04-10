@@ -72,7 +72,12 @@ const PurchaseEdit = () => {
         existingItems={store.operations}
         onOperationsRefresh={() => {}}
       />
-      <AddPaymentSidebar  toggleSidebar={toggleAddSidebar}  open={addPaymentOpen} />
+      <AddPaymentSidebar
+        toggleSidebar={toggleAddSidebar}
+        open={addPaymentOpen}
+        purchase={store.purchase}
+        operations={store.operations}
+      />
     </div>
   ) : (
     <Alert color='danger'>

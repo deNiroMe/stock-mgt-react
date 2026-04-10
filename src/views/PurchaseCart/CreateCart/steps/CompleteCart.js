@@ -20,10 +20,11 @@ import { ArrowRight } from 'react-feather'
 
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 
-const paymentMethods = [
-  { value: 'CASH', label: 'Cash' },
-  { value: 'CREDIT_CARD', label: 'Credit Card' },
-  { value: 'VIREMENT', label: 'Virement' }
+const getPaymentMethods = t => [
+  { value: 'CASH',     label: t('payments.info.method.cash') },
+  { value: 'CARD',     label: t('payments.info.method.card') },
+  { value: 'TRANSFER', label: t('payments.info.method.transfer') },
+  { value: 'CHECK',    label: t('payments.info.method.check') }
 ]
 
 const CompleteCart = ({ stepper }) => {
@@ -49,10 +50,11 @@ const CompleteCart = ({ stepper }) => {
     formState: { errors }
   } = useForm({
     defaultValues: {
-      price: cartInfo.price ?? '',
-      method: cartInfo.method ?? 'CASH',
-      date: initialDate,
-      time: initialTime
+      price:    cartInfo.price    ?? '',
+      discount: cartInfo.discount ?? 0,
+      method:   cartInfo.method   ?? 'CASH',
+      date:     initialDate,
+      time:     initialTime
     }
   })
 
@@ -83,7 +85,8 @@ const CompleteCart = ({ stepper }) => {
     setValue('method', method.value)
   }
 
-  const defaultMethod = paymentMethods.find(m => m.value === (cartInfo.method ?? 'CASH')) ?? paymentMethods[0]
+  const paymentMethods = getPaymentMethods(t)
+  const defaultMethod  = paymentMethods.find(m => m.value === (cartInfo.method ?? 'CASH')) ?? paymentMethods[0]
 
   return (
     <div>
@@ -101,6 +104,27 @@ const CompleteCart = ({ stepper }) => {
                   type='number'
                   step='0.01'
                   min='0'
+                  placeholder='0.00'
+                  {...field}
+                />
+              }
+            />
+          </Col>
+
+          <Col md='6' sm='12' className='mb-1'>
+            <Label className='form-label' for='discount'>
+              {t('cart.purchase.form.detail.discount')}
+            </Label>
+            <Controller
+              control={control}
+              name='discount'
+              rules={{ pattern: { value: /^\d+(\.\d+)?$/, message: t('cart.form.detail.discount_invalid') } }}
+              render={({ field }) =>
+                <Input
+                  type='number'
+                  step='0.01'
+                  min='0'
+                  id='discount'
                   placeholder='0.00'
                   {...field}
                 />

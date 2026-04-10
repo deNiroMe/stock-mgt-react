@@ -5,10 +5,14 @@ import { useTranslation } from 'react-i18next'
 
 const PreviewCard = ({ purchase, items = [] }) => {
   const { t } = useTranslation()
-  const subtotal = items.reduce(
+  const subtotal   = items.reduce(
     (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
     0
   )
+  const discount   = Number(purchase?.discount ?? 0)
+  const total      = Math.max(0, subtotal - discount)
+  const paidAmount = Number(purchase?.payedAmount ?? 0)
+  const remaining  = Math.max(0, total - paidAmount)
 
   return purchase !== null ? (
     <Card className='invoice-preview-card'>
@@ -126,8 +130,8 @@ const PreviewCard = ({ purchase, items = [] }) => {
 
       {/* Total & Sales Person */}
       <CardBody className='invoice-padding pb-0'>
-        <Row className='invoice-sales-total-wrapper'>
-          <Col className='mt-md-0 mt-3' md='6' order={{ md: 1, lg: 2 }}>
+        <Row className='invoice-sales-total-wrapper align-items-end'>
+          <Col className='d-flex flex-column justify-content-end mt-md-0 mt-3' md='6' order={{ md: 1, lg: 2 }}>
             <CardText className='mb-0'>
               <span className='fw-bold'>{t('purchases.invoice.salesperson')}:</span> <span className='ms-75'>{purchase.salesPerson.name}</span>
             </CardText>
@@ -140,12 +144,21 @@ const PreviewCard = ({ purchase, items = [] }) => {
               </div>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('purchases.invoice.discount')}:</p>
-                <p className='invoice-total-amount'>0</p>
+                <p className='invoice-total-amount'>{discount.toLocaleString()}</p>
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('purchases.invoice.total')}:</p>
-                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
+                <p className='invoice-total-amount'>{total.toLocaleString()}</p>
+              </div>
+              <div className='invoice-total-item'>
+                <p className='invoice-total-title'>{t('purchases.invoice.paid_amount')}:</p>
+                <p className='invoice-total-amount'>{paidAmount.toLocaleString()}</p>
+              </div>
+              <hr className='my-50' />
+              <div className='invoice-total-item'>
+                <p className='invoice-total-title fw-bold'>{t('purchases.invoice.remaining')}:</p>
+                <p className='invoice-total-amount fw-bold'>{remaining.toLocaleString()}</p>
               </div>
             </div>
           </Col>
