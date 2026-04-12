@@ -514,6 +514,14 @@
   "payments.wizard.info.subtitle"   : "Enter Payment Infos.",
   "payments.wizard.table.title"     : "Payment Table",
   "payments.wizard.table.subtitle"  : "Select Payments to add.",
+  "payments.wizard.summary.title"    : "Summary",
+  "payments.wizard.summary.subtitle" : "Review and confirm.",
+
+  "payments.summary.source"       : "Source",
+  "payments.summary.type"         : "Type",
+  "payments.summary.name"         : "Name",
+  "payments.summary.payment_info" : "Payment Details",
+  "payments.summary.total_to_pay" : "Total to Pay",
 
   "payments.view.edit" : "Edit Payment",
 

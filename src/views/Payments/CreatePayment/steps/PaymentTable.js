@@ -8,9 +8,6 @@ import { useTranslation } from 'react-i18next'
 import axios from 'axios'
 import BASE_URL from '@configs/apiConfig'
 
-// ** Router
-import { useNavigate } from 'react-router-dom'
-
 // ** SweetAlert2
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
@@ -36,21 +33,19 @@ const distributeAmount = (rows, total) => {
     const needed          = (Number(row.totalAmount) || 0) - (Number(row.payedAmount) || 0)
     const amountToPay     = Math.round(Math.min(remaining, needed) * 100) / 100
     remaining             = Math.max(0, remaining - amountToPay)
-    return { ...row, amountToPay, distributedAmount: amountToPay, selected: true }
+    return { ...row, amountToPay, distributedAmount: amountToPay, selected: amountToPay > 0 }
   })
 }
 
 const MySwal = withReactContent(Swal)
 
-const PaymentTable = ({ stepper, paymentSource, paymentInfo }) => {
-  const navigate      = useNavigate()
-  const { t }         = useTranslation()
-  const payedPrice    = paymentInfo?.payedPrice ?? 0
+const PaymentTable = ({ stepper, paymentSource, paymentInfo, onVentilationsConfirmed }) => {
+  const { t }      = useTranslation()
+  const payedPrice = paymentInfo?.payedPrice ?? 0
 
-  const [rows,       setRows]       = useState([])
-  const [loading,    setLoading]    = useState(false)
-  const [error,      setError]      = useState(null)
-  const [submitting, setSubmitting] = useState(false)
+  const [rows,    setRows]    = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error,   setError]   = useState(null)
 
   // Fetch unpaid sales or purchases when the source/price changes
   useEffect(() => {
@@ -95,68 +90,33 @@ const PaymentTable = ({ stepper, paymentSource, paymentInfo }) => {
     }))
   }
 
-  const handleSubmit = async () => {
+  const handleNext = () => {
     const selected = rows.filter(r => r.selected && Number(r.amountToPay) > 0)
     if (!selected.length) {
       MySwal.fire({
-        icon:              'warning',
-        title:             t('payments.swal.warning.title'),
-        text:              t('payments.swal.warning.text'),
-        confirmButtonText: t('payments.swal.warning.confirmButtonText'),
+        icon:               'warning',
+        title:              t('payments.swal.warning.title'),
+        text:               t('payments.swal.warning.text'),
+        confirmButtonText:  t('payments.swal.warning.confirmButtonText'),
         confirmButtonColor: '#7367f0'
       })
       return
     }
 
-    // Validate total paid amount does not exceed sum of ventilation amounts
     const ventilationSum = selected.reduce((sum, r) => sum + Number(r.amountToPay), 0)
     if (Number(payedPrice) > ventilationSum) {
       MySwal.fire({
-        icon:              'warning',
-        title:             t('payments.swal.ventilation_exceeds.title'),
-        text:              t('payments.swal.ventilation_exceeds.text'),
-        confirmButtonText: t('payments.swal.ventilation_exceeds.confirmButtonText'),
+        icon:               'warning',
+        title:              t('payments.swal.ventilation_exceeds.title'),
+        text:               t('payments.swal.ventilation_exceeds.text'),
+        confirmButtonText:  t('payments.swal.ventilation_exceeds.confirmButtonText'),
         confirmButtonColor: '#7367f0'
       })
       return
     }
 
-    const payload = {
-      sourceType:    paymentSource.type.toUpperCase(),
-      source:        { id: String(paymentSource.id), name: paymentSource.name },
-      totalAmount:   ventilationSum,
-      paymentMethod: paymentInfo?.method ?? 'CASH',
-      date:          paymentInfo?.date ?? '',
-      time:          paymentInfo?.time ?? '',
-      ventilations:  selected.map(r => ({
-        reference:  r.reference,
-        paidAmount: Number(r.amountToPay) || 0
-      }))
-    }
-
-    setSubmitting(true)
-    try {
-      const res = await axios.post(`${BASE_URL}/payments/add`, payload)
-      const id  = res.data?.id ?? res.data?.reference ?? ''
-      await MySwal.fire({
-        icon:              'success',
-        title:             t('payments.swal.success.title'),
-        text:              t('payments.swal.success.text'),
-        confirmButtonText: t('payments.swal.success.confirmButtonText'),
-        confirmButtonColor: '#7367f0'
-      })
-      navigate(`/payments/view/${id}`)
-    } catch {
-      MySwal.fire({
-        icon:              'error',
-        title:             t('payments.swal.error.title'),
-        text:              t('payments.swal.error.text'),
-        confirmButtonText: t('payments.swal.error.confirmButtonText'),
-        confirmButtonColor: '#7367f0'
-      })
-    } finally {
-      setSubmitting(false)
-    }
+    if (onVentilationsConfirmed) onVentilationsConfirmed(selected)
+    if (stepper) stepper.next()
   }
 
   const updateAmountToPay = (index, value) => {
@@ -271,8 +231,8 @@ const PaymentTable = ({ stepper, paymentSource, paymentInfo }) => {
 
           <Row className='mt-1 mb-1'>
             <Col className='d-flex flex-row-reverse'>
-              <Button color='success' type='button' disabled={submitting} onClick={handleSubmit}>
-                {submitting ? t('payments.table.submitting') : t('payments.table.submit')}
+              <Button color='primary' type='button' onClick={handleNext}>
+                {t('app.buttons.next')}
               </Button>
             </Col>
           </Row>

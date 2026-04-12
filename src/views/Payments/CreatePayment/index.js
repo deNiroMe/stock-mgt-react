@@ -11,9 +11,10 @@ import Wizard from '@components/wizard'
 import PaymentSource from './steps/PaymentSource'
 import PaymentInfo from './steps/PaymentInfo'
 import PaymentTable from './steps/PaymentTable'
+import PaymentSummary from './steps/PaymentSummary'
 
 // ** Icons Imports
-import { FileText, User, List } from 'react-feather'
+import { FileText, User, List, CheckSquare } from 'react-feather'
 
 const CreatePayment = () => {
 
@@ -25,8 +26,9 @@ const CreatePayment = () => {
   const [stepper, setStepper] = useState(null)
 
   // ** Shared state between steps
-  const [paymentSource, setPaymentSource] = useState(null) // { type: 'client'|'supplier', id, name }
-  const [paymentInfo,   setPaymentInfo]   = useState({ payedPrice: 0, method: 'CASH', date: '', time: '' })
+  const [paymentSource,  setPaymentSource]  = useState(null) // { type: 'client'|'supplier', id, name }
+  const [paymentInfo,    setPaymentInfo]    = useState({ payedPrice: 0, method: 'CASH', date: '', time: '' })
+  const [ventilations,   setVentilations]   = useState([])
 
   const handleSourceSelected = (type, id, name) => {
     setPaymentSource({ type, id, name })
@@ -35,6 +37,10 @@ const CreatePayment = () => {
   // Receives full info object: { payedPrice, method, date, time }
   const handlePaymentInfoConfirmed = info => {
     setPaymentInfo(info)
+  }
+
+  const handleVentilationsConfirmed = rows => {
+    setVentilations(rows)
   }
 
   const steps = [
@@ -72,6 +78,21 @@ const CreatePayment = () => {
           stepper={stepper}
           paymentSource={paymentSource}
           paymentInfo={paymentInfo}
+          onVentilationsConfirmed={handleVentilationsConfirmed}
+        />
+      )
+    },
+    {
+      id: 'payment-summary',
+      title: t('payments.wizard.summary.title'),
+      subtitle: t('payments.wizard.summary.subtitle'),
+      icon: <CheckSquare size={18} />,
+      content: (
+        <PaymentSummary
+          stepper={stepper}
+          paymentSource={paymentSource}
+          paymentInfo={paymentInfo}
+          ventilations={ventilations}
         />
       )
     }

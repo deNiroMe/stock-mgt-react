@@ -513,6 +513,14 @@
   "payments.wizard.info.subtitle"   : "أدخل معلومات الدفع.",
   "payments.wizard.table.title"     : "جدول الدفع",
   "payments.wizard.table.subtitle"  : "اختر الدفعات للإضافة.",
+  "payments.wizard.summary.title"    : "ملخص",
+  "payments.wizard.summary.subtitle" : "مراجعة وتأكيد.",
+
+  "payments.summary.source"       : "المصدر",
+  "payments.summary.type"         : "النوع",
+  "payments.summary.name"         : "الاسم",
+  "payments.summary.payment_info" : "تفاصيل الدفع",
+  "payments.summary.total_to_pay" : "المجموع للدفع",
 
   "payments.view.edit" : "تعديل الدفعة",
 

@@ -506,6 +506,14 @@
   "payments.wizard.info.subtitle"   : "Saisir les informations de paiement.",
   "payments.wizard.table.title"     : "Tableau de paiement",
   "payments.wizard.table.subtitle"  : "Sélectionner les paiements à ajouter.",
+  "payments.wizard.summary.title"    : "Récapitulatif",
+  "payments.wizard.summary.subtitle" : "Vérifier et confirmer.",
+
+  "payments.summary.source"       : "Source",
+  "payments.summary.type"         : "Type",
+  "payments.summary.name"         : "Nom",
+  "payments.summary.payment_info" : "Détails du paiement",
+  "payments.summary.total_to_pay" : "Total à payer",
 
   "payments.view.edit" : "Modifier le paiement",
 
