@@ -7,17 +7,43 @@ export default [
     icon: <Home size={20} />,
     navLink: "/home"
   },
+
+  // ── Catalog ──────────────────────────────────────────────────────────────
   {
-    id: "products",
+    id: "productsGroup",
     title: "app.sidebar.products",
     icon: <Package size={20} />,
-    navLink: "/products"
+    children: [
+      {
+        id: "productsPaginated",
+        title: "app.sidebar.products_paginated",
+        navLink: "/products/paginated"
+      },
+      {
+        id: "productsAll",
+        title: "app.sidebar.products_all",
+        navLink: "/products"
+      }
+    ]
   },
+
+  // ── Sales ─────────────────────────────────────────────────────────────────
   {
-    id: "sales",
+    id: "salesGroup",
     title: "app.sidebar.sales",
     icon: <ShoppingCart size={20} />,
-    navLink: "/sales"
+    children: [
+      {
+        id: "salesPaginated",
+        title: "app.sidebar.sales_paginated",
+        navLink: "/sales/paginated"
+      },
+      {
+        id: "salesList",
+        title: "app.sidebar.sales_list",
+        navLink: "/sales"
+      }
+    ]
   },
   {
     id: "createCart",
@@ -31,11 +57,24 @@ export default [
     icon: <TrendingUp size={20} />,
     navLink: "/benefits"
   },
+
+  // ── Purchases ─────────────────────────────────────────────────────────────
   {
-    id: "purchases",
+    id: "purchasesGroup",
     title: "app.sidebar.purchases",
     icon: <ShoppingBag size={20} />,
-    navLink: "/purchases"
+    children: [
+      {
+        id: "purchasesPaginated",
+        title: "app.sidebar.purchases_paginated",
+        navLink: "/purchases/paginated"
+      },
+      {
+        id: "purchasesList",
+        title: "app.sidebar.purchases_list",
+        navLink: "/purchases"
+      }
+    ]
   },
   {
     id: "createPurchaseCart",
@@ -43,11 +82,24 @@ export default [
     icon: <Clipboard size={20} />,
     navLink: "/create-purchase-cart"
   },
+
+  // ── Payments ──────────────────────────────────────────────────────────────
   {
-    id: "payments",
+    id: "paymentsGroup",
     title: "app.sidebar.payments",
     icon: <CreditCard size={20} />,
-    navLink: "/payments"
+    children: [
+      {
+        id: "paymentsPaginated",
+        title: "app.sidebar.payments_paginated",
+        navLink: "/payments/paginated"
+      },
+      {
+        id: "paymentsList",
+        title: "app.sidebar.payments_list",
+        navLink: "/payments"
+      }
+    ]
   },
   {
     id: "createPayment",
@@ -55,18 +107,44 @@ export default [
     icon: <PlusCircle size={20} />,
     navLink: "/create-payment"
   },
+
+  // ── Contacts ──────────────────────────────────────────────────────────────
   {
-    id: "clients",
+    id: "clientsGroup",
     title: "app.sidebar.clients",
     icon: <Users size={20} />,
-    navLink: "/clients"
+    children: [
+      {
+        id: "clientsPaginated",
+        title: "app.sidebar.clients_paginated",
+        navLink: "/clients/paginated"
+      },
+      {
+        id: "clientsList",
+        title: "app.sidebar.clients_list",
+        navLink: "/clients"
+      }
+    ]
   },
   {
-    id: "suppliers",
+    id: "suppliersGroup",
     title: "app.sidebar.suppliers",
     icon: <Truck size={20} />,
-    navLink: "/suppliers"
+    children: [
+      {
+        id: "suppliersPaginated",
+        title: "app.sidebar.suppliers_paginated",
+        navLink: "/suppliers/paginated"
+      },
+      {
+        id: "suppliersList",
+        title: "app.sidebar.suppliers_list",
+        navLink: "/suppliers"
+      }
+    ]
   },
+
+  // ── Admin ─────────────────────────────────────────────────────────────────
   {
     id: "users",
     title: "app.sidebar.users",

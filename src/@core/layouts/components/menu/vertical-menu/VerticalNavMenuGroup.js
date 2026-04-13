@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom"
 
 // ** Third Party Components
 import classnames from "classnames"
+import { useTranslation } from "react-i18next"
 
 // ** Reactstrap Imports
 import { Collapse, Badge } from "reactstrap"
@@ -29,7 +30,7 @@ const VerticalNavMenuGroup = ({
   ...rest
 }) => {
   // ** Hooks
-
+  const { t } = useTranslation()
   const location = useLocation()
 
   // ** Current Val
@@ -144,7 +145,7 @@ const VerticalNavMenuGroup = ({
         onClick={(e) => onCollapseClick(e, item)}
       >
         {item.icon}
-        <span className="menu-title text-truncate">{item.title}</span>
+        <span className="menu-title text-truncate">{t(item.title)}</span>
 
         {item.badge && item.badgeText ? (
           <Badge className="ms-auto me-1" color={item.badge} pill>

@@ -33,6 +33,7 @@ const VerticalNavMenuLink = ({ item, activeItem }) => {
             }
           : {
               to: item.navLink || "/",
+              end: true,
               className: ({ isActive }) => {
                 if (isActive && !item.disabled) {
                   return "d-flex align-items-center active";

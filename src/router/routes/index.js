@@ -33,7 +33,13 @@ const ForgotPassword = lazy(() => import("../../views/ForgotPassword"))
 const Error = lazy(() => import("../../views/Error"))
 
 const Products = lazy(() => import("../../views/Products/Products"))
+const ProductsPaginated = lazy(() => import("../../views/Products/paginated/ProductsPaginated"))
 const ProductView = lazy(() => import("../../views/Products/view/index"))
+const SalesPaginated = lazy(() => import("../../views/Sales/paginated/SalesPaginated"))
+const PurchasesPaginated = lazy(() => import("../../views/Purchases/paginated/PurchasesPaginated"))
+const PaymentsPaginated = lazy(() => import("../../views/Payments/paginated/PaymentsPaginated"))
+const ClientsPaginated = lazy(() => import("../../views/Clients/paginated/ClientsPaginated"))
+const SuppliersPaginated = lazy(() => import("../../views/Suppliers/paginated/SuppliersPaginated"))
 const CreateCart = lazy(() => import("../../views/Cart/CreateCart/index"))
 const CreatePurchaseCart = lazy(() => import("../../views/PurchaseCart/CreateCart/index"))
 const Clients = lazy(() => import("../../views/Clients/Clients"))
@@ -85,6 +91,10 @@ const Routes = [
     element: <Products />
   },
   {
+    path: "/products/paginated",
+    element: <ProductsPaginated />
+  },
+  {
     path: "/products/view/:id",
     element: <ProductView />
   },
@@ -101,6 +111,10 @@ const Routes = [
     element: <Clients />
   },
   {
+    path: "/clients/paginated",
+    element: <ClientsPaginated />
+  },
+  {
     path: '/clients/view/:id',
     element: <ClientView />
   },
@@ -109,12 +123,20 @@ const Routes = [
     element: <Suppliers />
   },
   {
+    path: "/suppliers/paginated",
+    element: <SuppliersPaginated />
+  },
+  {
     path: '/suppliers/view/:id',
     element: <SupplierView />
   },
   {
     path: "/sales",
     element: <Sales />
+  },
+  {
+    path: "/sales/paginated",
+    element: <SalesPaginated />
   },
   {
     path: "/sales/view/:id",
@@ -129,6 +151,10 @@ const Routes = [
     element: <Purchases />
   },
   {
+    path: "/purchases/paginated",
+    element: <PurchasesPaginated />
+  },
+  {
     path: "/purchases/view/:id",
     element: <PurchaseView/>
   },
@@ -139,6 +165,10 @@ const Routes = [
   {
     path: "/payments",
     element: <Payments />
+  },
+  {
+    path: "/payments/paginated",
+    element: <PaymentsPaginated />
   },
   {
     path: "/payments/view/:id",
