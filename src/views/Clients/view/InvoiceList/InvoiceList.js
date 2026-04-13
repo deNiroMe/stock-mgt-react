@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next'
 // ** Third Party Components
 import ReactPaginate from 'react-paginate'
 import DataTable from 'react-data-table-component'
-import { ChevronDown, Download, Eye } from 'react-feather'
+import { ChevronDown, Eye } from 'react-feather'
 
 // ** Reactstrap Imports
 import { Card, UncontrolledTooltip } from 'reactstrap'
@@ -59,7 +59,7 @@ const InvoiceList = () => {
       name: t('invoices.table.reference'),
       minWidth: '107px',
       selector: row => row.reference,
-      cell: row => <Link className='fw-bolder' to={`/sales/view/${row.id}`}>{`#${row.reference}`}</Link>
+      cell: row => <span className='fw-bolder'>{row.reference}</span>
     },
     {
       name: t('invoices.table.date'),
@@ -74,7 +74,7 @@ const InvoiceList = () => {
       sortable: true,
       minWidth: '150px',
       selector: row => row.totalAmount,
-      cell: row => <span>${row.totalAmount || 0}</span>
+      cell: row => <span>{row.totalAmount || 0}</span>
     },
     {
       name: '',
@@ -86,10 +86,6 @@ const InvoiceList = () => {
           </Link>
           <UncontrolledTooltip placement='top' target={`pw-tooltip-${row.id}`}>
             {t('app.tooltips.view')}
-          </UncontrolledTooltip>
-          <Download className='text-body cursor-pointer' size={17} id={`download-tooltip-${row.id}`} />
-          <UncontrolledTooltip placement='top' target={`download-tooltip-${row.id}`}>
-            {t('app.tooltips.download')}
           </UncontrolledTooltip>
         </div>
       )

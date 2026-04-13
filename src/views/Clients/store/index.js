@@ -23,7 +23,7 @@ export const setElementToEdit = createAsyncThunk(
     let client = clients.find(c => c.id == clientId)
     if (client == null) {
       sidebarOpen = false
-      toEditClient = {}
+      client = {}
     }
     return {
       toEditClient: client,

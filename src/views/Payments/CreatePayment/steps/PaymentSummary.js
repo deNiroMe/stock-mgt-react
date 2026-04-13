@@ -123,13 +123,13 @@ const PaymentSummary = ({ stepper, paymentSource, paymentInfo, ventilations = []
       <hr className='my-1' />
 
       {/* ── Ventilation table (read-only) ── */}
-      <Table responsive size='sm' className='mb-1'>
+      <Table responsive className='mb-1'>
         <thead>
           <tr>
-            <th>{t('payments.table.reference')}</th>
-            <th className='text-end'>{t('payments.table.total_price')}</th>
-            <th className='text-end'>{t('payments.table.paid_amount')}</th>
-            <th className='text-end'>{t('payments.table.amount_to_pay')}</th>
+            <th className='py-1'>{t('payments.table.reference')}</th>
+            <th className='py-1 text-end'>{t('payments.table.total_price')}</th>
+            <th className='py-1 text-end'>{t('payments.table.paid_amount')}</th>
+            <th className='py-1 text-end'>{t('payments.table.amount_to_pay')}</th>
           </tr>
         </thead>
         <tbody>
@@ -140,18 +140,18 @@ const PaymentSummary = ({ stepper, paymentSource, paymentInfo, ventilations = []
           ) : (
             ventilations.map((v, i) => (
               <tr key={i}>
-                <td>{v.reference}</td>
-                <td className='text-end'>{fmt(v.totalAmount)}</td>
-                <td className='text-end'>{fmt(v.payedAmount)}</td>
-                <td className='text-end fw-bold'>{fmt(v.amountToPay)}</td>
+                <td className='py-1'>{v.reference}</td>
+                <td className='py-1 text-end'>{fmt(v.totalAmount)}</td>
+                <td className='py-1 text-end'>{fmt(v.payedAmount)}</td>
+                <td className='py-1 text-end fw-bold'>{fmt(v.amountToPay)}</td>
               </tr>
             ))
           )}
         </tbody>
         <tfoot>
           <tr className='border-top'>
-            <td colSpan={3} className='fw-bold'>{t('payments.summary.total_to_pay')}</td>
-            <td className='text-end fw-bold'>{fmt(totalAmount)}</td>
+            <td colSpan={3} className='py-1 fw-bold'>{t('payments.summary.total_to_pay')}</td>
+            <td className='py-1 text-end fw-bold'>{fmt(totalAmount)}</td>
           </tr>
         </tfoot>
       </Table>

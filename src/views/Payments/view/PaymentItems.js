@@ -1,6 +1,9 @@
 // ** React Imports
 import { useState, useEffect } from 'react'
 
+// ** Router
+import { Link } from 'react-router-dom'
+
 // ** Axios
 import axios from 'axios'
 import BASE_URL from '@configs/apiConfig'
@@ -11,11 +14,11 @@ import { useSelector } from 'react-redux'
 // ** Third Party
 import DataTable from 'react-data-table-component'
 import ReactPaginate from 'react-paginate'
-import { ChevronDown } from 'react-feather'
+import { ChevronDown, FileText } from 'react-feather'
 import { useTranslation } from 'react-i18next'
 
 // ** Reactstrap Imports
-import { Card, Row, Col, Input, Label } from 'reactstrap'
+import { Card, Row, Col, Input, Label, Button, UncontrolledTooltip } from 'reactstrap'
 
 // ** Styles
 import '@styles/react/libs/tables/react-dataTable-component.scss'
@@ -27,6 +30,7 @@ const PaymentItems = () => {
 
   const [allItems, setAllItems]   = useState([])
   const [loading, setLoading]     = useState(false)
+  const [isSupplier, setIsSupplier] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
@@ -40,8 +44,9 @@ const PaymentItems = () => {
     if (references.length === 0) return
 
     const type = String(payment.type ?? '').toUpperCase()
-    const isSupplier = type === 'SUPPLIER' || type === 'PURCHASE' || type === 'PURACHASE'
-    const url = isSupplier
+    const supplierPayment = type === 'SUPPLIER' || type === 'PURCHASE' || type === 'PURACHASE'
+    setIsSupplier(supplierPayment)
+    const url = supplierPayment
       ? `${BASE_URL}/purchases/by-references`
       : `${BASE_URL}/sales/by-references`
 
@@ -61,6 +66,7 @@ const PaymentItems = () => {
           const item = itemMap[String(v.reference ?? '')] ?? {}
           return {
             reference:   v.reference,
+            itemId:      item.id ?? null,
             date:        item.date ?? v.date ?? '—',
             totalAmount: item.totalAmount ?? 0,
             paidAmount:  Number(v.payedAmount ?? v.paidAmount ?? v.amount ?? 0)
@@ -98,6 +104,26 @@ const PaymentItems = () => {
       sortable: true,
       sortField: 'paidAmount',
       selector: row => Number(row.paidAmount ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    },
+    {
+      name: t('app.tables.actions'),
+      width: '80px',
+      cell: row => row.itemId ? (
+        <div className='column-action'>
+          <Button.Ripple
+            className='btn-icon'
+            color='flat-secondary'
+            tag={Link}
+            to={isSupplier ? `/purchases/view/${row.itemId}` : `/sales/view/${row.itemId}`}
+            id={`view-tooltip-${row.itemId}`}
+          >
+            <FileText size={14} />
+          </Button.Ripple>
+          <UncontrolledTooltip placement='top' target={`view-tooltip-${row.itemId}`}>
+            {t('app.tooltips.view')}
+          </UncontrolledTooltip>
+        </div>
+      ) : null
     }
   ]
 

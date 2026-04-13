@@ -1,14 +1,11 @@
 // ** React Import
 import { useState, useEffect } from 'react'
 
-// ** Custom Components
-import Sidebar from '@components/sidebar'
-
 // ** Third Party Components
 import { useForm, Controller } from 'react-hook-form'
 
 // ** Reactstrap Imports
-import { Button, Label, Form, Input } from 'reactstrap'
+import { Button, Label, Form, Input, Modal, ModalHeader, ModalBody } from 'reactstrap'
 
 import { useTranslation } from 'react-i18next'
 
@@ -23,7 +20,7 @@ const defaultValues = {
   name: ''
 }
 
-const SidebarNewClient = ({ open, toggleSidebar }) => {
+const ClientModal = ({ open, toggleSidebar }) => {
   // ** States
   const store = useSelector(state => state.clients)
   const [data, setData] = useState(null)
@@ -45,7 +42,8 @@ const SidebarNewClient = ({ open, toggleSidebar }) => {
   } = useForm({ defaultValues })
 
   useEffect(() => {
-    if (Object.keys(store.toEditClient).length !== 0) {
+    if (!open) return
+    if (store.toEditClient && Object.keys(store.toEditClient).length !== 0) {
       setAction('edit')
       setValue('id', store.toEditClient.id)
       setValue('name', store.toEditClient.name)
@@ -54,7 +52,7 @@ const SidebarNewClient = ({ open, toggleSidebar }) => {
     } else {
       setAction('add')
     }
-  }, [dispatch, store.sidebarOpen])
+  }, [open])
 
   // ** Function to handle form submit
   const onSubmit = data => {
@@ -78,7 +76,7 @@ const SidebarNewClient = ({ open, toggleSidebar }) => {
             name: data.name
           })
         )
-      }      
+      }
       toggleSidebar()
     }
   }
@@ -99,7 +97,7 @@ const SidebarNewClient = ({ open, toggleSidebar }) => {
     return true
   }
 
-  const handleSidebarClosed = () => {
+  const handleModalClosed = () => {
     for (const key in defaultValues) {
       setValue(key, '')
     }
@@ -108,67 +106,71 @@ const SidebarNewClient = ({ open, toggleSidebar }) => {
   }
 
   return (
-    <Sidebar
-      size='lg'
-      open={open}
-      title={action == 'add' ? t('clients.form.add') : t('clients.form.edit')}
-      headerClassName='mb-1'
-      contentClassName='pt-0'
-      toggleSidebar={toggleSidebar}
-      onClosed={handleSidebarClosed}
+    <Modal
+      isOpen={open}
+      toggle={toggleSidebar}
+      className='modal-dialog-centered'
+      onClosed={handleModalClosed}
     >
-      <Form onSubmit={handleSubmit(onSubmit)}>
-        <div className='mb-1'>
-          <Label className='form-label' for='name'>
-            {t('clients.form.name')} <span className='text-danger'>*</span>
-          </Label>
-          <Controller
-            name='name'
-            control={control}
-            render={({ field }) => (
-              <Input id='name' placeholder='John Doe' invalid={errors.name && true} {...field} />
+      <ModalHeader className='bg-transparent' toggle={toggleSidebar}>
+        {action === 'add' ? t('clients.form.add') : t('clients.form.edit')}
+      </ModalHeader>
+      <ModalBody className='px-sm-4 pb-4'>
+        <Form onSubmit={handleSubmit(onSubmit)}>
+          <div className='mb-1'>
+            <Label className='form-label' for='name'>
+              {t('clients.form.name')} <span className='text-danger'>*</span>
+            </Label>
+            <Controller
+              name='name'
+              control={control}
+              render={({ field }) => (
+                <Input id='name' placeholder='John Doe' invalid={errors.name && true} {...field} />
+              )}
+            />
+            {errors.name && (
+              <p className='text-danger mt-25'>{errors.name.message}</p>
             )}
-          />
-          { errors.name && (
-            <p>{errors.name.message}</p>
-          )}
-        </div>
+          </div>
 
-        <div className='mb-1'>
-          <Label className='form-label' for='phone'>
-            {t('clients.form.phone')} <span className='text-danger'>*</span>
-          </Label>
-          <Controller
-            name='phone'
-            control={control}
-            render={({ field }) => (
-              <Input id='phone' placeholder='(397) 294-5153' invalid={errors.phone && true} {...field} />
-            )}
-          />
-        </div>
-        <div className='mb-1'>
-          <Label className='form-label' for='city'>
-            {t('clients.form.city')} <span className='text-danger'>*</span>
-          </Label>
-          <Controller
-            name='city'
-            control={control}
-            render={({ field }) => (
-              <Input id='city ' placeholder='Company Pvt Ltd' invalid={errors.city && true} {...field} />
-            )}
-          />
-        </div>
-        <div className='d-flex justify-content-end'>
-          <Button type='reset' color='secondary' outline className='me-1' onClick={toggleSidebar}>
-            {t('clients.buttons.cancel')}
-          </Button>
-          <Button type='submit' color='primary'>
-            {action == 'add' ? t('clients.buttons.submit') : t('clients.buttons.edit')}
-          </Button>
-        </div>
-      </Form>
-    </Sidebar>
+          <div className='mb-1'>
+            <Label className='form-label' for='phone'>
+              {t('clients.form.phone')} <span className='text-danger'>*</span>
+            </Label>
+            <Controller
+              name='phone'
+              control={control}
+              render={({ field }) => (
+                <Input id='phone' placeholder='(397) 294-5153' invalid={errors.phone && true} {...field} />
+              )}
+            />
+          </div>
+
+          <div className='mb-1'>
+            <Label className='form-label' for='city'>
+              {t('clients.form.city')} <span className='text-danger'>*</span>
+            </Label>
+            <Controller
+              name='city'
+              control={control}
+              render={({ field }) => (
+                <Input id='city' placeholder='Casablanca' invalid={errors.city && true} {...field} />
+              )}
+            />
+          </div>
+
+          <div className='d-flex justify-content-end mt-2'>
+            <Button type='reset' color='secondary' outline className='me-1' onClick={toggleSidebar}>
+              {t('clients.buttons.cancel')}
+            </Button>
+            <Button type='submit' color='primary'>
+              {action === 'add' ? t('clients.buttons.submit') : t('clients.buttons.edit')}
+            </Button>
+          </div>
+        </Form>
+      </ModalBody>
+    </Modal>
   )
 }
 
-export default SidebarNewClient
+export default ClientModal
