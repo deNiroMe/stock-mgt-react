@@ -6,6 +6,28 @@ export const isObjEmpty = (obj) => Object.keys(obj).length === 0
 // ** Returns K format from a number
 export const kFormatter = (num) => (num > 999 ? `${(num / 1000).toFixed(1)}k` : num)
 
+// ** Currency symbols keyed by i18n language code
+const CURRENCY_SYMBOLS = { fr: 'Dhs', en: 'MAD', ma: 'MAD', ar: 'د.م.' }
+
+/**
+ * Format a monetary amount as: ## ###,## {currency}
+ *   - Space  as thousands separator
+ *   - Comma  as decimal separator
+ *   - Symbol resolved from i18n language ('en'→MAD, 'fr'→Dhs, 'ma'→MAD, 'ar'→د.م.)
+ *
+ * @param {number|string} amount
+ * @param {string}        language   value of i18n.language
+ * @returns {string}  e.g. "1 250,00 Dhs"
+ */
+export const formatCurrency = (amount, language) => {
+  const symbol = CURRENCY_SYMBOLS[language] ?? 'MAD'
+  const num = Number(amount ?? 0)
+  const safe = isNaN(num) ? 0 : num
+  const [intPart, decPart] = safe.toFixed(2).split('.')
+  const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  return `${formattedInt},${decPart} ${symbol}`
+}
+
 // ** Converts HTML to string
 export const htmlToString = (html) => html.replace(/<\/?[^>]+(>|$)/g, "")
 
