@@ -11,7 +11,7 @@ export const PreviewActions = ({ id, setSendSidebarOpen, setAddPaymentOpen }) =>
   return (
     <Card className='invoice-action-wrapper'>
       <CardBody>
-        <Button color='secondary' tag={Link} to='/apps/invoice/print' target='_blank' block outline className='mb-75'>
+        <Button color='secondary' tag={Link} to={`/sales/print/${id}`} target='_blank' block outline className='mb-75'>
           {t('sales.actions.print')}
         </Button>
         <Button tag={Link} to={`/sales/edit/${id}`} color='secondary' block outline className='mb-75'>

@@ -54,7 +54,7 @@ const VerticalMenuHeader = (props) => {
 
   return (
     <div className="navbar-header">
-      <ul className="nav navbar-nav flex-row">
+      <ul className="nav navbar-nav flex-row flex-nowrap">
         <li className="nav-item me-auto">
           <NavLink
             to={user ? getHomeRouteForLoggedInUser(user.role) : "/"}

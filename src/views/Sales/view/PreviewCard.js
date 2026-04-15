@@ -2,11 +2,12 @@
 import { Card, CardBody, CardText, Row, Col, Table } from 'reactstrap'
 import PropTypes from 'prop-types'
 import { useTranslation } from 'react-i18next'
+import { formatCurrency } from '@utils'
 
 import InvoiceHeader from './InvoiceHeader'
 
 const PreviewCard = ({ invoice, items }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const subtotal   = (items || []).reduce((sum, item) => sum + (item.price ?? 0) * (item.quantity ?? 0), 0)
   const discount   = Number(invoice?.discount ?? 0)
   const total      = Math.max(0, subtotal - discount)
@@ -61,13 +62,13 @@ const PreviewCard = ({ invoice, items }) => {
                 <p className='card-text fw-bold mb-25'>{item.product?.name ?? `Product #${item.productId ?? i + 1}`}</p>
               </td>
               <td className='py-1'>
-                <span className='fw-bold'>{item.price}</span>
+                <span className='fw-bold'>{formatCurrency(item.price, i18n.language)}</span>
               </td>
               <td className='py-1'>
                 <span className='fw-bold'>{item.quantity}</span>
               </td>
               <td className='py-1'>
-                <span className='fw-bold'>{(item.price ?? 0) * (item.quantity ?? 0)}</span>
+                <span className='fw-bold'>{formatCurrency((item.price ?? 0) * (item.quantity ?? 0), i18n.language)}</span>
               </td>
             </tr>
           ))}
@@ -91,25 +92,25 @@ const PreviewCard = ({ invoice, items }) => {
             <div className='invoice-total-wrapper'>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('sales.invoice.subtotal')}:</p>
-                <p className='invoice-total-amount'>{subtotal.toLocaleString()}</p>
+                <p className='invoice-total-amount'>{formatCurrency(subtotal, i18n.language)}</p>
               </div>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('sales.invoice.discount')}:</p>
-                <p className='invoice-total-amount'>{discount.toLocaleString()}</p>
+                <p className='invoice-total-amount'>{formatCurrency(discount, i18n.language)}</p>
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('sales.invoice.total')}:</p>
-                <p className='invoice-total-amount'>{total.toLocaleString()}</p>
+                <p className='invoice-total-amount'>{formatCurrency(total, i18n.language)}</p>
               </div>
               <div className='invoice-total-item'>
                 <p className='invoice-total-title'>{t('sales.invoice.paid_amount')}:</p>
-                <p className='invoice-total-amount'>{paidAmount.toLocaleString()}</p>
+                <p className='invoice-total-amount'>{formatCurrency(paidAmount, i18n.language)}</p>
               </div>
               <hr className='my-50' />
               <div className='invoice-total-item'>
                 <p className='invoice-total-title fw-bolder'>{t('sales.invoice.remaining')}:</p>
-                <p className='invoice-total-amount fw-bolder'>{remaining.toLocaleString()}</p>
+                <p className='invoice-total-amount fw-bolder'>{formatCurrency(remaining, i18n.language)}</p>
               </div>
             </div>
           </Col>

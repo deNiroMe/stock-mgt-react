@@ -11,6 +11,7 @@ import DataTable from 'react-data-table-component'
 import ReactPaginate from 'react-paginate'
 import { ChevronDown, FileText, Archive, X } from 'react-feather'
 import { useTranslation } from 'react-i18next'
+import { formatCurrency } from '@utils'
 
 // ** Reactstrap Imports
 import { Card, Row, Col, Input, Label, Button, UncontrolledTooltip } from 'reactstrap'
@@ -19,7 +20,7 @@ import { Card, Row, Col, Input, Label, Button, UncontrolledTooltip } from 'react
 import '@styles/react/libs/tables/react-dataTable-component.scss'
 
 const SalesPaginated = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
 
   const [data, setData]                   = useState([])
@@ -83,12 +84,14 @@ const SalesPaginated = () => {
     {
       name: t('invoices.table.totalAmount'),
       sortable: true,
-      selector: row => row.totalAmount
+      selector: row => row.totalAmount,
+      cell: row => formatCurrency(row.totalAmount, i18n.language)
     },
     {
       name: t('invoices.table.payedAmount'),
       sortable: true,
-      selector: row => row.payedAmount
+      selector: row => row.payedAmount,
+      cell: row => formatCurrency(row.payedAmount, i18n.language)
     },
     {
       name: t('app.tables.actions'),
